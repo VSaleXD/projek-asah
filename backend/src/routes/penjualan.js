@@ -9,6 +9,7 @@ const tanggal = Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).message("Tanggal har
 
 const buat = Joi.object({
   tanggal: tanggal.required(),
+  buffer_pct: Joi.number().min(0).max(0.5).default(0),
   items: Joi.array()
     .items(Joi.object({ menu_id: Joi.string().uuid().required(), qty: Joi.number().integer().min(1).required() }))
     .min(1)
@@ -25,7 +26,7 @@ r.get("/", asyncHandler(async (_req, res) => {
 }));
 
 r.post("/", validate(buat), asyncHandler(async (req, res) => {
-  const { tanggal: tgl, items } = req.body;
+  const { tanggal: tgl, items, buffer_pct: bufferPct = 0 } = req.body;
   const hasil = await tx(async (c) => {
     const p = (await c.query("insert into penjualan (tanggal) values ($1) returning id", [tgl])).rows[0];
     for (const it of items) {
@@ -36,7 +37,7 @@ r.post("/", validate(buat), asyncHandler(async (req, res) => {
         [...new Set(items.map((i) => i.menu_id))],
       ])
     ).rows;
-    const { pemakaian, menuTanpaResep } = pemakaianDariPenjualan(items, resep);
+    const { pemakaian, menuTanpaResep } = pemakaianDariPenjualan(items, resep, bufferPct);
     for (const u of pemakaian) {
       await c.query(
         "insert into stok_movement (bahan_id, tipe, jumlah, tanggal, referensi_id) values ($1,'penjualan',$2,$3,$4)",

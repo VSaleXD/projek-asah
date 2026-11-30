@@ -34,6 +34,16 @@ describe("pemakaianDariPenjualan", () => {
     expect(pemakaian.find((p) => p.bahan_id === "ayam").jumlah).toBe(0.45);
     expect(menuTanpaResep).toEqual(["m3"]);
   });
+
+  it("mendukung parameter opsional buffer waste dapur (DS BoM deduction)", () => {
+    const { pemakaian } = pemakaianDariPenjualan(
+      [{ menu_id: "m1", qty: 10 }],
+      resep,
+      0.05,
+    );
+    expect(pemakaian.find((p) => p.bahan_id === "beras").jumlah).toBe(2.1);
+    expect(pemakaian.find((p) => p.bahan_id === "ayam").jumlah).toBe(1.575);
+  });
 });
 
 describe("rekomendasiBelanja", () => {

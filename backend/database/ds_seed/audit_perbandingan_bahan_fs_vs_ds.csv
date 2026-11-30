@@ -1,0 +1,36 @@
+nama_di_fs,satuan_fs,nama_kanonikal_ds,satuan_dasar_ds,temuan_audit
+Es Batu,liter,ES BATU,gram,SATUAN_SALAH (liter -> seharusnya gram)
+Galon,liter,AIR GALON,ml,SATUAN_SALAH (liter -> seharusnya ml); SINONIM/TYPO (Galon -> digabung ke AIR GALON)
+Pakcoy Hidrofonik,gram,PAKCOY HIDROPONIK,gram,SINONIM/TYPO (Pakcoy Hidrofonik -> digabung ke PAKCOY HIDROPONIK)
+Salada,gram,SELADA,gram,SINONIM/TYPO (Salada -> digabung ke SELADA)
+Strawberry Buah,gram,STRAWBERRY BUAH,pcs,SATUAN_SALAH (gram -> seharusnya pcs)
+Sawi Putih,gram,,,NAMA_BELUM_TERPETAKAN
+Terong Ungu,gram,,,NAMA_BELUM_TERPETAKAN
+Backing Powder,gram,BAKING POWDER,gram,SINONIM/TYPO (Backing Powder -> digabung ke BAKING POWDER)
+Buble,gram,BUBBLE TAPIOCA,gram,SINONIM/TYPO (Buble -> digabung ke BUBBLE TAPIOCA)
+Susus Dancow Full Cream,gram,SUSU DANCOW FULL CREAM,gram,SINONIM/TYPO (Susus Dancow Full Cream -> digabung ke SUSU DANCOW FULL CREAM)
+Ice Cream Manngo,ml,ICE CREAM MANGO,ml,SINONIM/TYPO (Ice Cream Manngo -> digabung ke ICE CREAM MANGO)
+Keju Cedar,gram,KEJU CHEDDAR,gram,SINONIM/TYPO (Keju Cedar -> digabung ke KEJU CHEDDAR)
+Keju Mozarella,gram,KEJU MOZZARELLA,gram,SINONIM/TYPO (Keju Mozarella -> digabung ke KEJU MOZZARELLA)
+Macha Fure,gram,MATCHA PURE,gram,SINONIM/TYPO (Macha Fure -> digabung ke MATCHA PURE)
+Royko Ayam,gram,ROYCO AYAM,gram,SINONIM/TYPO (Royko Ayam -> digabung ke ROYCO AYAM)
+Sanquik Lemon,gram,SANQUIK LEMON,ml,SATUAN_SALAH (gram -> seharusnya ml)
+Saos Sacset Cabe,pcs,SAOS SACHET CABE,pcs,SINONIM/TYPO (Saos Sacset Cabe -> digabung ke SAOS SACHET CABE)
+Saos Sacset Tomat,pcs,SAOS SACHET TOMAT,pcs,SINONIM/TYPO (Saos Sacset Tomat -> digabung ke SAOS SACHET TOMAT)
+Saos Teriaki,ml,SAOS TERIYAKI,ml,SINONIM/TYPO (Saos Teriaki -> digabung ke SAOS TERIYAKI)
+Soun,gram,,,NAMA_BELUM_TERPETAKAN
+Thausand Island,gram,THOUSAND ISLAND,gram,SINONIM/TYPO (Thausand Island -> digabung ke THOUSAND ISLAND)
+Air Mineral,bottle,AIR MINERAL,pcs,SATUAN_SALAH (bottle -> seharusnya pcs)
+Jamur Enoki,gram,,,NAMA_BELUM_TERPETAKAN
+Letuce,gram,LETTUCE,gram,SINONIM/TYPO (Letuce -> digabung ke LETTUCE)
+Minyak Goreng,liter,MINYAK GORENG,ml,SATUAN_SALAH (liter -> seharusnya ml)
+Sprite,liter,SPRITE,ml,SATUAN_SALAH (liter -> seharusnya ml)
+Tofu,gram,,,NAMA_BELUM_TERPETAKAN
+Yakult,ml,YAKULT,pcs,SATUAN_SALAH (ml -> seharusnya pcs)
+Bumbu Marinasi,gram,,,NAMA_BELUM_TERPETAKAN
+Ekado,pcs,,,NAMA_BELUM_TERPETAKAN
+Chicken Egg Roll,pcs,,,NAMA_BELUM_TERPETAKAN
+Puding Manggo,gram,PUDING MANGO,gram,SINONIM/TYPO (Puding Manggo -> digabung ke PUDING MANGO)
+Soyu,gram,SOYU,ml,SATUAN_SALAH (gram -> seharusnya ml)
+Daging Sirloin,gram,,,NAMA_BELUM_TERPETAKAN
+Ayam Fillet (dada),gram,,,NAMA_BELUM_TERPETAKAN
