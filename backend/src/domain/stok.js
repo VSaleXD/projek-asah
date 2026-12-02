@@ -10,7 +10,8 @@ export function hitungKemasan(kekurangan, ukuranKemasan) {
   return Math.ceil(kekurangan / ukuranKemasan - EPS);
 }
 
-export function pemakaianDariPenjualan(items, resep) {
+export function pemakaianDariPenjualan(items, resep, bufferPct = 0) {
+  const faktorBuffer = 1 + Math.max(0, Number(bufferPct) || 0);
   const perMenu = new Map();
   for (const r of resep) {
     const daftar = perMenu.get(r.menu_id) ?? [];
@@ -26,7 +27,7 @@ export function pemakaianDariPenjualan(items, resep) {
       continue;
     }
     for (const { bahan_id, jumlah } of bahanMenu) {
-      total.set(bahan_id, (total.get(bahan_id) ?? 0) + jumlah * qty);
+      total.set(bahan_id, (total.get(bahan_id) ?? 0) + jumlah * qty * faktorBuffer);
     }
   }
   return {
