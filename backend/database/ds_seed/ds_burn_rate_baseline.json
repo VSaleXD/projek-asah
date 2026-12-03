@@ -1,0 +1,1610 @@
+{
+  "model_versi": "ds-burnrate-v1",
+  "sumber_data": "Data Primer NutaCloud Okt 2025 - Okt 2026 (395 hari aktif) + BoM 3NF Data Science",
+  "total_bahan": 178,
+  "bahan_aktif_historis": 123,
+  "profil_bahan": [
+    {
+      "nama": "AIR GALON",
+      "satuan": "ml",
+      "burn_rate_mean": 3711.701,
+      "burn_rate_std": 2768.464,
+      "burn_rate_30d": 3158.739,
+      "burn_rate_weekday": 2570.508,
+      "burn_rate_weekend": 5237.794
+    },
+    {
+      "nama": "AIR MINERAL",
+      "satuan": "pcs",
+      "burn_rate_mean": 7.985,
+      "burn_rate_std": 6.029,
+      "burn_rate_30d": 6.806,
+      "burn_rate_weekday": 5.77,
+      "burn_rate_weekend": 10.947
+    },
+    {
+      "nama": "ANTAKA",
+      "satuan": "gram",
+      "burn_rate_mean": 4.117,
+      "burn_rate_std": 4.727,
+      "burn_rate_30d": 3.677,
+      "burn_rate_weekday": 2.522,
+      "burn_rate_weekend": 6.248
+    },
+    {
+      "nama": "AO NORI",
+      "satuan": "gram",
+      "burn_rate_mean": 9.109,
+      "burn_rate_std": 8.684,
+      "burn_rate_30d": 7.732,
+      "burn_rate_weekday": 6.317,
+      "burn_rate_weekend": 12.842
+    },
+    {
+      "nama": "BAKING POWDER",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "BASO SALMON",
+      "satuan": "gram",
+      "burn_rate_mean": 44.425,
+      "burn_rate_std": 32.793,
+      "burn_rate_30d": 30.968,
+      "burn_rate_weekday": 30.442,
+      "burn_rate_weekend": 63.124
+    },
+    {
+      "nama": "BAWANG BOMBAY",
+      "satuan": "gram",
+      "burn_rate_mean": 118.489,
+      "burn_rate_std": 99.138,
+      "burn_rate_30d": 81.871,
+      "burn_rate_weekday": 84.801,
+      "burn_rate_weekend": 163.538
+    },
+    {
+      "nama": "BAWANG DAUN",
+      "satuan": "gram",
+      "burn_rate_mean": 139.087,
+      "burn_rate_std": 115.626,
+      "burn_rate_30d": 124.037,
+      "burn_rate_weekday": 91.701,
+      "burn_rate_weekend": 202.457
+    },
+    {
+      "nama": "BAWANG PUTIH",
+      "satuan": "gram",
+      "burn_rate_mean": 148.582,
+      "burn_rate_std": 110.069,
+      "burn_rate_30d": 109.194,
+      "burn_rate_weekday": 106.969,
+      "burn_rate_weekend": 204.231
+    },
+    {
+      "nama": "BERAS",
+      "satuan": "gram",
+      "burn_rate_mean": 1264.43,
+      "burn_rate_std": 1399.226,
+      "burn_rate_30d": 678.226,
+      "burn_rate_weekday": 1026.327,
+      "burn_rate_weekend": 1582.84
+    },
+    {
+      "nama": "BIJI SELASIH",
+      "satuan": "gram",
+      "burn_rate_mean": 4.496,
+      "burn_rate_std": 3.814,
+      "burn_rate_30d": 3.452,
+      "burn_rate_weekday": 3.186,
+      "burn_rate_weekend": 6.248
+    },
+    {
+      "nama": "BLACK TEA",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "BOBBA KIWI",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "BOBBA MANGGO",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "BOBBA STRAWBERRY",
+      "satuan": "gram",
+      "burn_rate_mean": 23.772,
+      "burn_rate_std": 31.882,
+      "burn_rate_30d": 12.581,
+      "burn_rate_weekday": 18.584,
+      "burn_rate_weekend": 30.71
+    },
+    {
+      "nama": "BROWNIES",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "BUAH MANGGA",
+      "satuan": "gram",
+      "burn_rate_mean": 14.689,
+      "burn_rate_std": 18.574,
+      "burn_rate_30d": 9.484,
+      "burn_rate_weekday": 9.929,
+      "burn_rate_weekend": 21.053
+    },
+    {
+      "nama": "BUBBLE TAPIOCA",
+      "satuan": "gram",
+      "burn_rate_mean": 89.924,
+      "burn_rate_std": 76.289,
+      "burn_rate_30d": 69.032,
+      "burn_rate_weekday": 63.717,
+      "burn_rate_weekend": 124.97
+    },
+    {
+      "nama": "BUMBU CABE",
+      "satuan": "ml",
+      "burn_rate_mean": 110.19,
+      "burn_rate_std": 84.785,
+      "burn_rate_30d": 75.806,
+      "burn_rate_weekday": 75.819,
+      "burn_rate_weekend": 156.154
+    },
+    {
+      "nama": "BUMBU HOTPLATE",
+      "satuan": "gram",
+      "burn_rate_mean": 85.291,
+      "burn_rate_std": 71.384,
+      "burn_rate_30d": 65.806,
+      "burn_rate_weekday": 63.385,
+      "burn_rate_weekend": 114.586
+    },
+    {
+      "nama": "BUMBU KERING",
+      "satuan": "gram",
+      "burn_rate_mean": 276.663,
+      "burn_rate_std": 198.458,
+      "burn_rate_30d": 188.71,
+      "burn_rate_weekday": 193.358,
+      "burn_rate_weekend": 388.065
+    },
+    {
+      "nama": "BUMBU MINYAK",
+      "satuan": "gram",
+      "burn_rate_mean": 248.608,
+      "burn_rate_std": 178.491,
+      "burn_rate_30d": 172.903,
+      "burn_rate_weekday": 175.066,
+      "burn_rate_weekend": 346.953
+    },
+    {
+      "nama": "BUMBU REDHOT",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CABE BUBUK",
+      "satuan": "gram",
+      "burn_rate_mean": 97.996,
+      "burn_rate_std": 83.507,
+      "burn_rate_30d": 67.877,
+      "burn_rate_weekday": 69.363,
+      "burn_rate_weekend": 136.286
+    },
+    {
+      "nama": "CARAMEL TOPPING",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CAU KATSU",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CENGEK DOMBA",
+      "satuan": "gram",
+      "burn_rate_mean": 23.924,
+      "burn_rate_std": 20.712,
+      "burn_rate_30d": 20.0,
+      "burn_rate_weekday": 18.23,
+      "burn_rate_weekend": 31.538
+    },
+    {
+      "nama": "CENGKEH",
+      "satuan": "gram",
+      "burn_rate_mean": 29.451,
+      "burn_rate_std": 21.072,
+      "burn_rate_30d": 20.903,
+      "burn_rate_weekday": 20.509,
+      "burn_rate_weekend": 41.408
+    },
+    {
+      "nama": "CETAKAN PUDING",
+      "satuan": "pcs",
+      "burn_rate_mean": 9.048,
+      "burn_rate_std": 7.648,
+      "burn_rate_30d": 6.936,
+      "burn_rate_weekday": 6.407,
+      "burn_rate_weekend": 12.58
+    },
+    {
+      "nama": "CHICKEN KATSU",
+      "satuan": "gram",
+      "burn_rate_mean": 725.114,
+      "burn_rate_std": 551.966,
+      "burn_rate_30d": 473.871,
+      "burn_rate_weekday": 510.664,
+      "burn_rate_weekend": 1011.894
+    },
+    {
+      "nama": "CHIKUWA",
+      "satuan": "gram",
+      "burn_rate_mean": 198.642,
+      "burn_rate_std": 272.863,
+      "burn_rate_30d": 228.876,
+      "burn_rate_weekday": 117.532,
+      "burn_rate_weekend": 307.108
+    },
+    {
+      "nama": "CHOCOCHIP",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CINCAU",
+      "satuan": "gram",
+      "burn_rate_mean": 449.62,
+      "burn_rate_std": 381.446,
+      "burn_rate_30d": 345.161,
+      "burn_rate_weekday": 318.584,
+      "burn_rate_weekend": 624.852
+    },
+    {
+      "nama": "COCOA POWDER",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CRAB STICK",
+      "satuan": "gram",
+      "burn_rate_mean": 92.466,
+      "burn_rate_std": 185.964,
+      "burn_rate_30d": 53.677,
+      "burn_rate_weekday": 82.124,
+      "burn_rate_weekend": 106.296
+    },
+    {
+      "nama": "CUKA",
+      "satuan": "ml",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CUKA BERAS",
+      "satuan": "ml",
+      "burn_rate_mean": 16.861,
+      "burn_rate_std": 44.47,
+      "burn_rate_30d": 7.742,
+      "burn_rate_weekday": 15.819,
+      "burn_rate_weekend": 18.254
+    },
+    {
+      "nama": "CUP GELAS",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "CURRY BLOCK",
+      "satuan": "gram",
+      "burn_rate_mean": 34.476,
+      "burn_rate_std": 31.028,
+      "burn_rate_30d": 21.806,
+      "burn_rate_weekday": 23.903,
+      "burn_rate_weekend": 48.615
+    },
+    {
+      "nama": "DAGING BURGER",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "DAGING SAPI",
+      "satuan": "gram",
+      "burn_rate_mean": 685.721,
+      "burn_rate_std": 493.451,
+      "burn_rate_30d": 537.742,
+      "burn_rate_weekday": 483.54,
+      "burn_rate_weekend": 956.095
+    },
+    {
+      "nama": "DAIRY CHARM",
+      "satuan": "gram",
+      "burn_rate_mean": 10.076,
+      "burn_rate_std": 16.883,
+      "burn_rate_30d": 7.097,
+      "burn_rate_weekday": 7.788,
+      "burn_rate_weekend": 13.136
+    },
+    {
+      "nama": "DAUN JERUK",
+      "satuan": "gram",
+      "burn_rate_mean": 11.372,
+      "burn_rate_std": 9.518,
+      "burn_rate_30d": 8.774,
+      "burn_rate_weekday": 8.451,
+      "burn_rate_weekend": 15.278
+    },
+    {
+      "nama": "DAUN MINT",
+      "satuan": "gram",
+      "burn_rate_mean": 81.299,
+      "burn_rate_std": 67.435,
+      "burn_rate_30d": 58.226,
+      "burn_rate_weekday": 56.934,
+      "burn_rate_weekend": 113.882
+    },
+    {
+      "nama": "DIAMOND",
+      "satuan": "ml",
+      "burn_rate_mean": 228.101,
+      "burn_rate_std": 260.115,
+      "burn_rate_30d": 119.355,
+      "burn_rate_weekday": 157.965,
+      "burn_rate_weekend": 321.894
+    },
+    {
+      "nama": "ELMER ANGGUR",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ELMER BUBLE GUM",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ELMER CHOCOMALTINE",
+      "satuan": "gram",
+      "burn_rate_mean": 2.38,
+      "burn_rate_std": 7.5,
+      "burn_rate_30d": 4.516,
+      "burn_rate_weekday": 1.593,
+      "burn_rate_weekend": 3.432
+    },
+    {
+      "nama": "ELMER COKELAT",
+      "satuan": "gram",
+      "burn_rate_mean": 4.101,
+      "burn_rate_std": 11.238,
+      "burn_rate_30d": 1.29,
+      "burn_rate_weekday": 3.009,
+      "burn_rate_weekend": 5.562
+    },
+    {
+      "nama": "ELMER GREENTEA",
+      "satuan": "gram",
+      "burn_rate_mean": 1.57,
+      "burn_rate_std": 5.385,
+      "burn_rate_30d": 0.645,
+      "burn_rate_weekday": 1.593,
+      "burn_rate_weekend": 1.538
+    },
+    {
+      "nama": "ES BATU",
+      "satuan": "gram",
+      "burn_rate_mean": 2606.835,
+      "burn_rate_std": 1965.755,
+      "burn_rate_30d": 1998.387,
+      "burn_rate_weekday": 1856.416,
+      "burn_rate_weekend": 3610.355
+    },
+    {
+      "nama": "FN",
+      "satuan": "gram",
+      "burn_rate_mean": 278.228,
+      "burn_rate_std": 227.811,
+      "burn_rate_30d": 204.839,
+      "burn_rate_weekday": 200.221,
+      "burn_rate_weekend": 382.544
+    },
+    {
+      "nama": "FRENCH FRIES - SHOESTRING",
+      "satuan": "gram",
+      "burn_rate_mean": 137.215,
+      "burn_rate_std": 157.575,
+      "burn_rate_30d": 122.581,
+      "burn_rate_weekday": 84.071,
+      "burn_rate_weekend": 208.284
+    },
+    {
+      "nama": "GARAM",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "GARPU PLASTIK",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "GAS",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "GULA PASIR",
+      "satuan": "gram",
+      "burn_rate_mean": 904.577,
+      "burn_rate_std": 652.791,
+      "burn_rate_30d": 739.064,
+      "burn_rate_weekday": 651.571,
+      "burn_rate_weekend": 1242.917
+    },
+    {
+      "nama": "GULA TEPUNG",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "GURITA",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "HI COOK",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ICE CREAM GREENTEA",
+      "satuan": "ml",
+      "burn_rate_mean": 132.658,
+      "burn_rate_std": 123.544,
+      "burn_rate_30d": 93.548,
+      "burn_rate_weekday": 91.814,
+      "burn_rate_weekend": 187.278
+    },
+    {
+      "nama": "ICE CREAM MANGO",
+      "satuan": "ml",
+      "burn_rate_mean": 43.544,
+      "burn_rate_std": 68.45,
+      "burn_rate_30d": 27.419,
+      "burn_rate_weekday": 30.088,
+      "burn_rate_weekend": 61.538
+    },
+    {
+      "nama": "ICE CREAM VANILA",
+      "satuan": "ml",
+      "burn_rate_mean": 80.127,
+      "burn_rate_std": 86.184,
+      "burn_rate_30d": 67.742,
+      "burn_rate_weekday": 59.292,
+      "burn_rate_weekend": 107.988
+    },
+    {
+      "nama": "JAGUNG MANIS",
+      "satuan": "gram",
+      "burn_rate_mean": 113.722,
+      "burn_rate_std": 95.179,
+      "burn_rate_30d": 87.742,
+      "burn_rate_weekday": 84.513,
+      "burn_rate_weekend": 152.781
+    },
+    {
+      "nama": "JAGUNG SEMI",
+      "satuan": "gram",
+      "burn_rate_mean": 113.722,
+      "burn_rate_std": 95.179,
+      "burn_rate_30d": 87.742,
+      "burn_rate_weekday": 84.513,
+      "burn_rate_weekend": 152.781
+    },
+    {
+      "nama": "JAHE",
+      "satuan": "gram",
+      "burn_rate_mean": 29.451,
+      "burn_rate_std": 21.072,
+      "burn_rate_30d": 20.903,
+      "burn_rate_weekday": 20.509,
+      "burn_rate_weekend": 41.408
+    },
+    {
+      "nama": "JAMUR",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "JERUK PERAS",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "KACANG TANAH",
+      "satuan": "gram",
+      "burn_rate_mean": 8.992,
+      "burn_rate_std": 7.629,
+      "burn_rate_30d": 6.903,
+      "burn_rate_weekday": 6.372,
+      "burn_rate_weekend": 12.497
+    },
+    {
+      "nama": "KALDU",
+      "satuan": "ml",
+      "burn_rate_mean": 1990.127,
+      "burn_rate_std": 1665.625,
+      "burn_rate_30d": 1535.484,
+      "burn_rate_weekday": 1478.982,
+      "burn_rate_weekend": 2673.669
+    },
+    {
+      "nama": "KATSUOBUSHI",
+      "satuan": "gram",
+      "burn_rate_mean": 14.117,
+      "burn_rate_std": 13.82,
+      "burn_rate_30d": 14.258,
+      "burn_rate_weekday": 8.925,
+      "burn_rate_weekend": 21.059
+    },
+    {
+      "nama": "KECAP MANIS",
+      "satuan": "ml",
+      "burn_rate_mean": 3.43,
+      "burn_rate_std": 6.145,
+      "burn_rate_30d": 1.774,
+      "burn_rate_weekday": 2.301,
+      "burn_rate_weekend": 4.941
+    },
+    {
+      "nama": "KEJU CHEDDAR",
+      "satuan": "gram",
+      "burn_rate_mean": 74.253,
+      "burn_rate_std": 99.085,
+      "burn_rate_30d": 47.097,
+      "burn_rate_weekday": 59.734,
+      "burn_rate_weekend": 93.669
+    },
+    {
+      "nama": "KEJU MOZZARELLA",
+      "satuan": "gram",
+      "burn_rate_mean": 39.721,
+      "burn_rate_std": 49.348,
+      "burn_rate_30d": 38.71,
+      "burn_rate_weekday": 29.115,
+      "burn_rate_weekend": 53.905
+    },
+    {
+      "nama": "KEMBANG KOL",
+      "satuan": "gram",
+      "burn_rate_mean": 113.722,
+      "burn_rate_std": 95.179,
+      "burn_rate_30d": 87.742,
+      "burn_rate_weekday": 84.513,
+      "burn_rate_weekend": 152.781
+    },
+    {
+      "nama": "KERTAS ROTI",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "KIWI KONSENTRAT",
+      "satuan": "ml",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "KOL",
+      "satuan": "gram",
+      "burn_rate_mean": 100.114,
+      "burn_rate_std": 99.73,
+      "burn_rate_30d": 81.29,
+      "burn_rate_weekday": 68.075,
+      "burn_rate_weekend": 142.959
+    },
+    {
+      "nama": "KOPI",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "KWETIAW",
+      "satuan": "gram",
+      "burn_rate_mean": 69.076,
+      "burn_rate_std": 95.478,
+      "burn_rate_30d": 63.065,
+      "burn_rate_weekday": 53.451,
+      "burn_rate_weekend": 89.97
+    },
+    {
+      "nama": "LADA HITAM",
+      "satuan": "gram",
+      "burn_rate_mean": 3.957,
+      "burn_rate_std": 4.215,
+      "burn_rate_30d": 4.064,
+      "burn_rate_weekday": 2.974,
+      "burn_rate_weekend": 5.272
+    },
+    {
+      "nama": "LECI BUAH",
+      "satuan": "pcs",
+      "burn_rate_mean": 3.858,
+      "burn_rate_std": 3.433,
+      "burn_rate_30d": 2.548,
+      "burn_rate_weekday": 2.65,
+      "burn_rate_weekend": 5.473
+    },
+    {
+      "nama": "LEMON BUAH",
+      "satuan": "gram",
+      "burn_rate_mean": 68.911,
+      "burn_rate_std": 58.778,
+      "burn_rate_30d": 46.452,
+      "burn_rate_weekday": 48.23,
+      "burn_rate_weekend": 96.568
+    },
+    {
+      "nama": "LETTUCE",
+      "satuan": "gram",
+      "burn_rate_mean": 43.038,
+      "burn_rate_std": 76.874,
+      "burn_rate_30d": 22.581,
+      "burn_rate_weekday": 30.974,
+      "burn_rate_weekend": 59.172
+    },
+    {
+      "nama": "MAIZENA",
+      "satuan": "gram",
+      "burn_rate_mean": 100.954,
+      "burn_rate_std": 85.423,
+      "burn_rate_30d": 72.452,
+      "burn_rate_weekday": 76.159,
+      "burn_rate_weekend": 134.112
+    },
+    {
+      "nama": "MARGARIN",
+      "satuan": "gram",
+      "burn_rate_mean": 40.714,
+      "burn_rate_std": 35.731,
+      "burn_rate_30d": 28.088,
+      "burn_rate_weekday": 28.551,
+      "burn_rate_weekend": 56.981
+    },
+    {
+      "nama": "MARJAN LECI",
+      "satuan": "ml",
+      "burn_rate_mean": 116.835,
+      "burn_rate_std": 100.27,
+      "burn_rate_30d": 78.064,
+      "burn_rate_weekday": 78.65,
+      "burn_rate_weekend": 167.899
+    },
+    {
+      "nama": "MARJAN STRAWBERRY",
+      "satuan": "ml",
+      "burn_rate_mean": 102.785,
+      "burn_rate_std": 93.936,
+      "burn_rate_30d": 58.871,
+      "burn_rate_weekday": 74.026,
+      "burn_rate_weekend": 141.243
+    },
+    {
+      "nama": "MATCHA PURE",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "MAYONAISE",
+      "satuan": "gram",
+      "burn_rate_mean": 67.749,
+      "burn_rate_std": 66.332,
+      "burn_rate_30d": 63.452,
+      "burn_rate_weekday": 43.858,
+      "burn_rate_weekend": 99.698
+    },
+    {
+      "nama": "MENTIMUN",
+      "satuan": "gram",
+      "burn_rate_mean": 72.924,
+      "burn_rate_std": 139.138,
+      "burn_rate_30d": 38.387,
+      "burn_rate_weekday": 62.788,
+      "burn_rate_weekend": 86.479
+    },
+    {
+      "nama": "MERICA",
+      "satuan": "gram",
+      "burn_rate_mean": 3.957,
+      "burn_rate_std": 4.215,
+      "burn_rate_30d": 4.064,
+      "burn_rate_weekday": 2.974,
+      "burn_rate_weekend": 5.272
+    },
+    {
+      "nama": "MIE",
+      "satuan": "gram",
+      "burn_rate_mean": 1410.278,
+      "burn_rate_std": 1037.911,
+      "burn_rate_30d": 991.29,
+      "burn_rate_weekday": 965.0,
+      "burn_rate_weekend": 2005.74
+    },
+    {
+      "nama": "MILLAC GOLD",
+      "satuan": "ml",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "MINYAK GORENG",
+      "satuan": "ml",
+      "burn_rate_mean": 204.911,
+      "burn_rate_std": 147.583,
+      "burn_rate_30d": 165.806,
+      "burn_rate_weekday": 154.535,
+      "burn_rate_weekend": 272.278
+    },
+    {
+      "nama": "MISO",
+      "satuan": "gram",
+      "burn_rate_mean": 11.924,
+      "burn_rate_std": 17.469,
+      "burn_rate_30d": 7.258,
+      "burn_rate_weekday": 8.695,
+      "burn_rate_weekend": 16.243
+    },
+    {
+      "nama": "NACHOS",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "NORI LEMBAR",
+      "satuan": "pcs",
+      "burn_rate_mean": 3.372,
+      "burn_rate_std": 8.894,
+      "burn_rate_30d": 1.548,
+      "burn_rate_weekday": 3.164,
+      "burn_rate_weekend": 3.651
+    },
+    {
+      "nama": "OREO BUBUK",
+      "satuan": "gram",
+      "burn_rate_mean": 7.266,
+      "burn_rate_std": 11.405,
+      "burn_rate_30d": 2.903,
+      "burn_rate_weekday": 4.646,
+      "burn_rate_weekend": 10.769
+    },
+    {
+      "nama": "OTAK-OTAK",
+      "satuan": "pcs",
+      "burn_rate_mean": 1.777,
+      "burn_rate_std": 2.684,
+      "burn_rate_30d": 1.452,
+      "burn_rate_weekday": 1.274,
+      "burn_rate_weekend": 2.45
+    },
+    {
+      "nama": "PAKCOY HIDROPONIK",
+      "satuan": "gram",
+      "burn_rate_mean": 503.975,
+      "burn_rate_std": 363.032,
+      "burn_rate_30d": 357.097,
+      "burn_rate_weekday": 348.584,
+      "burn_rate_weekend": 711.775
+    },
+    {
+      "nama": "PAPER BOX",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PAPRIKA",
+      "satuan": "gram",
+      "burn_rate_mean": 10.025,
+      "burn_rate_std": 9.975,
+      "burn_rate_30d": 8.548,
+      "burn_rate_weekday": 7.257,
+      "burn_rate_weekend": 13.728
+    },
+    {
+      "nama": "PARSLEY",
+      "satuan": "gram",
+      "burn_rate_mean": 12.602,
+      "burn_rate_std": 8.963,
+      "burn_rate_30d": 10.174,
+      "burn_rate_weekday": 9.045,
+      "burn_rate_weekend": 17.359
+    },
+    {
+      "nama": "PASTA STRAWBERRY",
+      "satuan": "ml",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PASTA TARO",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PERISA VANILLA",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PEWARNA BIRU",
+      "satuan": "ml",
+      "burn_rate_mean": 1.04,
+      "burn_rate_std": 1.494,
+      "burn_rate_30d": 0.548,
+      "burn_rate_weekday": 0.726,
+      "burn_rate_weekend": 1.462
+    },
+    {
+      "nama": "PEWARNA HIJAU",
+      "satuan": "ml",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PEWARNA MERAH",
+      "satuan": "ml",
+      "burn_rate_mean": 0.792,
+      "burn_rate_std": 1.063,
+      "burn_rate_30d": 0.419,
+      "burn_rate_weekday": 0.62,
+      "burn_rate_weekend": 1.024
+    },
+    {
+      "nama": "PISANG GALEK",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "PLASTIK KLIP",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "POPPING BOBBA",
+      "satuan": "gram",
+      "burn_rate_mean": 90.304,
+      "burn_rate_std": 88.463,
+      "burn_rate_30d": 50.323,
+      "burn_rate_weekday": 65.31,
+      "burn_rate_weekend": 123.728
+    },
+    {
+      "nama": "POWDER CANDIL",
+      "satuan": "gram",
+      "burn_rate_mean": 49.458,
+      "burn_rate_std": 41.959,
+      "burn_rate_30d": 37.968,
+      "burn_rate_weekday": 35.044,
+      "burn_rate_weekend": 68.734
+    },
+    {
+      "nama": "POWDER CHOCO PRIME",
+      "satuan": "gram",
+      "burn_rate_mean": 40.76,
+      "burn_rate_std": 51.099,
+      "burn_rate_30d": 37.097,
+      "burn_rate_weekday": 30.974,
+      "burn_rate_weekend": 53.846
+    },
+    {
+      "nama": "POWDER GREENTEA",
+      "satuan": "gram",
+      "burn_rate_mean": 31.519,
+      "burn_rate_std": 67.027,
+      "burn_rate_30d": 8.065,
+      "burn_rate_weekday": 21.018,
+      "burn_rate_weekend": 45.562
+    },
+    {
+      "nama": "POWDER PINK VELVET",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "POWDER TAKOYAKI",
+      "satuan": "gram",
+      "burn_rate_mean": 246.043,
+      "burn_rate_std": 345.287,
+      "burn_rate_30d": 288.821,
+      "burn_rate_weekday": 145.441,
+      "burn_rate_weekend": 380.575
+    },
+    {
+      "nama": "PUDING COKLAT",
+      "satuan": "gram",
+      "burn_rate_mean": 36.16,
+      "burn_rate_std": 30.617,
+      "burn_rate_30d": 27.613,
+      "burn_rate_weekday": 25.597,
+      "burn_rate_weekend": 50.284
+    },
+    {
+      "nama": "PUDING GREENTEA",
+      "satuan": "gram",
+      "burn_rate_mean": 19.629,
+      "burn_rate_std": 18.577,
+      "burn_rate_30d": 14.968,
+      "burn_rate_weekday": 13.594,
+      "burn_rate_weekend": 27.698
+    },
+    {
+      "nama": "PUDING MANGO",
+      "satuan": "gram",
+      "burn_rate_mean": 7.115,
+      "burn_rate_std": 10.913,
+      "burn_rate_30d": 4.656,
+      "burn_rate_weekday": 4.925,
+      "burn_rate_weekend": 10.043
+    },
+    {
+      "nama": "PUDING TARO",
+      "satuan": "gram",
+      "burn_rate_mean": 9.5,
+      "burn_rate_std": 11.288,
+      "burn_rate_30d": 8.258,
+      "burn_rate_weekday": 7.152,
+      "burn_rate_weekend": 12.641
+    },
+    {
+      "nama": "ROTI BURGER",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ROTI BURGER BLACK",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ROTI BURGER RED",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "ROTI TAWAR",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.504,
+      "burn_rate_std": 0.844,
+      "burn_rate_30d": 0.355,
+      "burn_rate_weekday": 0.389,
+      "burn_rate_weekend": 0.657
+    },
+    {
+      "nama": "ROYCO AYAM",
+      "satuan": "gram",
+      "burn_rate_mean": 58.246,
+      "burn_rate_std": 58.258,
+      "burn_rate_30d": 42.484,
+      "burn_rate_weekday": 46.841,
+      "burn_rate_weekend": 73.497
+    },
+    {
+      "nama": "SAGU MUTIARA",
+      "satuan": "gram",
+      "burn_rate_mean": 8.992,
+      "burn_rate_std": 7.629,
+      "burn_rate_30d": 6.903,
+      "burn_rate_weekday": 6.372,
+      "burn_rate_weekend": 12.497
+    },
+    {
+      "nama": "SAGU TANI/ACI",
+      "satuan": "gram",
+      "burn_rate_mean": 239.24,
+      "burn_rate_std": 207.118,
+      "burn_rate_30d": 200.0,
+      "burn_rate_weekday": 182.301,
+      "burn_rate_weekend": 315.385
+    },
+    {
+      "nama": "SAMBEL",
+      "satuan": "ml",
+      "burn_rate_mean": 256.542,
+      "burn_rate_std": 191.909,
+      "burn_rate_30d": 180.258,
+      "burn_rate_weekday": 173.911,
+      "burn_rate_weekend": 367.041
+    },
+    {
+      "nama": "SANQUIK LEMON",
+      "satuan": "ml",
+      "burn_rate_mean": 188.734,
+      "burn_rate_std": 149.391,
+      "burn_rate_30d": 124.839,
+      "burn_rate_weekday": 134.58,
+      "burn_rate_weekend": 261.154
+    },
+    {
+      "nama": "SANQUIK MANGGA",
+      "satuan": "ml",
+      "burn_rate_mean": 261.595,
+      "burn_rate_std": 225.663,
+      "burn_rate_30d": 156.29,
+      "burn_rate_weekday": 189.381,
+      "burn_rate_weekend": 358.166
+    },
+    {
+      "nama": "SAOS CABE",
+      "satuan": "gram",
+      "burn_rate_mean": 60.939,
+      "burn_rate_std": 62.626,
+      "burn_rate_30d": 58.774,
+      "burn_rate_weekday": 38.991,
+      "burn_rate_weekend": 90.29
+    },
+    {
+      "nama": "SAOS KEJU",
+      "satuan": "gram",
+      "burn_rate_mean": 27.443,
+      "burn_rate_std": 31.515,
+      "burn_rate_30d": 24.516,
+      "burn_rate_weekday": 16.814,
+      "burn_rate_weekend": 41.657
+    },
+    {
+      "nama": "SAOS SACHET CABE",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SAOS SACHET TOMAT",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SAOS TERIYAKI",
+      "satuan": "ml",
+      "burn_rate_mean": 6.861,
+      "burn_rate_std": 12.29,
+      "burn_rate_30d": 3.548,
+      "burn_rate_weekday": 4.602,
+      "burn_rate_weekend": 9.882
+    },
+    {
+      "nama": "SAOS TIRAM PANDA",
+      "satuan": "gram",
+      "burn_rate_mean": 19.785,
+      "burn_rate_std": 21.076,
+      "burn_rate_30d": 20.323,
+      "burn_rate_weekday": 14.867,
+      "burn_rate_weekend": 26.361
+    },
+    {
+      "nama": "SAOS TOMAT",
+      "satuan": "gram",
+      "burn_rate_mean": 15.038,
+      "burn_rate_std": 24.499,
+      "burn_rate_30d": 14.516,
+      "burn_rate_weekday": 10.62,
+      "burn_rate_weekend": 20.947
+    },
+    {
+      "nama": "SAUS TAKOYAKI",
+      "satuan": "ml",
+      "burn_rate_mean": 35.21,
+      "burn_rate_std": 51.295,
+      "burn_rate_30d": 42.871,
+      "burn_rate_weekday": 20.456,
+      "burn_rate_weekend": 54.941
+    },
+    {
+      "nama": "SEDOTAN HITAM BESAR",
+      "satuan": "pcs",
+      "burn_rate_mean": 30.398,
+      "burn_rate_std": 21.447,
+      "burn_rate_30d": 23.194,
+      "burn_rate_weekday": 21.73,
+      "burn_rate_weekend": 41.988
+    },
+    {
+      "nama": "SEDOTAN HITAM KECIL",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SELADA",
+      "satuan": "gram",
+      "burn_rate_mean": 8.468,
+      "burn_rate_std": 12.017,
+      "burn_rate_30d": 2.258,
+      "burn_rate_weekday": 6.792,
+      "burn_rate_weekend": 10.71
+    },
+    {
+      "nama": "SELEDRI",
+      "satuan": "gram",
+      "burn_rate_mean": 29.451,
+      "burn_rate_std": 21.072,
+      "burn_rate_30d": 20.903,
+      "burn_rate_weekday": 20.509,
+      "burn_rate_weekend": 41.408
+    },
+    {
+      "nama": "SENDOK MIRUKU",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SIOMAY",
+      "satuan": "pcs",
+      "burn_rate_mean": 1.927,
+      "burn_rate_std": 2.243,
+      "burn_rate_30d": 1.855,
+      "burn_rate_weekday": 1.272,
+      "burn_rate_weekend": 2.802
+    },
+    {
+      "nama": "SMOKED BEEF",
+      "satuan": "pcs",
+      "burn_rate_mean": 2.438,
+      "burn_rate_std": 2.579,
+      "burn_rate_30d": 1.71,
+      "burn_rate_weekday": 1.801,
+      "burn_rate_weekend": 3.29
+    },
+    {
+      "nama": "SMOTIS",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SOSIS BP",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SOSIS CHEESE",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SOSIS ISI 6",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.453,
+      "burn_rate_std": 0.878,
+      "burn_rate_30d": 0.29,
+      "burn_rate_weekday": 0.301,
+      "burn_rate_weekend": 0.657
+    },
+    {
+      "nama": "SOSIS ISI 7",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.787,
+      "burn_rate_std": 1.059,
+      "burn_rate_30d": 0.613,
+      "burn_rate_weekday": 0.593,
+      "burn_rate_weekend": 1.047
+    },
+    {
+      "nama": "SOYU",
+      "satuan": "ml",
+      "burn_rate_mean": 545.418,
+      "burn_rate_std": 456.694,
+      "burn_rate_30d": 356.129,
+      "burn_rate_weekday": 399.336,
+      "burn_rate_weekend": 740.769
+    },
+    {
+      "nama": "SPRITE",
+      "satuan": "ml",
+      "burn_rate_mean": 895.19,
+      "burn_rate_std": 790.202,
+      "burn_rate_30d": 600.0,
+      "burn_rate_weekday": 615.929,
+      "burn_rate_weekend": 1268.639
+    },
+    {
+      "nama": "STIKER ALES",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "STRAWBERRY BUAH",
+      "satuan": "pcs",
+      "burn_rate_mean": 1.856,
+      "burn_rate_std": 1.843,
+      "burn_rate_30d": 1.129,
+      "burn_rate_weekday": 1.407,
+      "burn_rate_weekend": 2.456
+    },
+    {
+      "nama": "SUSU BUBUK",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "SUSU DANCOW FULL CREAM",
+      "satuan": "gram",
+      "burn_rate_mean": 20.481,
+      "burn_rate_std": 22.531,
+      "burn_rate_30d": 16.452,
+      "burn_rate_weekday": 15.0,
+      "burn_rate_weekend": 27.811
+    },
+    {
+      "nama": "SWEET TAKOYAKI",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "TAHU",
+      "satuan": "pcs",
+      "burn_rate_mean": 4.785,
+      "burn_rate_std": 4.142,
+      "burn_rate_30d": 4.0,
+      "burn_rate_weekday": 3.646,
+      "burn_rate_weekend": 6.308
+    },
+    {
+      "nama": "TBM",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "TEH OCHA",
+      "satuan": "gram",
+      "burn_rate_mean": 15.524,
+      "burn_rate_std": 17.157,
+      "burn_rate_30d": 12.968,
+      "burn_rate_weekday": 10.646,
+      "burn_rate_weekend": 22.047
+    },
+    {
+      "nama": "TEH TUBRUK GOALPARA",
+      "satuan": "gram",
+      "burn_rate_mean": 17.899,
+      "burn_rate_std": 15.546,
+      "burn_rate_30d": 19.936,
+      "burn_rate_weekday": 13.106,
+      "burn_rate_weekend": 24.308
+    },
+    {
+      "nama": "TELUR",
+      "satuan": "pcs",
+      "burn_rate_mean": 17.398,
+      "burn_rate_std": 12.85,
+      "burn_rate_30d": 12.29,
+      "burn_rate_weekday": 11.933,
+      "burn_rate_weekend": 24.706
+    },
+    {
+      "nama": "TEPUNG ROTI",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "TERIGU",
+      "satuan": "gram",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "THAI TEA",
+      "satuan": "gram",
+      "burn_rate_mean": 10.684,
+      "burn_rate_std": 14.044,
+      "burn_rate_30d": 6.452,
+      "burn_rate_weekday": 8.186,
+      "burn_rate_weekend": 14.024
+    },
+    {
+      "nama": "THOUSAND ISLAND",
+      "satuan": "gram",
+      "burn_rate_mean": 33.721,
+      "burn_rate_std": 88.939,
+      "burn_rate_30d": 15.484,
+      "burn_rate_weekday": 31.637,
+      "burn_rate_weekend": 36.509
+    },
+    {
+      "nama": "TOMAT",
+      "satuan": "gram",
+      "burn_rate_mean": 116.975,
+      "burn_rate_std": 105.541,
+      "burn_rate_30d": 76.452,
+      "burn_rate_weekday": 88.252,
+      "burn_rate_weekend": 155.385
+    },
+    {
+      "nama": "TULANG BALUNG",
+      "satuan": "gram",
+      "burn_rate_mean": 29.451,
+      "burn_rate_std": 21.072,
+      "burn_rate_30d": 20.903,
+      "burn_rate_weekday": 20.509,
+      "burn_rate_weekend": 41.408
+    },
+    {
+      "nama": "TUSUK SATE",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "VANILLA",
+      "satuan": "gram",
+      "burn_rate_mean": 119.62,
+      "burn_rate_std": 124.496,
+      "burn_rate_30d": 58.065,
+      "burn_rate_weekday": 81.969,
+      "burn_rate_weekend": 169.97
+    },
+    {
+      "nama": "WADAH MIRUKU",
+      "satuan": "pcs",
+      "burn_rate_mean": 0.0,
+      "burn_rate_std": 0.0,
+      "burn_rate_30d": 0.0,
+      "burn_rate_weekday": 0.0,
+      "burn_rate_weekend": 0.0
+    },
+    {
+      "nama": "WASABI",
+      "satuan": "gram",
+      "burn_rate_mean": 33.721,
+      "burn_rate_std": 88.939,
+      "burn_rate_30d": 15.484,
+      "burn_rate_weekday": 31.637,
+      "burn_rate_weekend": 36.509
+    },
+    {
+      "nama": "WIJEN",
+      "satuan": "gram",
+      "burn_rate_mean": 10.159,
+      "burn_rate_std": 8.118,
+      "burn_rate_30d": 6.742,
+      "burn_rate_weekday": 7.659,
+      "burn_rate_weekend": 13.502
+    },
+    {
+      "nama": "WORTEL",
+      "satuan": "gram",
+      "burn_rate_mean": 537.371,
+      "burn_rate_std": 380.917,
+      "burn_rate_30d": 397.327,
+      "burn_rate_weekday": 384.046,
+      "burn_rate_weekend": 742.409
+    },
+    {
+      "nama": "YAKULT",
+      "satuan": "pcs",
+      "burn_rate_mean": 1.385,
+      "burn_rate_std": 1.651,
+      "burn_rate_30d": 0.871,
+      "burn_rate_weekday": 0.934,
+      "burn_rate_weekend": 1.988
+    },
+    {
+      "nama": "YOGHURT",
+      "satuan": "ml",
+      "burn_rate_mean": 155.696,
+      "burn_rate_std": 163.4,
+      "burn_rate_30d": 87.097,
+      "burn_rate_weekday": 109.956,
+      "burn_rate_weekend": 216.864
+    }
+  ]
+}

@@ -1,42 +1,268 @@
 import { Router } from "express";
 import Joi from "joi";
 import { query, tx } from "../db.js";
-import { asyncHandler, validate } from "../http.js";
+import {
+  MODEL_VERSI_DS_DEFAULT,
+  muatKamusBaselineDS,
+  susunJadwalPrediksiDS,
+} from "../domain/prediksi.js";
+import { rekomendasiBelanja, statusStok } from "../domain/stok.js";
+import { AppError, asyncHandler, validate } from "../http.js";
+import { daftarBahanStok } from "../repo.js";
 
 const r = Router();
-const tanggal = Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/);
+const polaTanggal = Joi.string()
+  .pattern(/^\d{4}-\d{2}-\d{2}$/)
+  .message("Tanggal harus berformat YYYY-MM-DD");
+
+const itemPrediksi = Joi.object({
+  tanggal: polaTanggal.required(),
+  bahan_id: Joi.string().uuid(),
+  nama_bahan: Joi.string().trim().min(1).max(100),
+  jumlah_prediksi: Joi.number().min(0).required(),
+})
+  .or("bahan_id", "nama_bahan")
+  .messages({
+    "object.missing": "Setiap baris prediksi wajib menyertakan bahan_id (UUID) atau nama_bahan.",
+  });
 
 const skemaKirim = Joi.object({
-  model_versi: Joi.string().max(50).required(),
-  data: Joi.array()
-    .items(Joi.object({ tanggal: tanggal.required(), bahan_id: Joi.string().uuid().required(), jumlah_prediksi: Joi.number().min(0).required() }))
-    .min(1)
-    .max(1000)
-    .required(),
+  model_versi: Joi.string().trim().min(1).max(50).required(),
+  data: Joi.array().items(itemPrediksi).min(1).max(5000).required(),
 });
+
+const skemaQuery = Joi.object({
+  tanggal: polaTanggal,
+  dari: polaTanggal,
+  sampai: polaTanggal,
+  bahan_id: Joi.string().uuid(),
+  limit: Joi.number().integer().min(1).max(2000).default(500),
+});
+
+const skemaGenerate = Joi.object({
+  tanggal_mulai: polaTanggal,
+  hari: Joi.number().integer().min(1).max(30).default(7),
+  buffer_pct: Joi.number().min(0).max(0.5).default(0),
+  timpa_model_lain: Joi.boolean().default(false),
+});
+
+const skemaRingkasan = Joi.object({
+  tanggal: polaTanggal,
+});
+
+export async function generateDanSimpanPrediksiDS(c, opsi = {}) {
+  const {
+    tanggal_mulai,
+    hari = 7,
+    buffer_pct = 0,
+    timpa_model_lain = false,
+  } = opsi;
+
+  const tanggalMulai =
+    tanggal_mulai ??
+    (await c.query("select (now() at time zone 'Asia/Jakarta')::date::text as d")).rows[0].d;
+
+  const { rows: daftarBahan } = await c.query(
+    "select id, nama, satuan, aktif from bahan where aktif = true order by nama",
+  );
+
+  // Ambil rata-rata pemakaian aktual terbaru dari pergerakan penjualan 14 hari terakhir di DB (bila ada)
+  const { rows: aktualRows } = await c.query(
+    `select bahan_id, avg(pemakaian_harian)::numeric(12,3) as rata_harian
+       from (
+         select bahan_id, tanggal, sum(-jumlah) as pemakaian_harian
+           from stok_movement
+          where tipe = 'penjualan'
+            and jumlah < 0
+            and tanggal >= ($1::date - interval '14 days')
+            and tanggal <= $1::date
+          group by bahan_id, tanggal
+       ) rekap
+      group by bahan_id`,
+    [tanggalMulai],
+  );
+
+  const rataAktualPerBahan = new Map(
+    aktualRows.map((row) => [row.bahan_id, Number(row.rata_harian)]),
+  );
+  const { modelVersi, map: kamusBaseline } = muatKamusBaselineDS();
+
+  const jadwal = susunJadwalPrediksiDS({
+    daftarBahan,
+    tanggalMulai,
+    hari,
+    kamusBaseline,
+    rataAktualPerBahan,
+    bufferWastePct: buffer_pct,
+  });
+
+  let disimpan = 0;
+  for (const row of jadwal) {
+    const res = await c.query(
+      `insert into prediksi_pemakaian (tanggal, bahan_id, jumlah_prediksi, model_versi)
+       values ($1, $2, $3, $4)
+       on conflict (tanggal, bahan_id) do update
+         set jumlah_prediksi = excluded.jumlah_prediksi,
+             model_versi = excluded.model_versi,
+             dibuat_pada = now()
+       where $5::boolean
+          or prediksi_pemakaian.model_versi is null
+          or prediksi_pemakaian.model_versi like 'ds-%'`,
+      [row.tanggal, row.bahan_id, row.jumlah_prediksi, modelVersi || MODEL_VERSI_DS_DEFAULT, timpa_model_lain],
+    );
+    disimpan += res.rowCount;
+  }
+
+  return {
+    model_versi: modelVersi || MODEL_VERSI_DS_DEFAULT,
+    tanggal_mulai: tanggalMulai,
+    hari,
+    bahan_aktif: daftarBahan.length,
+    baris_dihitung: jadwal.length,
+    baris_disimpan: disimpan,
+  };
+}
 
 r.post("/", validate(skemaKirim), asyncHandler(async (req, res) => {
   const { model_versi, data } = req.body;
-  await tx(async (c) => {
+
+  const hasil = await tx(async (c) => {
+    // Bila pengirim memakai nama_bahan (tanpa UUID bahan_id), petakan otomatis ke bahan.id
+    const butuhLookup = data.some((d) => !d.bahan_id && d.nama_bahan);
+    const petaNamaKeId = new Map();
+
+    if (butuhLookup) {
+      const { rows } = await c.query("select id, nama from bahan");
+      for (const b of rows) {
+        petaNamaKeId.set(String(b.nama).trim().toUpperCase(), b.id);
+      }
+    }
+
+    const namaTidakDikenal = new Set();
+    const siapSimpan = [];
+
     for (const d of data) {
+      let idBahan = d.bahan_id;
+      if (!idBahan && d.nama_bahan) {
+        idBahan = petaNamaKeId.get(String(d.nama_bahan).trim().toUpperCase());
+        if (!idBahan) {
+          namaTidakDikenal.add(d.nama_bahan);
+          continue;
+        }
+      }
+      siapSimpan.push({
+        tanggal: d.tanggal,
+        bahan_id: idBahan,
+        jumlah_prediksi: Math.round(Number(d.jumlah_prediksi) * 1000) / 1000,
+      });
+    }
+
+    if (namaTidakDikenal.size > 0) {
+      throw new AppError(
+        422,
+        "RELASI_TIDAK_VALID",
+        "Sebagian nama_bahan tidak ditemukan pada master bahan.",
+        [...namaTidakDikenal],
+      );
+    }
+
+    for (const d of siapSimpan) {
       await c.query(
         `insert into prediksi_pemakaian (tanggal, bahan_id, jumlah_prediksi, model_versi)
-         values ($1,$2,$3,$4)
+         values ($1, $2, $3, $4)
          on conflict (tanggal, bahan_id) do update
-           set jumlah_prediksi = excluded.jumlah_prediksi, model_versi = excluded.model_versi, dibuat_pada = now()`,
+           set jumlah_prediksi = excluded.jumlah_prediksi,
+               model_versi = excluded.model_versi,
+               dibuat_pada = now()`,
         [d.tanggal, d.bahan_id, d.jumlah_prediksi, model_versi],
       );
     }
+
+    return { diterima: siapSimpan.length, model_versi };
   });
-  res.status(201).json({ data: { diterima: data.length, model_versi } });
+
+  res.status(201).json({ data: hasil });
 }));
 
-r.get("/", validate(Joi.object({ tanggal }), "query"), asyncHandler(async (req, res) => {
+r.post("/generate", validate(skemaGenerate), asyncHandler(async (req, res) => {
+  const hasil = await tx((c) => generateDanSimpanPrediksiDS(c, req.body));
+  res.status(201).json({ data: hasil });
+}));
+
+r.get("/ringkasan", validate(skemaRingkasan, "query"), asyncHandler(async (req, res) => {
+  const targetTanggal =
+    req.query.tanggal ??
+    (await query("select ((now() at time zone 'Asia/Jakarta')::date + 1)::text as d")).rows[0].d;
+
+  const bahanRows = await daftarBahanStok({ query }, targetTanggal);
+  const bahanAktif = bahanRows.filter((b) => b.aktif);
+
+  const rekomendasi = rekomendasiBelanja(
+    bahanAktif.map((b) => ({
+      bahan: b,
+      stok: Number(b.stok),
+      prediksi: Number(b.prediksi),
+    })),
+  );
+
+  const { rows: infoModel } = await query(
+    `select distinct model_versi
+       from prediksi_pemakaian
+      where tanggal = $1::date and model_versi is not null
+      order by model_versi`,
+    [targetTanggal],
+  );
+
+  const items = bahanAktif.map((b) => {
+    const stok = Number(b.stok);
+    const prediksi = Number(b.prediksi);
+    const minimum = Number(b.stok_minimum);
+    const proyeksiSisa = Math.round((stok - prediksi) * 1000) / 1000;
+    return {
+      bahan_id: b.id,
+      nama: b.nama,
+      satuan: b.satuan,
+      kategori: b.kategori,
+      stok,
+      stok_minimum: minimum,
+      stok_target: Number(b.stok_target),
+      jumlah_prediksi: prediksi,
+      proyeksi_sisa: proyeksiSisa,
+      status_saat_ini: statusStok(stok, minimum),
+      status_proyeksi_besok: statusStok(proyeksiSisa, minimum),
+    };
+  });
+
+  const terprediksi = items.filter((i) => i.jumlah_prediksi > 0).length;
+
+  res.json({
+    data: {
+      tanggal: targetTanggal,
+      memakai_prediksi: terprediksi > 0,
+      model_aktif: infoModel.map((m) => m.model_versi),
+      total_bahan_aktif: items.length,
+      total_bahan_terprediksi: terprediksi,
+      total_rekomendasi_belanja: rekomendasi.length,
+      rekomendasi_belanja: rekomendasi,
+      items,
+    },
+  });
+}));
+
+r.get("/", validate(skemaQuery, "query"), asyncHandler(async (req, res) => {
+  const { tanggal = null, dari = null, sampai = null, bahan_id = null, limit = 500 } = req.query;
   const { rows } = await query(
-    `select p.tanggal, p.bahan_id, b.nama, b.satuan, p.jumlah_prediksi, p.model_versi
-       from prediksi_pemakaian p join bahan b on b.id = p.bahan_id
-      where ($1::date is null or p.tanggal = $1) order by p.tanggal desc, b.nama limit 500`,
-    [req.query.tanggal ?? null],
+    `select p.tanggal::text as tanggal, p.bahan_id, b.nama, b.satuan, b.kategori,
+            p.jumlah_prediksi::float8 as jumlah_prediksi, p.model_versi
+       from prediksi_pemakaian p
+       join bahan b on b.id = p.bahan_id
+      where ($1::date is null or p.tanggal = $1::date)
+        and ($2::date is null or p.tanggal >= $2::date)
+        and ($3::date is null or p.tanggal <= $3::date)
+        and ($4::uuid is null or p.bahan_id = $4::uuid)
+      order by p.tanggal desc, b.nama
+      limit $5`,
+    [tanggal, dari, sampai, bahan_id, limit],
   );
   res.json({ data: rows });
 }));

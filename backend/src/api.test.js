@@ -80,6 +80,13 @@ describe.skipIf(!url)("API (integrasi)", () => {
   it("prediksi dari tim Data Science ikut menentukan rekomendasi", async () => {
     const p = await api().post("/api/v1/prediksi").send({ model_versi: "dummy-v1", data: [{ tanggal: "2026-11-05", bahan_id: id.beras, jumlah_prediksi: 35 }] });
     expect(p.status).toBe(201);
+    const pNama = await api().post("/api/v1/prediksi").send({ model_versi: "ds-burnrate-v1", data: [{ tanggal: "2026-11-06", nama_bahan: "Beras", jumlah_prediksi: 32 }] });
+    expect(pNama.status).toBe(201);
+    const gen = await api().post("/api/v1/prediksi/generate").send({ tanggal_mulai: "2026-11-07", hari: 2 });
+    expect(gen.status).toBe(201);
+    const ringkasan = await api().get("/api/v1/prediksi/ringkasan?tanggal=2026-11-05");
+    expect(ringkasan.status).toBe(200);
+    expect(ringkasan.body.data.memakai_prediksi).toBe(true);
     const r = await api().post("/api/v1/opname").send({ tanggal: "2026-11-04", items: [{ bahan_id: id.beras, jumlah_aktual: 40 }, { bahan_id: id.ayam, jumlah_aktual: 3 }] });
     expect(r.body.data.memakai_prediksi).toBe(true);
     const beras = r.body.data.belanja.find((b) => b.nama === "Beras");
