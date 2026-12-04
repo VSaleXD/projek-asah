@@ -44,6 +44,25 @@ Mengambil ringkasan proyeksi stok esok hari (`proyeksi_sisa = stok - jumlah_pred
 ### D. `GET /api/v1/prediksi?tanggal=YYYY-MM-DD&dari=...&sampai=...&bahan_id=...`
 Mengambil daftar data mentah `prediksi_pemakaian` dengan filter tanggal tunggal maupun rentang tanggal.
 
+### E. `POST /api/v1/prediksi/generate-ml`
+Memanggil model XGBoost Modal untuk satu tanggal target, memetakan 17 ID bahan model ke bahan database berdasarkan nama yang harus aktif dan bersatuan gram, lalu menyimpan hasil tervalidasi. Jika seluruh 17 hasil versi `ae-daily17-2.1.0` sudah ada untuk tanggal itu, hasil tersimpan digunakan kembali tanpa inference baru. Prediksi model selain `ds-*` tidak akan ditimpa.
+
+Backend memerlukan `ML_API_URL`, `ML_MODAL_KEY`, dan `ML_MODAL_SECRET` pada `backend/.env` atau environment deployment. Salin nama variabel dari `backend/.env.example`; jangan meletakkan token di frontend atau version control.
+
+**Contoh request:**
+```json
+{
+  "prediction_date": "2026-12-05",
+  "is_store_closed": 0,
+  "is_ramadan_period": 0,
+  "konfirmasi_histori_lengkap": true,
+  "konfirmasi_resep_dan_satuan": true,
+  "konfirmasi_tanpa_buffer": true
+}
+```
+
+Konfirmasi histori diperlukan karena aplikasi belum memiliki penanda bahwa seluruh penjualan harian sudah tercatat dan tidak menyimpan riwayat `buffer_pct`. Backend menyusun 476 baris dari pergerakan `stok_movement` tipe `penjualan`, untuk 28 tanggal kalender sebelum target. Nama bahan yang tidak cocok, bahan nonaktif/non-gram, histori tidak valid, atau respons ML yang tidak sesuai kontrak akan menghentikan proses tanpa menyimpan hasil.
+
 ---
 
 ## 2. Cara Mengisi Prediksi ke Database / Server

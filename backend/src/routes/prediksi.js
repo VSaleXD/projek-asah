@@ -9,6 +9,11 @@ import {
 import { rekomendasiBelanja, statusStok } from "../domain/stok.js";
 import { AppError, asyncHandler, validate } from "../http.js";
 import { daftarBahanStok } from "../repo.js";
+import {
+  ML_INGREDIENTS,
+  ML_PREDICTION_VERSION,
+  requestForecast,
+} from "../services/forecast.js";
 
 const r = Router();
 const polaTanggal = Joi.string()
@@ -49,6 +54,92 @@ const skemaGenerate = Joi.object({
 const skemaRingkasan = Joi.object({
   tanggal: polaTanggal,
 });
+
+const skemaGenerateML = Joi.object({
+  prediction_date: polaTanggal
+    .custom((value, helpers) => {
+      const date = new Date(`${value}T00:00:00.000Z`);
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+        ? value
+        : helpers.error("date.base");
+    })
+    .required(),
+  is_store_closed: Joi.number().integer().valid(0, 1).required(),
+  is_ramadan_period: Joi.number().integer().valid(0, 1).required(),
+  konfirmasi_histori_lengkap: Joi.boolean().valid(true).required(),
+  konfirmasi_resep_dan_satuan: Joi.boolean().valid(true).required(),
+  konfirmasi_tanpa_buffer: Joi.boolean().valid(true).required(),
+});
+
+async function muatPemetaanBahan(db) {
+  const namaModel = ML_INGREDIENTS.map((item) => item.nama);
+  const { rows } = await db.query(
+    "select id, nama, satuan, aktif from bahan where upper(nama) = any($1::text[])",
+    [namaModel],
+  );
+  const bahanByNama = new Map(rows.map((item) => [String(item.nama).trim().toUpperCase(), item]));
+  const mapping = [];
+
+  for (const ingredient of ML_INGREDIENTS) {
+    const bahan = bahanByNama.get(ingredient.nama);
+    if (!bahan || !bahan.aktif || String(bahan.satuan).trim().toLowerCase() !== "gram") {
+      throw new AppError(
+        409,
+        "PEMETAAN_BAHAN_TIDAK_VALID",
+        `Bahan model "${ingredient.nama}" harus tersedia, aktif, dan menggunakan satuan gram.`,
+      );
+    }
+    mapping.push({ id_bahan: ingredient.id_bahan, bahan_id: bahan.id });
+  }
+
+  if (
+    mapping.length !== ML_INGREDIENTS.length ||
+    new Set(mapping.map((item) => item.bahan_id)).size !== ML_INGREDIENTS.length
+  ) {
+    throw new AppError(409, "PEMETAAN_BAHAN_TIDAK_VALID", "Pemetaan 17 bahan model tidak unik.");
+  }
+  return mapping;
+}
+
+async function muatHistoriML(db, tanggalTarget, mapping) {
+  const { rows } = await db.query(
+    `with mapping as (
+       select * from jsonb_to_recordset($2::jsonb)
+         as x(id_bahan integer, bahan_id uuid)
+     ), kalender as (
+       select ($1::date + n)::date as tanggal
+         from generate_series(-28, -1) as g(n)
+     )
+     select k.tanggal::text as tanggal, m.id_bahan,
+            coalesce(sum(-s.jumlah), 0)::float8 as total_pemakaian
+       from mapping m
+       cross join kalender k
+       left join stok_movement s
+         on s.bahan_id = m.bahan_id
+        and s.tanggal = k.tanggal
+        and s.tipe = 'penjualan'
+        and s.jumlah < 0
+      group by k.tanggal, m.id_bahan
+      order by m.id_bahan, k.tanggal`,
+    [tanggalTarget, JSON.stringify(mapping)],
+  );
+
+  const history = rows.map((row) => ({
+    tanggal: row.tanggal,
+    id_bahan: Number(row.id_bahan),
+    total_pemakaian: Number(row.total_pemakaian),
+    satuan_dasar: "gram",
+  }));
+  const kunciUnik = new Set(history.map((item) => `${item.tanggal}:${item.id_bahan}`));
+  if (
+    history.length !== ML_INGREDIENTS.length * 28 ||
+    kunciUnik.size !== history.length ||
+    history.some((item) => !Number.isFinite(item.total_pemakaian) || item.total_pemakaian < 0)
+  ) {
+    throw new AppError(409, "HISTORI_TIDAK_LENGKAP", "Histori 28 hari tidak lengkap atau tidak valid.");
+  }
+  return history;
+}
 
 export async function generateDanSimpanPrediksiDS(c, opsi = {}) {
   const {
@@ -187,6 +278,78 @@ r.post("/", validate(skemaKirim), asyncHandler(async (req, res) => {
 r.post("/generate", validate(skemaGenerate), asyncHandler(async (req, res) => {
   const hasil = await tx((c) => generateDanSimpanPrediksiDS(c, req.body));
   res.status(201).json({ data: hasil });
+}));
+
+r.post("/generate-ml", validate(skemaGenerateML), asyncHandler(async (req, res) => {
+  const {
+    prediction_date,
+    is_store_closed,
+    is_ramadan_period,
+  } = req.body;
+  const mapping = await muatPemetaanBahan({ query });
+  const bahanIds = mapping.map((item) => item.bahan_id);
+
+  const { rows: tersimpan } = await query(
+    `select bahan_id, model_versi
+       from prediksi_pemakaian
+      where tanggal = $1::date and bahan_id = any($2::uuid[])`,
+    [prediction_date, bahanIds],
+  );
+  if (
+    tersimpan.length === ML_INGREDIENTS.length &&
+    tersimpan.every((item) => item.model_versi === ML_PREDICTION_VERSION)
+  ) {
+    return res.json({
+      data: { tanggal: prediction_date, model_versi: ML_PREDICTION_VERSION, diterima: tersimpan.length, digunakan_kembali: true },
+    });
+  }
+
+  const history = await muatHistoriML({ query }, prediction_date, mapping);
+  const forecast = await requestForecast(
+    {
+      prediction_date,
+      is_store_closed,
+      is_ramadan_period,
+      history,
+    },
+    mapping,
+  );
+
+  const disimpan = await tx(async (c) => {
+    let jumlah = 0;
+    for (const item of forecast.data) {
+      const result = await c.query(
+        `insert into prediksi_pemakaian (tanggal, bahan_id, jumlah_prediksi, model_versi)
+         values ($1, $2, $3, $4)
+         on conflict (tanggal, bahan_id) do update
+           set jumlah_prediksi = excluded.jumlah_prediksi,
+               model_versi = excluded.model_versi,
+               dibuat_pada = now()
+         where prediksi_pemakaian.model_versi is null
+            or prediksi_pemakaian.model_versi like 'ds-%'
+            or prediksi_pemakaian.model_versi = $4`,
+        [item.tanggal, item.bahan_id, item.jumlah_prediksi, forecast.model_versi],
+      );
+      jumlah += result.rowCount;
+    }
+    if (jumlah !== ML_INGREDIENTS.length) {
+      throw new AppError(
+        409,
+        "PREDIKSI_MODEL_LAIN",
+        "Prediksi untuk tanggal ini sudah berisi hasil dari model lain; hasil ML tidak disimpan.",
+      );
+    }
+    return jumlah;
+  });
+
+  res.status(201).json({
+    data: {
+      tanggal: prediction_date,
+      model_versi: forecast.model_versi,
+      diterima: disimpan,
+      digunakan_kembali: false,
+    },
+  });
 }));
 
 r.get("/ringkasan", validate(skemaRingkasan, "query"), asyncHandler(async (req, res) => {
