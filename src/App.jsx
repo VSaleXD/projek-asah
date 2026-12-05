@@ -7,6 +7,7 @@ import Penjualan from './pages/Penjualan.jsx'
 import Opname from './pages/Opname.jsx'
 import Belanja from './pages/Belanja.jsx'
 import Riwayat from './pages/Riwayat.jsx'
+import Prediksi from './pages/Prediksi.jsx'
 import Login from './pages/Login.jsx'
 import './style/japanese.css'
 
@@ -29,6 +30,7 @@ function RuteTerlindungi() {
           <Route path="/opname" element={<Opname />} />
           <Route path="/belanja" element={<Belanja />} />
           <Route path="/riwayat" element={<Riwayat />} />
+          <Route path="/prediksi" element={<Prediksi />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

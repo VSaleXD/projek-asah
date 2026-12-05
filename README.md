@@ -61,10 +61,18 @@ aktual.
 - Penandaan bahan yang sudah dibeli.
 - Berbagi daftar belanja melalui WhatsApp dan cetak.
 - Riwayat pergerakan stok dengan filter.
+- Prediksi pemakaian ML untuk 17 bahan, termasuk penyimpanan dan tampilan hasil.
 - Satu kode akses staf bersama.
 
-Prediksi pemakaian disiapkan untuk tim Data Science melalui endpoint API yang
-tersedia. Model prediksi dan fitur AI tidak dibuat oleh bagian Full-Stack.
+Model XGBoost di-host di Modal dan dipanggil dari backend; kredensial tidak
+dikirim ke frontend. Staf dapat menjalankan prediksi melalui halaman
+**Prediksi pemakaian** setelah mengonfirmasi kelengkapan histori, kesesuaian
+resep/satuan, dan tidak adanya buffer tambahan pada penjualan 28 hari terakhir.
+Hasil prediksi merupakan informasi pendukung, bukan jumlah belanja.
+
+Untuk konfigurasi lokal, salin `backend/.env.example` menjadi `backend/.env`,
+lalu isi `DATABASE_URL`, `KODE_AKSES` (jika dipakai), serta kredensial Modal
+yang valid. Jangan menyimpan token di repository, frontend, atau log.
 
 ## Di Luar Scope
 
