@@ -1,7 +1,8 @@
 import express from "express";
 import request from "supertest";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { errorHandler } from "../http.js";
+import { ML_INGREDIENTS, ML_MODEL_VERSION, ML_PREDICTION_VERSION } from "../services/forecast.js";
 
 const mockRows = {
   bahan: [
@@ -17,6 +18,12 @@ const mockRows = {
     },
   ],
   prediksi: [],
+  mlBahan: ML_INGREDIENTS.map((item, index) => ({
+    id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
+    nama: item.nama,
+    satuan: "gram",
+    aktif: true,
+  })),
 };
 
 vi.mock("../db.js", () => {
@@ -29,6 +36,30 @@ vi.mock("../db.js", () => {
           const pred = mockRows.prediksi.find((p) => p.bahan_id === b.id && p.tanggal === tgl);
           return { ...b, stok: 4000, prediksi: pred ? pred.jumlah_prediksi : 0 };
         }),
+      };
+    }
+    if (teks.includes("where upper(nama) = any")) {
+      return { rows: mockRows.mlBahan };
+    }
+    if (teks.includes("jsonb_to_recordset")) {
+      const [target, mappingJson] = params;
+      const mapping = JSON.parse(mappingJson);
+      return {
+        rows: mapping.flatMap((item) => Array.from({ length: 28 }, (_, index) => {
+          const date = new Date(`${target}T00:00:00.000Z`);
+          date.setUTCDate(date.getUTCDate() - 28 + index);
+          return {
+            tanggal: date.toISOString().slice(0, 10),
+            id_bahan: item.id_bahan,
+            total_pemakaian: 0,
+          };
+        })),
+      };
+    }
+    if (teks.includes("select bahan_id, model_versi") && teks.includes("from prediksi_pemakaian")) {
+      const [tanggal, bahanIds] = params;
+      return {
+        rows: mockRows.prediksi.filter((item) => item.tanggal === tanggal && bahanIds.includes(item.bahan_id)),
       };
     }
     if (teks.includes("select id, nama") && teks.includes("from bahan")) {
@@ -45,9 +76,9 @@ vi.mock("../db.js", () => {
         // Jika dari generate (5 parameter) dan timpa=false serta bukan model ds-*, lewati
         if (
           params.length === 5 &&
-          !timpa &&
           eksisting.model_versi &&
-          !eksisting.model_versi.startsWith("ds-")
+          !eksisting.model_versi.startsWith("ds-") &&
+          eksisting.model_versi !== timpa
         ) {
           return { rowCount: 0, rows: [] };
         }
@@ -94,6 +125,10 @@ function buatTestApp() {
 describe("Endpoint API /api/v1/prediksi", () => {
   beforeEach(() => {
     mockRows.prediksi = [];
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it("menerima pengiriman prediksi menggunakan nama_bahan (tanpa perlu UUID)", async () => {
@@ -165,5 +200,79 @@ describe("Endpoint API /api/v1/prediksi", () => {
     // Stok 4000 - prediksi 2200 = sisa 1800 (< minimum 3573.15 -> memicu rekomendasi belanja!)
     expect(ringkasan.body.data.total_rekomendasi_belanja).toBe(1);
     expect(ringkasan.body.data.rekomendasi_belanja[0].alasan).toBe("prediksi_pemakaian");
+  });
+
+  it("menghasilkan 17 prediksi Modal, menyimpannya, lalu memakai ulang hasil yang sama", async () => {
+    vi.stubEnv("ML_API_URL", "https://ml.example.test");
+    vi.stubEnv("ML_MODAL_KEY", "test-key");
+    vi.stubEnv("ML_MODAL_SECRET", "test-secret");
+    const prediction = {
+      prediction_date: "2026-12-10",
+      is_store_closed: 0,
+      is_ramadan_period: 0,
+      konfirmasi_histori_lengkap: true,
+      konfirmasi_resep_dan_satuan: true,
+      konfirmasi_tanpa_buffer: true,
+    };
+    const responseBody = {
+      model_version: ML_MODEL_VERSION,
+      predictions: ML_INGREDIENTS.map((item, index) => ({
+        tanggal: prediction.prediction_date,
+        id_bahan: item.id_bahan,
+        nama_bahan: item.nama,
+        satuan_dasar: "gram",
+        predicted_usage: index + 10,
+      })),
+    };
+    let payloadML;
+    const fetchMock = vi.fn(async (_url, options) => {
+      payloadML = JSON.parse(options.body);
+      return { ok: true, json: async () => responseBody };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const app = buatTestApp();
+
+    const res = await request(app).post("/api/v1/prediksi/generate-ml").send(prediction);
+
+    expect(res.status).toBe(201);
+    expect(res.body.data).toMatchObject({
+      tanggal: prediction.prediction_date,
+      model_versi: ML_PREDICTION_VERSION,
+      diterima: 17,
+      digunakan_kembali: false,
+    });
+    expect(payloadML.history).toHaveLength(476);
+    expect(new Set(payloadML.history.map((item) => `${item.tanggal}:${item.id_bahan}`)).size).toBe(476);
+    const historyDates = payloadML.history.map((item) => item.tanggal).sort();
+    expect(historyDates[0]).toBe("2026-11-12");
+    expect(historyDates[historyDates.length - 1]).toBe("2026-12-09");
+    expect(mockRows.prediksi).toHaveLength(17);
+
+    const cached = await request(app).post("/api/v1/prediksi/generate-ml").send(prediction);
+    expect(cached.status).toBe(200);
+    expect(cached.body.data.digunakan_kembali).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("mensyaratkan konfirmasi kelengkapan histori sebelum meminta prediksi", async () => {
+    vi.stubEnv("ML_API_URL", "https://ml.example.test");
+    vi.stubEnv("ML_MODAL_KEY", "test-key");
+    vi.stubEnv("ML_MODAL_SECRET", "test-secret");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await request(buatTestApp())
+      .post("/api/v1/prediksi/generate-ml")
+      .send({
+        prediction_date: "2026-12-10",
+        is_store_closed: 0,
+        is_ramadan_period: 0,
+        konfirmasi_histori_lengkap: false,
+        konfirmasi_resep_dan_satuan: true,
+        konfirmasi_tanpa_buffer: true,
+      });
+
+    expect(res.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
