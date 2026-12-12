@@ -83,3 +83,19 @@ table { width: 100%; border-collapse: collapse; text-align: left; } th, td { pad
   border-radius: 8px;
   object-fit: cover;
 }
+
+.tengah{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.tengah section {
+  width: min(100%, 600px);
+}
+
+.tengah .card {
+  width: 100%;
+}

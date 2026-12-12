@@ -4,14 +4,13 @@ import { api, pesanError } from '../api/client.js'
 import { Galat, Kosong, Memuat } from '../components/Status.jsx'
 
 const angka = (nilai) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(Number(nilai))
-const hariIni = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' })
 
 export default function Dashboard() {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const muat = useCallback(() => {
     setError('')
-    Promise.all([api.get('/bahan'), api.get('/belanja'), api.get('/penjualan')])
+    Promise.all([api.get('/bahan'), api.get('/belanja'), api.get('/penjualan/ringkasan')])
       .then(([bahan, belanja, penjualan]) => setData({
         bahan: bahan.data.data,
         belanja: belanja.data.data,
@@ -23,13 +22,11 @@ export default function Dashboard() {
 
   const ringkasan = useMemo(() => {
     if (!data) return null
-    const tanggal = hariIni()
-    const penjualanHariIni = data.penjualan.filter((p) => String(p.tanggal).slice(0, 10) === tanggal)
     return {
       menipis: data.bahan.filter((b) => b.aktif && b.status === 'menipis'),
       belumDibeli: data.belanja.filter((b) => !b.sudah_dibeli),
-      transaksi: penjualanHariIni.length,
-      porsi: penjualanHariIni.reduce((total, item) => total + Number(item.total_porsi || 0), 0),
+      transaksi: Number(data.penjualan.transaksi),
+      porsi: Number(data.penjualan.porsi),
     }
   }, [data])
 

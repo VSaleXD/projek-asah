@@ -6,6 +6,16 @@ import { pemakaianDariPenjualan } from "../domain/stok.js";
 
 const r = Router();
 const tanggal = Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).message("Tanggal harus berformat YYYY-MM-DD");
+const tanggalValid = Joi.string()
+  .pattern(/^\d{4}-\d{2}-\d{2}$/)
+  .custom((value, helpers) => {
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+      ? value
+      : helpers.error("date.base");
+  })
+  .messages({ "date.base": "Tanggal tidak valid." });
+const skemaRingkasan = Joi.object({ tanggal: tanggalValid });
 
 const buat = Joi.object({
   tanggal: tanggal.required(),
@@ -23,6 +33,18 @@ r.get("/", asyncHandler(async (_req, res) => {
       group by p.id order by p.tanggal desc, p.dibuat_pada desc limit 50`,
   );
   res.json({ data: rows });
+}));
+
+r.get("/ringkasan", validate(skemaRingkasan, "query"), asyncHandler(async (req, res) => {
+  const { rows } = await query(
+    `select count(distinct p.id)::int as transaksi,
+            coalesce(sum(i.qty), 0)::int as porsi
+       from penjualan p
+       join penjualan_item i on i.penjualan_id = p.id
+      where p.tanggal = coalesce($1::date, (now() at time zone 'Asia/Jakarta')::date)`,
+    [req.query.tanggal ?? null],
+  );
+  res.json({ data: rows[0] });
 }));
 
 r.post("/", validate(buat), asyncHandler(async (req, res) => {

@@ -47,7 +47,7 @@ export default function Prediksi() {
         konfirmasi_histori_lengkap: konfirmasi.histori,
         konfirmasi_resep_dan_satuan: konfirmasi.resep,
         konfirmasi_tanpa_buffer: konfirmasi.buffer,
-      })
+      }, { timeout: 125_000 })
       const { diterima, digunakan_kembali: digunakanKembali } = response.data.data
       setStatus({
         type: 'berhasil',
