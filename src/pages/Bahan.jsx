@@ -18,7 +18,7 @@ export default function Bahan() {
   const [status, setStatus] = useState(null)
   const [cari, setCari] = useState('')
   const [filterStatus, setFilterStatus] = useState('semua')
-  const muat = useCallback(() => {
+  const muat = useCallback((force = false) => {
     setError('')
     api.get('/bahan').then((r) => setBahan(r.data.data)).catch((e) => setError(ambilPesan(e)))
   }, [])
@@ -53,14 +53,14 @@ export default function Bahan() {
     (b.nama + ' ' + (b.kategori || '')).toLocaleLowerCase('id-ID').includes(keyword)
   )
   const cards = [
-    { label: 'Total bahan aktif', value: stats.total, note: 'Seluruh bahan yang dipantau', icon: 'box', tone: 'stat-primary' },
+    { label: 'Total bahan', value: stats.total, note: 'Seluruh bahan yang dipantau', icon: 'box', tone: 'stat-primary' },
     { label: 'Stok aman', value: stats.aman, note: 'Stok mencukupi batas minimum', icon: 'tick', tone: 'stat-green' },
     { label: 'Stok menipis', value: stats.menipis, note: 'Di bawah batas minimum', icon: 'alert', tone: 'stat-gold' },
     { label: 'Stok habis', value: stats.habis, note: 'Jumlah stok nol atau kurang', icon: 'empty', tone: '' },
   ]
 
   return <section className="inventory-page">
-    <PageTitle subjudul="Pantau ketersediaan, batas minimum, dan kebutuhan bahan dapur." aksi={
+    <PageTitle aksi={
       <div className="inventory-actions">
         <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan" placeholder="Cari nama atau kategori…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
         <button className="button cashier-action" type="button" onClick={bukaTambah}><UiIcon name="plus" size={19}/> Tambah bahan</button>
