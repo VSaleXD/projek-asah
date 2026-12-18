@@ -74,6 +74,15 @@ Untuk konfigurasi lokal, salin `backend/.env.example` menjadi `backend/.env`,
 lalu isi `DATABASE_URL`, `KODE_AKSES` (jika dipakai), serta kredensial Modal
 yang valid. Jangan menyimpan token di repository, frontend, atau log.
 
+File data seed di `backend/database/` sengaja tidak disimpan di repository
+publik. Minta paket seed kepada tim Data Science secara privat bila perlu
+menginisialisasi data master; `npm run seed` memerlukan file
+`ds_seed/postgresql_seed_ds_v1.sql`. Generator prediksi baseline juga
+memerlukan file `ds_burn_rate_baseline.json`; atur `DS_BASELINE_PATH` di
+`backend/.env` atau environment deployment ke lokasi file privat tersebut.
+Tanpa file baseline, endpoint generator baseline mengembalikan galat konfigurasi;
+prediksi ML Modal tidak memakai file baseline ini.
+
 ## Di Luar Scope
 
 - Integrasi langsung ke NutaCloud.

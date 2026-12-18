@@ -1,0 +1,915 @@
+From 1876773e165e500a54cc78bf998ad1f91b2b6f15 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Fri, 18 Dec 2026 19:45:15 +0700
+Subject: [PATCH] feat: tambah kasir terintegrasi dengan stok dapur
+
+---
+ README.md                                    |  34 +++
+ backend/migrations/0002_kasir.sql            |  24 ++
+ backend/src/app.js                           |   2 +
+ backend/src/routes/kasir.integration.test.js | 145 ++++++++++++
+ backend/src/routes/kasir.js                  | 150 ++++++++++++
+ backend/src/routes/menu.js                   |  13 +-
+ docs/API.md                                  |  33 +++
+ src/App.jsx                                  |   2 +
+ src/components/sidebar.jsx                   |   2 +-
+ src/pages/Dashboard.jsx                      |   4 +-
+ src/pages/Kasir.jsx                          | 227 +++++++++++++++++++
+ src/pages/Menu.jsx                           |  15 +-
+ src/pages/Penjualan.jsx                      |   2 +-
+ src/style/kasir.css                          |  79 +++++++
+ 14 files changed, 724 insertions(+), 8 deletions(-)
+ create mode 100644 backend/migrations/0002_kasir.sql
+ create mode 100644 backend/src/routes/kasir.integration.test.js
+ create mode 100644 backend/src/routes/kasir.js
+ create mode 100644 src/pages/Kasir.jsx
+ create mode 100644 src/style/kasir.css
+
+diff --git a/README.md b/README.md
+index 0bef2a0..2170f0d 100644
+--- a/README.md
++++ b/README.md
+@@ -115,3 +115,37 @@ proxy Vite meneruskan `/api` ke `http://localhost:3000`.
+ - `src/style/japanese.css` — styling visual aplikasi.
+ - `backend/src/domain/stok.js` — aturan domain stok.
+ - `backend/src/routes/` — endpoint API.
++
++## Kasir (POS)
++
++Halaman **Kasir** (`/kasir`) membuat transaksi langsung dari master menu,
++menghitung total dan kembalian, mencatat pembayaran tunai, QRIS, atau debit,
++serta menampilkan struk cetak dan riwayat transaksi. Pembayaran non-tunai
++dicatat setelah staf mengonfirmasi pembayaran diterima; tidak ada payment gateway.
++Harga bisa diperbarui di **Menu & resep**.
++
++Checkout menggunakan tabel penjualan yang sudah ada dan memotong stok bahan
++sesuai resep dalam satu transaksi database, tanpa buffer. Menu tanpa resep
++memerlukan konfirmasi staf dan tidak memotong stok untuk menu tersebut.
++Rekap penjualan lama tetap dapat digunakan untuk penjualan di luar POS yang
++belum tercatat. **Jangan memasukkan ulang transaksi kasir ke rekap manual.**
++
++Aktifkan fitur dengan menjalankan migrasi pada database yang sudah dikonfigurasi:
++```sh
++cd backend
++npm ci
++npm run migrate
++npm run dev
++```
++Di terminal terpisah, dari root repository:
++```sh
++npm ci
++npm run dev
++```
++Untuk menguji integrasi kasir, gunakan database PostgreSQL khusus test
++(schema public akan direset, **jangan pakai database produksi**):
++```sh
++cd backend
++DATABASE_URL_TEST=postgresql://... npm test -- src/routes/kasir.integration.test.js
++```
++Lihat `docs/API.md` untuk kontrak checkout dan riwayat transaksi.
+diff --git a/backend/migrations/0002_kasir.sql b/backend/migrations/0002_kasir.sql
+new file mode 100644
+index 0000000..ec2c858
+--- /dev/null
++++ b/backend/migrations/0002_kasir.sql
+@@ -0,0 +1,24 @@
++-- Data kasir ditambahkan tanpa mengubah penjualan rekap/manual yang sudah ada.
++alter table penjualan
++  add column kasir_request_id uuid unique,
++  add column kasir_request_hash text,
++  add column metode_bayar text,
++  add column total_harga numeric(15,0),
++  add column jumlah_bayar numeric(15,0),
++  add constraint detail_kasir_valid check (
++    sumber <> 'kasir' or (
++      kasir_request_id is not null and kasir_request_hash is not null
++      and metode_bayar is not null and metode_bayar in ('tunai', 'qris', 'debit')
++      and total_harga is not null and total_harga >= 0
++      and jumlah_bayar is not null and jumlah_bayar >= total_harga
++      and (metode_bayar = 'tunai' or jumlah_bayar = total_harga)
++    )
++  );
++
++alter table penjualan_item
++  add column nama_menu text,
++  add column harga_satuan numeric(12,0) check (harga_satuan >= 0),
++  add column resep_tercatat boolean;
++
++create index penjualan_kasir_tanggal on penjualan (tanggal desc, dibuat_pada desc)
++  where sumber = 'kasir';
+diff --git a/backend/src/app.js b/backend/src/app.js
+index 0d55d09..521058e 100644
+--- a/backend/src/app.js
++++ b/backend/src/app.js
+@@ -4,6 +4,7 @@ import { AppError, errorHandler } from "./http.js";
+ import bahan from "./routes/bahan.js";
+ import belanja from "./routes/belanja.js";
+ import menu from "./routes/menu.js";
++import kasir from "./routes/kasir.js";
+ import opname from "./routes/opname.js";
+ import penjualan from "./routes/penjualan.js";
+ import prediksi from "./routes/prediksi.js";
+@@ -27,6 +28,7 @@ export function buatApp() {
+ 
+   app.use("/api/v1/bahan", bahan);
+   app.use("/api/v1/menu", menu);
++  app.use("/api/v1/kasir", kasir);
+   app.use("/api/v1/penjualan", penjualan);
+   app.use("/api/v1/stok", stok);
+   app.use("/api/v1/opname", opname);
+diff --git a/backend/src/routes/kasir.integration.test.js b/backend/src/routes/kasir.integration.test.js
+new file mode 100644
+index 0000000..9bcfab0
+--- /dev/null
++++ b/backend/src/routes/kasir.integration.test.js
+@@ -0,0 +1,145 @@
++import { randomUUID } from "node:crypto";
++import { readFileSync } from "node:fs";
++import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
++import request from "supertest";
++
++// DATABASE_URL_TEST wajib menunjuk PostgreSQL khusus pengujian (schema public direset).
++const url = process.env.DATABASE_URL_TEST;
++describe.skipIf(!url)("Kasir dengan database PostgreSQL", () => {
++  let app, pool, beras, ramen, gyoza, teh;
++  const path = "/api/v1/kasir/transaksi";
++  beforeAll(async () => {
++    process.env.DATABASE_URL = url;
++    process.env.KODE_AKSES = "";
++    ({ pool } = await import("../db.js"));
++    const { buatApp } = await import("../app.js");
++    app = buatApp();
++    await pool.query("drop schema public cascade; create schema public;");
++    for (const migration of ["0001_init.sql", "0002_kasir.sql"]) {
++      await pool.query(readFileSync(new URL(`../../migrations/${migration}`, import.meta.url), "utf8"));
++    }
++  });
++  afterAll(async () => pool?.end());
++  beforeEach(async () => {
++    await pool.query("truncate table menu, bahan, penjualan cascade");
++    beras = (await pool.query("insert into bahan (nama,satuan,stok_minimum,stok_target) values ('Beras','kg',2,10) returning id")).rows[0].id;
++    await pool.query("insert into stok_movement (bahan_id,tipe,jumlah,tanggal) values ($1,'koreksi',10,current_date)", [beras]);
++    const { rows } = await pool.query("insert into menu (nama,harga) values ('Ramen',30000),('Gyoza',25000),('Teh',null) returning id");
++    [ramen, gyoza, teh] = rows.map((r) => r.id);
++    await pool.query("insert into resep (menu_id,bahan_id,jumlah) values ($1,$2,0.2)", [ramen, beras]);
++  });
++  const post = (payload) => request(app).post(path).send(payload);
++  const payload = () => ({
++    request_id: randomUUID(),
++    metode_bayar: "tunai",
++    jumlah_bayar: 100000,
++    items: [{ menu_id: ramen, harga_satuan: 30000, qty: 2 }],
++  });
++  const stok = async () => (await pool.query("select sum(jumlah) as stok from stok_movement where bahan_id = $1", [beras])).rows[0].stok;
++  const jumlahTransaksi = async () => (await pool.query("select count(*)::int as n from penjualan")).rows[0].n;
++
++  it("menyimpan pembayaran, snapshot struk, dan mengurangi stok sesuai BoM", async () => {
++    const r = await post(payload());
++    expect(r.status).toBe(201);
++    expect(r.body.data).toMatchObject({
++      total_harga: 60000, jumlah_bayar: 100000, kembalian: 40000, metode_bayar: "tunai",
++      items: [{ nama_menu: "Ramen", qty: 2, harga_satuan: 30000, subtotal: 60000, resep_tercatat: true }],
++      menu_tanpa_resep: [],
++    });
++    expect(await stok()).toBe(9.6);
++    const ringkasan = await request(app).get("/api/v1/penjualan/ringkasan");
++    expect(ringkasan.body.data).toEqual({ transaksi: 1, porsi: 2 });
++    const history = await request(app).get(path);
++    expect(history.body.data).toMatchObject([{ id: r.body.data.id, total_porsi: 2, total_harga: 60000 }]);
++  });
++
++  it("retry paralel tidak menggandakan stok atau omzet", async () => {
++    const data = payload();
++    const hasil = await Promise.all([post(data), post(data), post(data)]);
++    expect(hasil.map((r) => r.status).sort()).toEqual([200, 200, 201]);
++    expect(new Set(hasil.map((r) => r.body.data.id)).size).toBe(1);
++    expect(await jumlahTransaksi()).toBe(1);
++    expect(await stok()).toBe(9.6);
++    const perubahan = await post({ ...data, jumlah_bayar: 120000 });
++    expect(perubahan.status).toBe(409);
++    expect(perubahan.body.error.kode).toBe("REQUEST_BERBEDA");
++  });
++
++  it("menolak pembayaran kurang, harga palsu, menu tanpa harga, dan item duplikat", async () => {
++    const data = payload();
++    expect((await post({ ...data, jumlah_bayar: 50000 })).status).toBe(422);
++    const harga = await post({ ...data, items: [{ menu_id: ramen, harga_satuan: 1, qty: 2 }] });
++    expect(harga.status).toBe(409);
++    expect(harga.body.error.kode).toBe("HARGA_BERUBAH");
++    expect((await post({ ...data, items: [{ menu_id: teh, harga_satuan: 0, qty: 1 }] })).status).toBe(422);
++    expect((await post({ ...data, items: [...data.items, ...data.items] })).status).toBe(400);
++    expect((await post({ ...data, items: [{ menu_id: randomUUID(), harga_satuan: 20000, qty: 1 }] })).status).toBe(422);
++    expect(await jumlahTransaksi()).toBe(0);
++    expect(await stok()).toBe(10);
++  });
++
++  it("meminta konfirmasi eksplisit untuk menu tanpa resep dan hanya mengurangi resep yang tersedia", async () => {
++    const data = payload();
++    data.items.push({ menu_id: gyoza, harga_satuan: 25000, qty: 1 });
++    const ditolak = await post(data);
++    expect(ditolak.body.error.kode).toBe("RESEP_BELUM_LENGKAP");
++    expect(await jumlahTransaksi()).toBe(0);
++    const diterima = await post({ ...data, konfirmasi_tanpa_resep: true });
++    expect(diterima.status).toBe(201);
++    expect(diterima.body.data.menu_tanpa_resep).toEqual(["Gyoza"]);
++    expect(await stok()).toBe(9.6);
++  });
++
++  it("mencatat QRIS/debit manual senilai total dan tidak menerima nominal dari client", async () => {
++    for (const metode_bayar of ["qris", "debit"]) {
++      const data = { ...payload(), metode_bayar };
++      expect((await post(data)).status).toBe(400);
++      delete data.jumlah_bayar;
++      const r = await post(data);
++      expect(r.status).toBe(201);
++      expect(r.body.data).toMatchObject({ metode_bayar, total_harga: 60000, jumlah_bayar: 60000, kembalian: 0 });
++    }
++  });
++
++  it("snapshot struk dan retry tetap benar setelah harga/nama/resep menu berubah", async () => {
++    const data = payload();
++    const pertama = await post(data);
++    expect(pertama.status).toBe(201);
++    const ubahHarga = await request(app).patch(`/api/v1/menu/${ramen}`).send({ harga: 40000 });
++    expect(ubahHarga.status).toBe(200);
++    await pool.query("update menu set nama = 'Ramen baru' where id=$1", [ramen]);
++    await pool.query("delete from resep where menu_id=$1", [ramen]);
++    const detail = await request(app).get(`${path}/${pertama.body.data.id}`);
++    expect(detail.body.data).toEqual(pertama.body.data);
++    const retry = await post(data);
++    expect(retry.status).toBe(200);
++    expect(retry.body.data).toEqual(pertama.body.data);
++    expect(await stok()).toBe(9.6);
++  });
++
++  it("rekap manual tetap berfungsi dan tidak muncul dalam riwayat kasir", async () => {
++    const tgl = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
++    const manual = await request(app).post("/api/v1/penjualan").send({
++      tanggal: tgl, items: [{ menu_id: ramen, qty: 1 }],
++    });
++    expect(manual.status).toBe(201);
++    expect(await stok()).toBe(9.8);
++    const daftar = await request(app).get(path + "?tanggal=" + tgl);
++    expect(daftar.body.data).toEqual([]);
++    expect((await request(app).get(path + "/" + manual.body.data.penjualan_id)).status).toBe(404);
++    expect((await request(app).get(path + "?tanggal=2026-02-30")).status).toBe(400);
++  });
++
++  it("melakukan rollback transaksi kasir jika penulisan stok gagal", async () => {
++    await pool.query("alter table stok_movement add constraint test_tolak_penjualan check (tipe <> 'penjualan')");
++    try {
++      const response = await post(payload());
++      expect(response.status).toBe(422);
++      expect(await jumlahTransaksi()).toBe(0);
++      expect(await stok()).toBe(10);
++      expect((await pool.query("select count(*)::int as n from penjualan_item")).rows[0].n).toBe(0);
++    } finally {
++      await pool.query("alter table stok_movement drop constraint test_tolak_penjualan");
++    }
++  });
++});
+diff --git a/backend/src/routes/kasir.js b/backend/src/routes/kasir.js
+new file mode 100644
+index 0000000..b05636e
+--- /dev/null
++++ b/backend/src/routes/kasir.js
+@@ -0,0 +1,150 @@
++import { createHash } from "node:crypto";
++import { Router } from "express";
++import Joi from "joi";
++import { query, tx } from "../db.js";
++import { AppError, asyncHandler, validate } from "../http.js";
++import { pemakaianDariPenjualan } from "../domain/stok.js";
++
++const r = Router();
++const MAX_HARGA = 999999999999;
++const MAX_TOTAL = 999999999999999;
++const id = Joi.string().uuid().lowercase();
++const metode = Joi.string().valid("tunai", "qris", "debit");
++const checkout = Joi.object({
++  request_id: id.required(),
++  metode_bayar: metode.required(),
++  jumlah_bayar: Joi.number().integer().min(0).max(MAX_TOTAL).when("metode_bayar", {
++    is: "tunai", then: Joi.required(), otherwise: Joi.forbidden(),
++  }),
++  konfirmasi_tanpa_resep: Joi.boolean().default(false),
++  items: Joi.array().items(Joi.object({
++    menu_id: id.required(),
++    qty: Joi.number().integer().min(1).max(999).required(),
++    harga_satuan: Joi.number().integer().min(0).max(MAX_HARGA).required(),
++  })).min(1).max(100).unique("menu_id").required(),
++});
++const filter = Joi.object({
++  tanggal: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).custom((value, helpers) => {
++    const d = new Date(value + "T00:00:00.000Z");
++    return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value
++      ? value : helpers.error("date.base");
++  }),
++});
++
++const kolomStruk = "id, tanggal, dibuat_pada, metode_bayar, total_harga, jumlah_bayar";
++
++async function ambilStruk(db, penjualanId) {
++  const { rows: [p] } = await db.query(
++    `select ${kolomStruk} from penjualan where sumber = 'kasir' and id = $1`,
++    [penjualanId],
++  );
++  if (!p) throw new AppError(404, "TIDAK_DITEMUKAN", "Transaksi kasir tidak ditemukan.");
++  const { rows: items } = await db.query(
++    `select menu_id, nama_menu, harga_satuan, qty, resep_tercatat,
++            harga_satuan * qty as subtotal
++       from penjualan_item where penjualan_id = $1 order by nama_menu, menu_id`,
++    [p.id],
++  );
++  return {
++    ...p,
++    kembalian: p.jumlah_bayar - p.total_harga,
++    items,
++    menu_tanpa_resep: items.filter((i) => !i.resep_tercatat).map((i) => i.nama_menu),
++  };
++}
++
++r.get("/transaksi", validate(filter, "query"), asyncHandler(async (req, res) => {
++  const { rows } = await query(
++    `select p.id, p.tanggal, p.dibuat_pada, p.metode_bayar, p.total_harga,
++            sum(i.qty)::int as total_porsi
++       from penjualan p join penjualan_item i on i.penjualan_id = p.id
++      where p.sumber = 'kasir'
++        and p.tanggal = coalesce($1::date, (now() at time zone 'Asia/Jakarta')::date)
++      group by p.id order by p.dibuat_pada desc, p.id desc limit 50`,
++    [req.query.tanggal ?? null],
++  );
++  res.json({ data: rows });
++}));
++
++r.get("/transaksi/:id", validate(Joi.object({ id: id.required() }), "params"), asyncHandler(async (req, res) => {
++  res.json({ data: await ambilStruk({ query }, req.params.id) });
++}));
++
++r.post("/transaksi", validate(checkout), asyncHandler(async (req, res) => {
++  const { request_id, metode_bayar, jumlah_bayar, konfirmasi_tanpa_resep } = req.body;
++  const items = [...req.body.items].sort((a, b) => a.menu_id.localeCompare(b.menu_id));
++  const hash = createHash("sha256").update(JSON.stringify({
++    metode_bayar, jumlah_bayar: jumlah_bayar ?? null, konfirmasi_tanpa_resep,
++    items: items.map(({ menu_id, qty, harga_satuan }) => [menu_id, qty, harga_satuan]),
++  })).digest("hex");
++
++  const hasil = await tx(async (c) => {
++    // Serialisasi retry untuk ID yang sama. Transaksi paralel tidak bisa menggandakan stok.
++    await c.query("select pg_advisory_xact_lock(hashtextextended($1::text, 0))", [request_id]);
++    const { rows: [lama] } = await c.query(
++      "select id, kasir_request_hash from penjualan where kasir_request_id = $1", [request_id],
++    );
++    if (lama) {
++      if (lama.kasir_request_hash !== hash) {
++        throw new AppError(409, "REQUEST_BERBEDA", "ID transaksi sudah digunakan untuk pesanan berbeda.");
++      }
++      return { struk: await ambilStruk(c, lama.id), dibuat: false };
++    }
++
++    // Harga dan status diambil dari database, bukan dipercaya dari frontend.
++    const menuIds = items.map((i) => i.menu_id);
++    const { rows: menus } = await c.query(
++      "select id, nama, harga, aktif from menu where id = any($1::uuid[]) order by id for share",
++      [menuIds],
++    );
++    const perMenu = new Map(menus.map((m) => [m.id, m]));
++    let total = 0;
++    for (const item of items) {
++      const m = perMenu.get(item.menu_id);
++      if (!m?.aktif || m.harga === null || m.harga < 0) {
++        throw new AppError(422, "MENU_TIDAK_TERSEDIA", "Ada menu tidak aktif, tidak ditemukan, atau belum memiliki harga.");
++      }
++      if (m.harga !== item.harga_satuan) {
++        throw new AppError(409, "HARGA_BERUBAH", `Harga ${m.nama} berubah. Muat ulang menu sebelum membayar.`);
++      }
++      total += m.harga * item.qty;
++      if (!Number.isSafeInteger(total) || total > MAX_TOTAL) {
++        throw new AppError(422, "TOTAL_TERLALU_BESAR", "Total transaksi melebihi batas.");
++      }
++    }
++    const bayar = metode_bayar === "tunai" ? jumlah_bayar : total;
++    if (bayar < total) throw new AppError(422, "PEMBAYARAN_KURANG", "Uang diterima kurang dari total transaksi.");
++
++    const { rows: resep } = await c.query(
++      "select menu_id, bahan_id, jumlah from resep where menu_id = any($1::uuid[])", [menuIds],
++    );
++    const { pemakaian, menuTanpaResep } = pemakaianDariPenjualan(items, resep);
++    if (menuTanpaResep.length && !konfirmasi_tanpa_resep) {
++      throw new AppError(422, "RESEP_BELUM_LENGKAP", "Ada menu belum memiliki resep. Konfirmasi sebelum melanjutkan.", menuTanpaResep);
++    }
++    const { rows: [p] } = await c.query(
++      `insert into penjualan (tanggal, sumber, kasir_request_id, kasir_request_hash, metode_bayar, total_harga, jumlah_bayar)
++       values ((now() at time zone 'Asia/Jakarta')::date, 'kasir', $1, $2, $3, $4, $5)
++       returning id, tanggal`,
++      [request_id, hash, metode_bayar, total, bayar],
++    );
++
++    for (const item of items) {
++      await c.query(
++        `insert into penjualan_item (penjualan_id, menu_id, qty, nama_menu, harga_satuan, resep_tercatat)
++         values ($1, $2, $3, $4, $5, $6)`,
++        [p.id, item.menu_id, item.qty, perMenu.get(item.menu_id).nama, item.harga_satuan, !menuTanpaResep.includes(item.menu_id)],
++      );
++    }
++    for (const u of pemakaian) {
++      await c.query(
++        "insert into stok_movement (bahan_id, tipe, jumlah, tanggal, referensi_id) values ($1,'penjualan',$2,$3,$4)",
++        [u.bahan_id, -u.jumlah, p.tanggal, p.id],
++      );
++    }
++    return { struk: await ambilStruk(c, p.id), dibuat: true };
++  });
++  res.status(hasil.dibuat ? 201 : 200).json({ data: hasil.struk });
++}));
++
++export default r;
+diff --git a/backend/src/routes/menu.js b/backend/src/routes/menu.js
+index b2ca412..e6620cc 100644
+--- a/backend/src/routes/menu.js
++++ b/backend/src/routes/menu.js
+@@ -7,7 +7,10 @@ const r = Router();
+ 
+ const buat = Joi.object({
+   nama: Joi.string().trim().min(1).max(100).required(),
+-  harga: Joi.number().min(0).allow(null),
++  harga: Joi.number().integer().min(0).max(999999999999).allow(null),
++});
++const ubahHarga = Joi.object({
++  harga: Joi.number().integer().min(0).max(999999999999).allow(null).required(),
+ });
+ const resepSkema = Joi.object({
+   resep: Joi.array()
+@@ -38,9 +41,15 @@ r.post("/", validate(buat), asyncHandler(async (req, res) => {
+   res.status(201).json({ data: rows[0] });
+ }));
+ 
++r.patch("/:id", validate(Joi.object({ id: Joi.string().uuid().required() }), "params"), validate(ubahHarga), asyncHandler(async (req, res) => {
++  const { rows: [menu] } = await query("update menu set harga = $1 where id = $2 returning *", [req.body.harga, req.params.id]);
++  if (!menu) throw new AppError(404, "TIDAK_DITEMUKAN", "Menu tidak ditemukan.");
++  res.json({ data: menu });
++}));
++
+ r.put("/:id/resep", validate(resepSkema), asyncHandler(async (req, res) => {
+   await tx(async (c) => {
+-    const ada = await c.query("select 1 from menu where id = $1", [req.params.id]);
++    const ada = await c.query("select 1 from menu where id = $1 for update", [req.params.id]);
+     if (!ada.rowCount) throw new AppError(404, "TIDAK_DITEMUKAN", "Menu tidak ditemukan.");
+     await c.query("delete from resep where menu_id = $1", [req.params.id]);
+     for (const { bahan_id, jumlah } of req.body.resep) {
+diff --git a/docs/API.md b/docs/API.md
+index 3eb458d..42a9ed2 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -39,3 +39,36 @@ Header `x-kode-akses` wajib bila server memakai `KODE_AKSES`.
+ - Bila prediksi belum ada, sistem tetap bekerja dengan aturan batas minimum.
+ - Opsi lanjutan: tim DS menyediakan layanan model (FastAPI/Flask) dan backend memanggilnya. Kontraknya perlu didiskusikan
+   terpisah; untuk MVP, pengiriman lewat `POST /prediksi` sudah cukup.
++
++## Kasir (POS)
++Kasir memakai master menu dan buku besar stok yang sama dengan rekap manual.
++Jalankan migrasi `0002_kasir.sql` sebelum mengaktifkan fitur.
++
++| Metode | Alamat | Fungsi |
++|---|---|---|
++| PATCH | `/menu/:id` | `{harga: 30000}` atau null untuk menghapus harga |
++| POST | `/kasir/transaksi` | Simpan pembayaran, struk, dan potong stok secara atomik |
++| GET | `/kasir/transaksi?tanggal=` | Maksimal 50 transaksi kasir terbaru pada tanggal (default hari ini, WIB) |
++| GET | `/kasir/transaksi/:id` | Detail struk sesuai snapshot saat penjualan |
++
++Contoh checkout tunai (ID UUID contoh, ganti dengan ID menu terdaftar dan UUID unik):
++```json
++{
++  "request_id": "5137bc8a-5cfb-4998-8ec5-73d1541c0121",
++  "metode_bayar": "tunai",
++  "jumlah_bayar": 100000,
++  "konfirmasi_tanpa_resep": false,
++  "items": [
++    {"menu_id": "bf64bc38-18c5-4e29-a43f-5e0e71eb5129", "qty": 2, "harga_satuan": 30000}
++  ]
++}
++```
++
++- `request_id`: UUID unik per pesanan. Retry payload persis sama mengembalikan struk lama (200), tanpa potong stok ulang. Checkout baru mengembalikan 201. ID sama dengan payload berbeda ditolak (409).
++- Backend memverifikasi harga yang ditampilkan terhadap harga master dan menghitung ulang total dari harga database. Harga berubah menghasilkan 409 `HARGA_BERUBAH`.
++- Untuk `qris` atau `debit`, jangan kirim `jumlah_bayar`. Pembayaran dicatat sebagai sudah diterima sesuai konfirmasi staf (bukan integrasi penyedia pembayaran).
++- Menu nonaktif, tidak ditemukan, atau harga null ditolak. Menu tanpa resep memerlukan `konfirmasi_tanpa_resep: true`, dan masuk peringatan dalam struk.
++- Respons `data` berisi `id`, `tanggal`, `dibuat_pada`, `metode_bayar`, `total_harga`, `jumlah_bayar`, `kembalian`, `items` (snapshot nama, harga, qty, subtotal, resep_tercatat), serta `menu_tanpa_resep` (nama).
++- Tanggal checkout dihitung backend di zona Asia/Jakarta; `sumber` penjualan = `kasir`, dan semua stok movement memakai referensi ID penjualan yang sama dengan penjualan item.
++- Stok estimasi dapat negatif sesuai mekanisme opname aplikasi yang sudah ada. Stok hanya dipotong saat pembayaran dicatat.
++- Jangan input kembali transaksi POS sebagai rekap penjualan manual; keduanya masuk riwayat stok dan ringkasan penjualan yang sama.
+diff --git a/src/App.jsx b/src/App.jsx
+index 3f2ebb1..c46a762 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard.jsx'
+ import Bahan from './pages/Bahan.jsx'
+ import Menu from './pages/Menu.jsx'
+ import Penjualan from './pages/Penjualan.jsx'
++import Kasir from './pages/Kasir.jsx'
+ import Opname from './pages/Opname.jsx'
+ import Belanja from './pages/Belanja.jsx'
+ import Riwayat from './pages/Riwayat.jsx'
+@@ -27,6 +28,7 @@ function RuteTerlindungi() {
+           <Route path="/bahan" element={<Bahan />} />
+           <Route path="/menu" element={<Menu />} />
+           <Route path="/penjualan" element={<Penjualan />} />
++          <Route path="/kasir" element={<Kasir />} />
+           <Route path="/opname" element={<Opname />} />
+           <Route path="/belanja" element={<Belanja />} />
+           <Route path="/riwayat" element={<Riwayat />} />
+diff --git a/src/components/sidebar.jsx b/src/components/sidebar.jsx
+index e62a9be..61cbe24 100644
+--- a/src/components/sidebar.jsx
++++ b/src/components/sidebar.jsx
+@@ -5,7 +5,7 @@ import logo from '../assets/Logo.jpg'
+ const groups = [
+   { title: '', links: [['/', 'Dashboard']] },
+   { title: 'Database', links: [['/bahan', 'Bahan'], ['/menu', 'Menu & resep']] },
+-  { title: 'Operasional', links: [['/penjualan', 'Penjualan'], ['/opname', 'Cek stok'], ['/belanja', 'Belanja'], ['/prediksi', 'Prediksi pemakaian'], ['/riwayat', 'Riwayat']] },
++  { title: 'Operasional', links: [['/kasir', 'Kasir'], ['/penjualan', 'Rekap penjualan'], ['/opname', 'Cek stok'], ['/belanja', 'Belanja'], ['/prediksi', 'Prediksi pemakaian'], ['/riwayat', 'Riwayat']] },
+ ]
+ 
+ export default function Sidebar() {
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 38b8f1d..e7fa57a 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -33,7 +33,7 @@ export default function Dashboard() {
+   if (error) return <Galat pesan={error} onUlang={muat} />
+   if (!data || !ringkasan) return <Memuat />
+   return <section>
+-    <div className="page-title"><div><h1>Dashboard</h1></div><Link className="button" to="/penjualan">Catat penjualan</Link></div>
++    <div className="page-title"><div><h1>Dashboard</h1></div><Link className="button" to="/kasir">Buka kasir</Link></div>
+     <div className="dashboard-grid">
+       <Link className="summary-card" to="/penjualan"><span>Penjualan hari ini</span><strong>{ringkasan.porsi} porsi</strong><small>{ringkasan.transaksi} transaksi</small></Link>
+       <Link className={`summary-card ${ringkasan.menipis.length ? 'warning' : ''}`} to="/bahan"><span>Stok menipis</span><strong>{ringkasan.menipis.length} bahan</strong><small>{ringkasan.menipis.length ? 'Perlu diperiksa' : 'Semua aman'}</small></Link>
+@@ -44,6 +44,6 @@ export default function Dashboard() {
+       <div className="card"><h2>Stok bahan yang perlu diperhatikan</h2>{!ringkasan.menipis.length ? <Kosong>Tidak ada bahan di bawah minimum.</Kosong> : <table><thead><tr><th>Bahan</th><th>Stok</th><th>Minimum</th></tr></thead><tbody>{ringkasan.menipis.slice(0, 8).map((b) => <tr key={b.id}><td>{b.nama}</td><td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)}</td></tr>)}</tbody></table>}</div>
+       <div className="card"><h2>Daftar belanja</h2>{!ringkasan.belumDibeli.length ? <Kosong>Belum ada belanja yang tertunda.</Kosong> : <ul className="dashboard-list">{ringkasan.belumDibeli.slice(0, 8).map((b) => <li key={b.id}><span>{b.nama}</span><strong>{b.jumlah_beli} {b.satuan}</strong></li>)}</ul>}<Link className="text-link" to="/belanja">Lihat semua belanja</Link></div>
+     </div>
+-    <div className="quick-links"><h2>Menu utama</h2><Link to="/bahan">Kelola bahan</Link><Link to="/menu">Kelola menu & resep</Link><Link to="/opname">Simpan cek stok malam</Link><Link to="/riwayat">Lihat riwayat stok</Link></div>
++    <div className="quick-links"><h2>Menu utama</h2><Link to="/penjualan">Catat rekap penjualan</Link><Link to="/bahan">Kelola bahan</Link><Link to="/menu">Kelola menu & resep</Link><Link to="/opname">Simpan cek stok malam</Link><Link to="/riwayat">Lihat riwayat stok</Link></div>
+   </section>
+ }
+diff --git a/src/pages/Kasir.jsx b/src/pages/Kasir.jsx
+new file mode 100644
+index 0000000..3109d0b
+--- /dev/null
++++ b/src/pages/Kasir.jsx
+@@ -0,0 +1,227 @@
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
++import { Link } from 'react-router-dom'
++import { api } from '../api/client.js'
++import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
++import '../style/kasir.css'
++
++const PENDING_KEY = 'kasir_pending'
++const metodeLabel = { tunai: 'Tunai', qris: 'QRIS', debit: 'Debit' }
++const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(n))
++const hariIni = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
++const waktuStruk = (value) => new Date(value).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' })
++const idBaru = () => {
++  const bytes = crypto.getRandomValues(new Uint8Array(16))
++  bytes[6] = (bytes[6] & 15) | 64
++  bytes[8] = (bytes[8] & 63) | 128
++  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
++  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-')
++}
++function pendingTersimpan() {
++  try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null') } catch { return null }
++}
++
++export default function Kasir() {
++  const [tab, setTab] = useState('kasir')
++  const [menu, setMenu] = useState(null)
++  const [pencarian, setPencarian] = useState('')
++  const [keranjang, setKeranjang] = useState({})
++  const [metode, setMetode] = useState('tunai')
++  const [uang, setUang] = useState('')
++  const [konfirmasi, setKonfirmasi] = useState(false)
++  const [nonTunai, setNonTunai] = useState(false)
++  const [pending, setPending] = useState(pendingTersimpan)
++  const [busy, setBusy] = useState(false)
++  const [struk, setStruk] = useState(null)
++  const [status, setStatus] = useState(null)
++  const [error, setError] = useState('')
++  const sedangKirim = useRef(false)
++
++  const muat = useCallback(() => api.get('/menu').then((r) => {
++    setMenu(r.data.data.filter((m) => m.aktif))
++    setError('')
++  }).catch((e) => setError(ambilPesan(e))), [])
++  useEffect(() => { muat() }, [muat])
++
++  const tampil = useMemo(() => (menu || []).filter((m) => m.nama.toLocaleLowerCase('id-ID').includes(pencarian.trim().toLocaleLowerCase('id-ID'))), [menu, pencarian])
++  const items = Object.entries(keranjang).map(([id, qty]) => ({ menu: menu?.find((m) => m.id === id), id, qty }))
++  const total = items.reduce((n, i) => n + Number(i.menu?.harga ?? 0) * i.qty, 0)
++  const porsi = items.reduce((n, i) => n + i.qty, 0)
++  const tanpaResep = items.filter((i) => i.menu && !i.menu.resep.length)
++  const tidakTersedia = items.some((i) => !i.menu || i.menu.harga === null || i.menu.harga < 0)
++  const bayar = uang === '' ? null : Number(uang)
++  const tunaiValid = bayar !== null && Number.isSafeInteger(bayar) && bayar >= total && bayar <= 999999999999999
++  const valid = items.length > 0 && items.length <= 100 && total <= 999999999999999 && !tidakTersedia
++    && (!tanpaResep.length || konfirmasi) && (metode === 'tunai' ? tunaiValid : nonTunai)
++
++  function ubahQty(id, delta) {
++    setKeranjang((prev) => {
++      const next = { ...prev }
++      const qty = (next[id] || 0) + delta
++      if (qty <= 0) delete next[id]
++      else if (qty <= 999 && (id in prev || Object.keys(prev).length < 100)) next[id] = qty
++      return next
++    })
++    setKonfirmasi(false)
++    setNonTunai(false)
++    setStatus(null)
++  }
++
++  function reset() {
++    setKeranjang({})
++    setUang('')
++    setMetode('tunai')
++    setKonfirmasi(false)
++    setNonTunai(false)
++  }
++
++  async function kirim(payload) {
++    if (sedangKirim.current) return
++    sedangKirim.current = true
++    setBusy(true)
++    setStatus({ type: 'memuat', text: 'Menyimpan transaksi dan memperbarui stok...' })
++    try {
++      // Simpan ID dan payload sebelum network request; retry setelah refresh tetap sama.
++      sessionStorage.setItem(PENDING_KEY, JSON.stringify(payload))
++      setPending(payload)
++      const r = await api.post('/kasir/transaksi', payload)
++      sessionStorage.removeItem(PENDING_KEY)
++      setPending(null)
++      reset()
++      setStatus(null)
++      setStruk(r.data.data)
++    } catch (e) {
++      const kode = e.response?.data?.error?.kode
++      if ([400, 409, 422].includes(e.response?.status) && kode !== 'REQUEST_BERBEDA') {
++        // Penolakan validasi server berarti transaksi ini belum disimpan.
++        sessionStorage.removeItem(PENDING_KEY)
++        setPending(null)
++        setKeranjang(Object.fromEntries(payload.items.map((i) => [i.menu_id, i.qty])))
++        setMetode(payload.metode_bayar)
++        setUang(payload.jumlah_bayar === undefined ? '' : String(payload.jumlah_bayar))
++        setKonfirmasi(false)
++        setNonTunai(false)
++        if (['HARGA_BERUBAH', 'MENU_TIDAK_TERSEDIA', 'RESEP_BELUM_LENGKAP'].includes(kode)) muat()
++        setStatus({ type: 'gagal', text: ambilPesan(e) })
++      } else {
++        setStatus({ type: 'gagal', text: `${ambilPesan(e)} Jika transaksi belum terkonfirmasi, coba kirim ulang pesanan yang sama.` })
++      }
++    } finally {
++      sedangKirim.current = false
++      setBusy(false)
++    }
++  }
++
++  function simpan(e) {
++    e.preventDefault()
++    if (pending || busy || !valid) return
++    kirim({
++      request_id: idBaru(),
++      metode_bayar: metode,
++      ...(metode === 'tunai' ? { jumlah_bayar: bayar } : {}),
++      konfirmasi_tanpa_resep: konfirmasi,
++      items: items.map((i) => ({ menu_id: i.id, qty: i.qty, harga_satuan: Number(i.menu.harga) })),
++    })
++  }
++
++  return <section className="kasir-page">
++    <div className="kasir-controls no-print">
++      <PageTitle>Kasir</PageTitle>
++      <div className="kasir-tabs" aria-label="Tampilan kasir">
++        <button type="button" className={tab === 'kasir' ? 'selected' : ''} aria-pressed={tab === 'kasir'} onClick={() => { setTab('kasir'); setStruk(null) }}>Transaksi baru</button>
++        <button type="button" className={tab === 'riwayat' ? 'selected' : ''} aria-pressed={tab === 'riwayat'} onClick={() => { setTab('riwayat'); setStruk(null) }}>Riwayat transaksi</button>
++      </div>
++      {tab === 'riwayat' ? <RiwayatKasir onStruk={setStruk} /> : pending ? <div className="card kasir-pending">
++        <h2>Transaksi menunggu konfirmasi</h2>
++        <p>Pesanan ini belum mendapat respons berhasil. Kirim ulang untuk memastikan transaksi tersimpan tanpa mengurangi stok dua kali.</p>
++        <p><strong>{rupiah(pending.items.reduce((n, i) => n + i.harga_satuan * i.qty, 0))}</strong> · {metodeLabel[pending.metode_bayar]}</p>
++        <button className="button" type="button" disabled={busy} onClick={() => kirim(pending)}>{busy ? 'Mengirim...' : 'Kirim ulang transaksi'}</button>
++        <StatusAksi status={status} />
++      </div> : error ? <Galat pesan={error} onUlang={muat} /> : !menu ? <Memuat /> : <div className="kasir-layout">
++        <div className="card kasir-katalog">
++          <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted">{menu.length} menu aktif</span></div><Link className="text-link" to="/menu">Kelola menu</Link></div>
++          <label>Cari menu<input type="search" value={pencarian} onChange={(e) => setPencarian(e.target.value)} placeholder="Cari nama makanan atau minuman..." /></label>
++          {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div className="kasir-grid">
++            {tampil.map((m) => {
++              const tersedia = m.harga !== null && Number(m.harga) >= 0
++              return <button className="kasir-menu" type="button" key={m.id} disabled={busy || !tersedia || keranjang[m.id] >= 999 || (!(m.id in keranjang) && items.length >= 100)} onClick={() => ubahQty(m.id, 1)}>
++                <span className="kasir-menu-name">{m.nama}</span>
++                {!m.resep.length && <span className="kasir-warning">Belum ada resep</span>}
++                <span className="kasir-menu-bottom"><strong>{tersedia ? rupiah(m.harga) : 'Harga belum diisi'}</strong><span className="kasir-plus" aria-hidden="true">{keranjang[m.id] || '+'}</span></span>
++              </button>
++            })}
++          </div>}
++        </div>
++        <form className="card kasir-cart" onSubmit={simpan}>
++          <div className="kasir-cart-heading"><div><h2>Pesanan</h2><span className="muted">{porsi} porsi · {items.length} menu</span></div><button className="kasir-text-button" type="button" disabled={!items.length || busy} onClick={() => { reset(); setStatus(null) }}>Kosongkan</button></div>
++          {!items.length ? <div className="kasir-empty"><strong>Keranjang masih kosong</strong><span>Pilih menu di daftar untuk membuat pesanan.</span></div> : <ul className="kasir-cart-list">
++            {items.map((i) => <li key={i.id}><div><strong>{i.menu?.nama || 'Menu tidak tersedia'}</strong><small>{i.menu?.harga == null ? 'Harga belum diisi' : rupiah(i.menu.harga)}</small></div><div className="kasir-line-end"><div className="kasir-qty"><button type="button" aria-label={`Kurangi ${i.menu?.nama || 'menu'}`} disabled={busy} onClick={() => ubahQty(i.id, -1)}>−</button><span>{i.qty}</span><button type="button" aria-label={`Tambah ${i.menu?.nama || 'menu'}`} disabled={busy || i.qty >= 999 || !i.menu} onClick={() => ubahQty(i.id, 1)}>+</button></div><strong>{rupiah((i.menu?.harga || 0) * i.qty)}</strong></div></li>)}
++          </ul>}
++          {tidakTersedia && <p className="kasir-warning">Hapus menu yang tidak tersedia atau belum memiliki harga.</p>}
++          <div className="kasir-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>
++          <fieldset disabled={busy || !items.length} className="kasir-payment"><legend>Metode pembayaran</legend>
++            <div className="kasir-methods">{Object.entries(metodeLabel).map(([key, label]) => <label key={key} className={key === metode ? 'selected' : ''}><input type="radio" name="metode" checked={key === metode} value={key} onChange={() => { setMetode(key); setNonTunai(false) }} />{label}</label>)}</div>
++            {metode === 'tunai' ? <>
++              <label>Uang diterima<input type="number" inputMode="numeric" min="0" step="1" max="999999999999999" value={uang} onChange={(e) => setUang(e.target.value)} placeholder="0" required /></label>
++              <div className="kasir-cash-tools"><button className="button secondary small-button" type="button" onClick={() => setUang(String(total))}>Uang pas</button>{[50000, 100000].filter((n) => n > total).map((n) => <button key={n} className="button secondary small-button" type="button" onClick={() => setUang(String(n))}>{rupiah(n)}</button>)}</div>
++              <div className="kasir-change"><span>{bayar !== null && bayar < total ? 'Uang kurang' : 'Kembalian'}</span><strong>{rupiah(bayar === null ? 0 : Math.abs(bayar - total))}</strong></div>
++            </> : <label className="kasir-check"><input type="checkbox" checked={nonTunai} onChange={(e) => setNonTunai(e.target.checked)} />Pembayaran {metodeLabel[metode]} sudah diterima (pencatatan manual).</label>}
++            {!!tanpaResep.length && <div className="kasir-recipe-warning"><p>Stok tidak terpotong untuk: {tanpaResep.map((i) => i.menu.nama).join(', ')}.</p><label className="kasir-check"><input type="checkbox" checked={konfirmasi} onChange={(e) => setKonfirmasi(e.target.checked)} />Tetap simpan transaksi</label></div>}
++          </fieldset>
++          <button className="button kasir-checkout" disabled={!valid || busy} type="submit">{busy ? 'Menyimpan...' : `Simpan pembayaran · ${rupiah(total)}`}</button>
++          <StatusAksi status={status} />
++        </form>
++      </div>}
++    </div>
++    {struk && <Struk struk={struk} onTutup={() => setStruk(null)} />}
++  </section>
++}
++
++function RiwayatKasir({ onStruk }) {
++  const [tanggal, setTanggal] = useState(hariIni)
++  const [data, setData] = useState(null)
++  const [error, setError] = useState('')
++  const [memuatStruk, setMemuatStruk] = useState(null)
++  const [status, setStatus] = useState(null)
++  const [revisi, setRevisi] = useState(0)
++  useEffect(() => {
++    let aktif = true
++    api.get('/kasir/transaksi', { params: { tanggal } }).then((r) => {
++      if (aktif) setData(r.data.data)
++    }).catch((e) => { if (aktif) setError(ambilPesan(e)) })
++    return () => { aktif = false }
++  }, [tanggal, revisi])
++
++  async function buka(id) {
++    setMemuatStruk(id)
++    setStatus(null)
++    try { const r = await api.get(`/kasir/transaksi/${id}`); onStruk(r.data.data) }
++    catch (e) { setStatus({ type: 'gagal', text: ambilPesan(e) }) }
++    finally { setMemuatStruk(null) }
++  }
++
++  return <div className="card kasir-history">
++    <div className="kasir-katalog-heading"><div><h2>Riwayat transaksi kasir</h2><span className="muted">Maksimal 50 transaksi terakhir pada tanggal yang dipilih.</span></div><button className="button secondary small-button" type="button" onClick={() => { setData(null); setError(''); setRevisi((n) => n + 1) }}>Muat ulang</button></div>
++    <label className="kasir-date">Tanggal<input type="date" value={tanggal} onChange={(e) => { if (e.target.value) { setTanggal(e.target.value); setData(null); setError('') } }} /></label>
++    {error ? <Galat pesan={error} onUlang={() => { setError(''); setRevisi((n) => n + 1) }} /> : !data ? <Memuat /> : !data.length ? <Kosong>Belum ada transaksi kasir pada tanggal ini.</Kosong> : <div className="table-wrap"><table><thead><tr><th>Waktu (WIB)</th><th>Metode</th><th>Porsi</th><th>Total</th><th>Struk</th></tr></thead><tbody>{data.map((p) => <tr key={p.id}><td>{waktuStruk(p.dibuat_pada)}</td><td>{metodeLabel[p.metode_bayar]}</td><td>{p.total_porsi}</td><td>{rupiah(p.total_harga)}</td><td><button type="button" className="button secondary small-button" disabled={Boolean(memuatStruk)} onClick={() => buka(p.id)}>{memuatStruk === p.id ? 'Memuat...' : 'Lihat'}</button></td></tr>)}</tbody></table></div>}
++    <StatusAksi status={status} />
++  </div>
++}
++
++function Struk({ struk, onTutup }) {
++  const dialog = useRef(null)
++  useEffect(() => {
++    const node = dialog.current
++    node.showModal()
++    return () => node.close()
++  }, [])
++  return <dialog className="kasir-dialog" aria-label="Struk pembayaran" ref={dialog} onCancel={(e) => { e.preventDefault(); onTutup() }}>
++    <div className="kasir-receipt">
++      <header><h2>Ale's Place Cipoho</h2><p>Struk pembayaran · LUNAS</p><small>{waktuStruk(struk.dibuat_pada)} WIB</small><small className="kasir-receipt-id">ID: {struk.id}</small></header>
++      <ul>{struk.items.map((i) => <li key={i.menu_id}><div><strong>{i.nama_menu}</strong><small>{i.qty} × {rupiah(i.harga_satuan)}</small></div><span>{rupiah(i.subtotal)}</span></li>)}</ul>
++      <dl><div className="kasir-receipt-total"><dt>Total</dt><dd>{rupiah(struk.total_harga)}</dd></div><div><dt>Metode</dt><dd>{metodeLabel[struk.metode_bayar]}</dd></div><div><dt>Dibayar</dt><dd>{rupiah(struk.jumlah_bayar)}</dd></div><div><dt>Kembalian</dt><dd>{rupiah(struk.kembalian)}</dd></div></dl>
++      <p className="kasir-thanks">Terima kasih!</p>
++    </div>
++    {!!struk.menu_tanpa_resep.length && <p className="kasir-warning no-print">Stok tidak terpotong untuk: {struk.menu_tanpa_resep.join(', ')}.</p>}
++    <div className="toolbar no-print"><button className="button secondary" type="button" onClick={onTutup}>Tutup</button><button className="button" type="button" onClick={() => window.print()}>Cetak struk</button></div>
++  </dialog>
++}
+diff --git a/src/pages/Menu.jsx b/src/pages/Menu.jsx
+index 0207872..6a5a6d0 100644
+--- a/src/pages/Menu.jsx
++++ b/src/pages/Menu.jsx
+@@ -9,11 +9,22 @@ export default function Menu() {
+   useEffect(() => { muat() }, [muat])
+   const buatMenu = async (e) => { e.preventDefault(); setStatus({ type: 'memuat', text: 'Menyimpan menu...' }); try { await api.post('/menu', { nama: form.nama, harga: form.harga ? Number(form.harga) : null }); setForm({ nama: '', harga: '' }); setFormTerbuka(false); setStatus({ type: 'berhasil', text: 'Menu berhasil disimpan.' }); muat() } catch (err) { setStatus({ type: 'gagal', text: ambilPesan(err) }) } }
+   if (error) return <Galat pesan={error} onUlang={muat} />; if (!menu) return <Memuat />
+-  return <section><PageTitle aksi={<button className="button" type="button" onClick={() => { setForm({ nama: '', harga: '' }); setStatus(null); setFormTerbuka(true) }}>+ Tambah menu</button>}>Menu & Resep</PageTitle>{formTerbuka && <form className="card form-card master-form" onSubmit={buatMenu}><h2>Tambah menu</h2><label>Nama menu<input value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} required /></label><label>Harga<input type="number" inputMode="decimal" min="0" value={form.harga} onChange={(e) => setForm({ ...form, harga: e.target.value })} /></label><div className="toolbar"><button className="button">Simpan menu</button><button className="button secondary" type="button" onClick={() => setFormTerbuka(false)}>Batal</button></div><StatusAksi status={status} /></form>}<div className="card menu-list master-list"><h2>Daftar menu dan resep</h2>{!menu.length ? <Kosong>Belum ada menu.</Kosong> : menu.map((m) => <MenuItem key={m.id} item={m} bahan={bahan} onSaved={muat} />)}</div></section>
++  return <section><PageTitle aksi={<button className="button" type="button" onClick={() => { setForm({ nama: '', harga: '' }); setStatus(null); setFormTerbuka(true) }}>+ Tambah menu</button>}>Menu & Resep</PageTitle>{formTerbuka && <form className="card form-card master-form" onSubmit={buatMenu}><h2>Tambah menu</h2><label>Nama menu<input value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} required /></label><label>Harga<input type="number" inputMode="decimal" min="0" max="999999999999" step="1" value={form.harga} onChange={(e) => setForm({ ...form, harga: e.target.value })} /></label><div className="toolbar"><button className="button">Simpan menu</button><button className="button secondary" type="button" onClick={() => setFormTerbuka(false)}>Batal</button></div><StatusAksi status={status} /></form>}<div className="card menu-list master-list"><h2>Daftar menu dan resep</h2>{!menu.length ? <Kosong>Belum ada menu.</Kosong> : menu.map((m) => <MenuItem key={m.id} item={m} bahan={bahan} onSaved={muat} />)}</div></section>
+ }
+ 
+ function MenuItem({ item, bahan, onSaved }) {
++  const [harga, setHarga] = useState(item.harga ?? '')
++  const [statusHarga, setStatusHarga] = useState(null)
++  const simpanHarga = async (e) => {
++    e.preventDefault()
++    setStatusHarga({ type: 'memuat', text: 'Menyimpan harga...' })
++    try {
++      await api.patch(`/menu/${item.id}`, { harga: harga === '' ? null : Number(harga) })
++      setStatusHarga({ type: 'berhasil', text: 'Harga tersimpan.' })
++      onSaved()
++    } catch (err) { setStatusHarga({ type: 'gagal', text: ambilPesan(err) }) }
++  }
+   const [rows, setRows] = useState(item.resep.map((r) => ({ bahan_id: r.bahan_id, jumlah: r.jumlah }))); const [status, setStatus] = useState(null)
+   const save = async () => { setStatus({ type: 'memuat', text: 'Menyimpan resep...' }); try { await api.put(`/menu/${item.id}/resep`, { resep: rows.filter((r) => r.bahan_id && Number(r.jumlah) > 0).map((r) => ({ bahan_id: r.bahan_id, jumlah: Number(r.jumlah) })) }); setStatus({ type: 'berhasil', text: 'Resep tersimpan.' }); onSaved() } catch (e) { setStatus({ type: 'gagal', text: ambilPesan(e) }) } }
+-  return <article className="recipe"><div className="recipe-heading"><div><h2>{item.nama}</h2><p className="muted">{item.harga ? `Rp ${Number(item.harga).toLocaleString('id-ID')}` : 'Harga belum diisi'}</p></div><span className={rows.length ? 'chip aman' : 'chip menipis'}>{rows.length ? `${rows.length} bahan` : 'Belum ada resep'}</span></div>{rows.length ? <div className="recipe-summary">{rows.map((r, i) => <span key={`${r.bahan_id}-${i}`}>{bahan.find((b) => b.id === r.bahan_id)?.nama || 'Bahan belum dipilih'}: {r.jumlah || 0} {bahan.find((b) => b.id === r.bahan_id)?.satuan || ''}</span>)}</div> : <p className="muted">Resep belum diisi.</p>}<details><summary>Edit resep</summary><div className="recipe-editor">{rows.map((r, i) => <div className="recipe-row" key={`${r.bahan_id}-${i}`}><select value={r.bahan_id} onChange={(e) => { const next = [...rows]; next[i].bahan_id = e.target.value; setRows(next) }}><option value="">Pilih bahan</option>{bahan.map((b) => <option key={b.id} value={b.id}>{b.nama} ({b.satuan})</option>)}</select><input type="number" inputMode="decimal" step="any" min="0" value={r.jumlah} onChange={(e) => { const next = [...rows]; next[i].jumlah = e.target.value; setRows(next) }} /><button type="button" className="icon-button" onClick={() => setRows(rows.filter((_, n) => n !== i))} aria-label="Hapus bahan">×</button></div>)}<button type="button" className="button secondary" onClick={() => setRows([...rows, { bahan_id: '', jumlah: '' }])}>Tambah bahan</button> <button type="button" className="button" onClick={save}>Simpan resep</button><StatusAksi status={status} /></div></details></article>
++  return <article className="recipe"><div className="recipe-heading"><div><h2>{item.nama}</h2><p className="muted">{item.harga != null ? `Rp ${Number(item.harga).toLocaleString('id-ID')}` : 'Harga belum diisi'}</p></div><span className={rows.length ? 'chip aman' : 'chip menipis'}>{rows.length ? `${rows.length} bahan` : 'Belum ada resep'}</span></div>{rows.length ? <div className="recipe-summary">{rows.map((r, i) => <span key={`${r.bahan_id}-${i}`}>{bahan.find((b) => b.id === r.bahan_id)?.nama || 'Bahan belum dipilih'}: {r.jumlah || 0} {bahan.find((b) => b.id === r.bahan_id)?.satuan || ''}</span>)}</div> : <p className="muted">Resep belum diisi.</p>}<details><summary>Edit harga</summary><form className="recipe-editor form-card" onSubmit={simpanHarga}><label>Harga (Rp)<input type="number" min="0" max="999999999999" step="1" value={harga} onChange={(e) => setHarga(e.target.value)} placeholder="Belum diisi" /></label><button className="button secondary" disabled={statusHarga?.type === 'memuat'}>Simpan harga</button><StatusAksi status={statusHarga} /></form></details><details><summary>Edit resep</summary><div className="recipe-editor">{rows.map((r, i) => <div className="recipe-row" key={`${r.bahan_id}-${i}`}><select value={r.bahan_id} onChange={(e) => { const next = [...rows]; next[i].bahan_id = e.target.value; setRows(next) }}><option value="">Pilih bahan</option>{bahan.map((b) => <option key={b.id} value={b.id}>{b.nama} ({b.satuan})</option>)}</select><input type="number" inputMode="decimal" step="any" min="0" value={r.jumlah} onChange={(e) => { const next = [...rows]; next[i].jumlah = e.target.value; setRows(next) }} /><button type="button" className="icon-button" onClick={() => setRows(rows.filter((_, n) => n !== i))} aria-label="Hapus bahan">×</button></div>)}<button type="button" className="button secondary" onClick={() => setRows([...rows, { bahan_id: '', jumlah: '' }])}>Tambah bahan</button> <button type="button" className="button" onClick={save}>Simpan resep</button><StatusAksi status={status} /></div></details></article>
+ }
+diff --git a/src/pages/Penjualan.jsx b/src/pages/Penjualan.jsx
+index 296f5da..c936fe4 100644
+--- a/src/pages/Penjualan.jsx
++++ b/src/pages/Penjualan.jsx
+@@ -14,5 +14,5 @@ export default function Penjualan() {
+   const jumlahMenuTerisi = items.filter((item) => Number(item.qty) > 0).length
+   const simpan = async (e) => { e.preventDefault(); const pilih = items.filter((i) => Number(i.qty) > 0).map((i) => ({ ...i, qty: Number(i.qty) })); if (!pilih.length) { setStatus({ type: 'gagal', text: 'Isi jumlah porsi minimal satu menu.' }); return } setStatus({ type: 'memuat', text: 'Menyimpan penjualan...' }); try { const r = await api.post('/penjualan', { tanggal, items: pilih }); const tanpa = r.data.data.menu_tanpa_resep; const namaTanpaResep = tanpa.map((id) => menu.find((itemMenu) => itemMenu.id === id)?.nama ?? id); setStatus({ type: tanpa.length ? 'peringatan' : 'berhasil', text: tanpa.length ? `Penjualan tersimpan, tetapi stok tidak terpotong untuk: ${namaTanpaResep.join(', ')}. Tambahkan resep agar stok tercatat.` : 'Penjualan tersimpan dan stok diperbarui.' }); setItems(menu.map((m) => ({ menu_id: m.id, qty: '' }))) } catch (err) { setStatus({ type: 'gagal', text: ambilPesan(err) }) } }
+   if (error) return <Galat pesan={error} onUlang={muat} />; if (!menu) return <Memuat />
+-  return <section><PageTitle>Penjualan</PageTitle><form className="card form-card narrow" onSubmit={simpan}><label>Tanggal<input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} required /></label>{!menu.length ? <Kosong>Belum ada menu. Tambahkan menu terlebih dahulu.</Kosong> : <><label>Cari menu<input type="search" value={pencarian} onChange={(e) => setPencarian(e.target.value)} placeholder="Ketik nama menu" /></label><p className="muted">Isi jumlah hanya untuk menu yang terjual. {jumlahMenuTerisi} menu dipilih.</p><div className="sales-list">{menuTampil.map((itemMenu) => { const index = items.findIndex((item) => item.menu_id === itemMenu.id); const item = items[index]; return <label key={item.menu_id}>{itemMenu.nama}<span className="muted">{itemMenu.resep.length ? `${itemMenu.resep.length} bahan resep` : 'Belum ada resep'}</span><input type="number" inputMode="decimal" min="0" step="1" value={item.qty} onChange={(e) => { const next = [...items]; next[index] = { ...next[index], qty: e.target.value }; setItems(next) }} placeholder="0" /></label> })}</div></>}<button className="button" disabled={!jumlahMenuTerisi}>Simpan penjualan ({jumlahMenuTerisi} menu)</button><StatusAksi status={status} /></form></section>
++  return <section><PageTitle>Rekap penjualan</PageTitle><p className="muted">Isi hanya penjualan yang belum tercatat di kasir, agar stok tidak terpotong dua kali.</p><form className="card form-card narrow" onSubmit={simpan}><label>Tanggal<input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} required /></label>{!menu.length ? <Kosong>Belum ada menu. Tambahkan menu terlebih dahulu.</Kosong> : <><label>Cari menu<input type="search" value={pencarian} onChange={(e) => setPencarian(e.target.value)} placeholder="Ketik nama menu" /></label><p className="muted">Isi jumlah hanya untuk menu yang terjual. {jumlahMenuTerisi} menu dipilih.</p><div className="sales-list">{menuTampil.map((itemMenu) => { const index = items.findIndex((item) => item.menu_id === itemMenu.id); const item = items[index]; return <label key={item.menu_id}>{itemMenu.nama}<span className="muted">{itemMenu.resep.length ? `${itemMenu.resep.length} bahan resep` : 'Belum ada resep'}</span><input type="number" inputMode="decimal" min="0" step="1" value={item.qty} onChange={(e) => { const next = [...items]; next[index] = { ...next[index], qty: e.target.value }; setItems(next) }} placeholder="0" /></label> })}</div></>}<button className="button" disabled={!jumlahMenuTerisi}>Simpan penjualan ({jumlahMenuTerisi} menu)</button><StatusAksi status={status} /></form></section>
+ }
+diff --git a/src/style/kasir.css b/src/style/kasir.css
+new file mode 100644
+index 0000000..4751414
+--- /dev/null
++++ b/src/style/kasir.css
+@@ -0,0 +1,79 @@
++/* Kasir mengikuti palet, font dan komponen Stok Dapur. */
++.kasir-page .page-title { margin-bottom: 12px; }
++.kasir-tabs { display: flex; gap: 8px; padding: 4px; border: 1px solid var(--garis); border-radius: 10px; background: #fff; width: fit-content; margin-bottom: 24px; }
++.kasir-tabs button { border: 0; padding: 8px 16px; font-weight: 600; border-radius: 7px; color: var(--enji); background: transparent; cursor: pointer; }
++.kasir-tabs button.selected { background: var(--enji); color: white; }
++.kasir-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
++.kasir-page .card { background: #fff; }
++.kasir-page .card:hover { transform: none; box-shadow: var(--shadow-card); }
++.kasir-katalog-heading, .kasir-cart-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
++.kasir-katalog-heading h2, .kasir-cart-heading h2 { margin: 0 0 4px; }
++.kasir-katalog-heading a, .kasir-text-button { font-size: .86rem; }
++.kasir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; max-height: 64vh; overflow: auto; padding: 4px; }
++.kasir-menu { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 112px; padding: 14px; border: 1px solid var(--garis); border-radius: 10px; background: var(--washi); text-align: left; color: var(--sumi); cursor: pointer; }
++.kasir-menu:hover:not(:disabled) { border-color: var(--enji); background: #fff2ed; }
++.kasir-menu-name { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
++.kasir-menu-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; color: var(--enji); font-size: .88rem; }
++.kasir-plus { display: grid; place-items: center; color: white; background: var(--enji); min-width: 30px; height: 30px; border-radius: 8px; font-weight: 700; }
++.kasir-warning { color: #8a5100; font-size: .84rem; overflow-wrap: anywhere; }
++.kasir-page button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
++.kasir-cart { position: sticky; top: 18px; display: flex; flex-direction: column; gap: 14px; }
++.kasir-cart-heading { margin: 0; }
++.kasir-text-button { border: 0; background: transparent; color: var(--enji); cursor: pointer; text-decoration: underline; }
++.kasir-cart-list { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; }
++.kasir-cart-list li { display: flex; flex-direction: column; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
++.kasir-cart-list li > div:first-child { overflow-wrap: anywhere; }
++.kasir-line-end { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
++.kasir-qty { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
++.kasir-qty button { min-width: 34px; min-height: 34px; background: var(--washi); color: var(--enji); border: 1px solid var(--garis); border-radius: 7px; cursor: pointer; font-weight: 700; }
++.kasir-empty { padding: 26px 10px; text-align: center; color: #666; border: 1px dashed var(--garis); border-radius: 10px; }
++.kasir-empty span { display: block; font-size: .84rem; }
++.kasir-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); padding: 14px 0; }
++.kasir-total strong { color: var(--enji); font-size: 1.4rem; overflow-wrap: anywhere; }
++.kasir-payment { min-width: 0; border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
++.kasir-payment legend { font-weight: 700; margin-bottom: 8px; }
++.kasir-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
++.kasir-methods label { display: flex; flex-direction: row; gap: 4px; justify-content: center; align-items: center; padding: 9px 4px; color: var(--enji); border: 1px solid var(--garis); border-radius: 8px; font-size: .9rem; cursor: pointer; }
++.kasir-methods input { width: auto; accent-color: var(--enji); }
++.kasir-methods label.selected { border-color: var(--enji); background: #fff2ed; }
++.kasir-cash-tools { display: flex; flex-wrap: wrap; gap: 6px; }
++.kasir-change { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; }
++.kasir-check { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; font-size: .85rem; font-weight: 500; }
++.kasir-check input { width: auto; flex: 0 0 auto; margin-top: 4px; accent-color: var(--enji); }
++.kasir-recipe-warning { padding: 10px; background: #fff5df; border-radius: 8px; color: #795000; }
++.kasir-recipe-warning p { margin: 0 0 8px; font-size: .85rem; }
++.kasir-checkout { width: 100%; min-height: 52px; }
++.kasir-date { max-width: 240px; margin-bottom: 16px; }
++.kasir-history td { vertical-align: middle; }
++.kasir-pending { max-width: 600px; }
++.kasir-pending .action-status { margin-top: 12px; }
++.kasir-dialog { width: min(92vw, 420px); max-height: 90vh; background: #fff; color: var(--sumi); border: 1px solid var(--garis); border-radius: 12px; padding: 22px; }
++.kasir-dialog::backdrop { background: rgba(16, 10, 9, .55); }
++.kasir-dialog .toolbar { justify-content: space-between; margin-top: 16px; }
++.kasir-receipt header { text-align: center; }
++.kasir-receipt h2 { margin: 0; }
++.kasir-receipt header p { margin: 5px 0; font-weight: 600; color: var(--matcha); }
++.kasir-receipt-id { overflow-wrap: anywhere; }
++.kasir-receipt ul { list-style: none; padding: 14px 0; margin: 16px 0; border-top: 1px dashed #aaa; border-bottom: 1px dashed #aaa; }
++.kasir-receipt li { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: .9rem; }
++.kasir-receipt li > div { min-width: 0; overflow-wrap: anywhere; }
++.kasir-receipt li > span { text-align: right; white-space: nowrap; }
++.kasir-receipt dl { margin: 0; font-size: .9rem; }
++.kasir-receipt dl div { display: flex; justify-content: space-between; gap: 8px; }
++.kasir-receipt dd { margin: 0; font-weight: 600; text-align: right; }
++.kasir-receipt-total { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
++.kasir-thanks { text-align: center; font-size: .9rem; margin-bottom: 0; }
++@media (max-width: 980px) { .kasir-layout { grid-template-columns: 1fr; } .kasir-grid { max-height: 48vh; } .kasir-cart { position: static; } }
++@media (max-width: 768px) { .app-layout:has(.kasir-page) main { padding-top: 124px; } }
++@media (max-width: 420px) { .kasir-page .card { padding: 12px; } .kasir-menu { padding: 10px; } .kasir-menu-bottom { align-items: flex-end; flex-wrap: wrap; } .kasir-tabs { width: 100%; } .kasir-tabs button { flex: 1; font-size: .83rem; padding: 8px; } }
++@media print {
++  .kasir-page:has(.kasir-dialog[open]) .kasir-controls { display: none !important; }
++  .kasir-dialog[open] { position: static; width: 75mm; max-width: 100%; max-height: none; padding: 0; margin: 0; border: 0; border-radius: 0; overflow: visible; }
++  .kasir-dialog::backdrop { display: none; }
++  .kasir-receipt, .kasir-receipt h2, .kasir-receipt p, .kasir-receipt small { color: #000; }
++  .kasir-page .kasir-dialog .no-print { display: none !important; }
++  .kasir-dialog .kasir-receipt { font-size: 11pt; }
++  .app-layout:has(.kasir-dialog[open]) { display: block; }
++  .app-layout:has(.kasir-dialog[open]) main { padding: 0; min-height: 0; }
++  .kasir-receipt li { break-inside: avoid; }
++}
+-- 
+2.56.1
+
