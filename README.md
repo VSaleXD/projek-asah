@@ -66,8 +66,8 @@ aktual.
 
 Model XGBoost di-host di Modal dan dipanggil dari backend; kredensial tidak
 dikirim ke frontend. Staf dapat menjalankan prediksi melalui halaman
-**Prediksi pemakaian** setelah mengonfirmasi kelengkapan histori, kesesuaian
-resep/satuan, dan tidak adanya buffer tambahan pada penjualan 28 hari terakhir.
+**Prediksi pemakaian**. Model menggunakan riwayat pemakaian dari penjualan
+selama 28 hari sebelum tanggal target.
 Hasil prediksi merupakan informasi pendukung, bukan jumlah belanja.
 
 Untuk konfigurasi lokal, salin `backend/.env.example` menjadi `backend/.env`,
