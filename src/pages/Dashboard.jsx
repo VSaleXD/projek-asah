@@ -51,8 +51,6 @@ export default function Dashboard() {
     if (!data) return
     const controller = new AbortController()
     const signal = controller.signal
-    // Satu endpoint per tanggal; maksimum 4 permintaan paralel.
-    // Ringkasan hari ini dan kemarin digunakan kembali dari permintaan dashboard.
     const known = new Map([data.today, data.yesterday].filter(Boolean).map((row) => [row.tanggal, row]))
     async function load() {
       try {
@@ -88,7 +86,7 @@ export default function Dashboard() {
 
   return <section className="overview-page">
     <header className="overview-header">
-      <div className="page-heading"><h1>Dashboard</h1><p>Ringkasan penjualan, stok, dan belanja hari ini.</p></div>
+      <div className="page-heading"><h1>Dashboard</h1></div>
       <div className="overview-actions">
         <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan di dashboard" placeholder="Cari bahan…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
         <label className="period-field"><UiIcon name="calendar" size={17}/><select aria-label="Periode grafik penjualan" value={periode} onChange={(e) => { setPeriode(e.target.value); setChartRetry((n) => n + 1) }}><option value="hari">Hari ini</option><option value="minggu">Minggu ini</option><option value="bulan">Bulan ini</option></select></label>

@@ -54,7 +54,6 @@ export default function Penjualan() {
   return (
     <section>
       <PageTitle>Rekap penjualan</PageTitle>
-      <p className="muted">Isi hanya penjualan yang belum tercatat di kasir, agar stok tidak terpotong dua kali.</p>
       <form className="card form-card narrow" onSubmit={simpan}>
         <label>
           Tanggal
