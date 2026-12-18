@@ -93,10 +93,10 @@ export default function Bahan() {
         </label>
         <p className="muted">{tampil.length} dari {bahan.length} bahan</p>
       </div>
-      {!!tampil.length && <p className="table-scroll-hint">Geser tabel untuk melihat kolom lainnya.</p>}
+      {!!tampil.length && <p className="table-scroll-hint">Gulir tabel untuk melihat baris dan kolom lainnya.</p>}
       {!tampil.length ? <Kosong>{bahan.length ? 'Tidak ada bahan yang cocok dengan pencarian.' : 'Belum ada bahan.'}</Kosong> :
-      <div className="table-wrap refined-table inventory-table"><table>
-        <thead><tr><th>Bahan</th><th>Stok saat ini</th><th>Minimum</th><th>Target</th><th>Kemasan</th><th>Status</th><th>Aksi</th></tr></thead>
+      <div className="table-wrap refined-table inventory-table" role="region" aria-label="Tabel daftar bahan" tabIndex={0}><table>
+        <thead><tr><th scope="col">Bahan</th><th scope="col">Stok saat ini</th><th scope="col">Minimum</th><th scope="col">Target</th><th scope="col">Kemasan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
         <tbody>{tampil.map((b) => <tr key={b.id}>
           <td><strong>{b.nama}</strong><small>{b.kategori || 'Tanpa kategori'}{!b.aktif ? ' · Nonaktif' : ''}</small></td>
           <td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td>{angka(b.stok_target)} {b.satuan}</td><td>{angka(b.ukuran_kemasan)} {b.satuan}</td>
