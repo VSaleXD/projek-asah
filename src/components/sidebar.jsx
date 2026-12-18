@@ -5,7 +5,7 @@ import logo from '../assets/Logo.jpg'
 const groups = [
   { title: '', links: [['/', 'Dashboard']] },
   { title: 'Database', links: [['/bahan', 'Bahan'], ['/menu', 'Menu & resep']] },
-  { title: 'Operasional', links: [['/penjualan', 'Penjualan'], ['/opname', 'Cek stok'], ['/belanja', 'Belanja'], ['/prediksi', 'Prediksi pemakaian'], ['/riwayat', 'Riwayat']] },
+  { title: 'Operasional', links: [['/kasir', 'Kasir'], ['/penjualan', 'Rekap penjualan'], ['/opname', 'Cek stok'], ['/belanja', 'Belanja'], ['/prediksi', 'Prediksi pemakaian'], ['/riwayat', 'Riwayat']] },
 ]
 
 export default function Sidebar() {

@@ -1,0 +1,79 @@
+/* Kasir mengikuti palet, font dan komponen Stok Dapur. */
+.kasir-page .page-title { margin-bottom: 12px; }
+.kasir-tabs { display: flex; gap: 8px; padding: 4px; border: 1px solid var(--garis); border-radius: 10px; background: #fff; width: fit-content; margin-bottom: 24px; }
+.kasir-tabs button { border: 0; padding: 8px 16px; font-weight: 600; border-radius: 7px; color: var(--enji); background: transparent; cursor: pointer; }
+.kasir-tabs button.selected { background: var(--enji); color: white; }
+.kasir-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.kasir-page .card { background: #fff; }
+.kasir-page .card:hover { transform: none; box-shadow: var(--shadow-card); }
+.kasir-katalog-heading, .kasir-cart-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.kasir-katalog-heading h2, .kasir-cart-heading h2 { margin: 0 0 4px; }
+.kasir-katalog-heading a, .kasir-text-button { font-size: .86rem; }
+.kasir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; max-height: 64vh; overflow: auto; padding: 4px; }
+.kasir-menu { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 112px; padding: 14px; border: 1px solid var(--garis); border-radius: 10px; background: var(--washi); text-align: left; color: var(--sumi); cursor: pointer; }
+.kasir-menu:hover:not(:disabled) { border-color: var(--enji); background: #fff2ed; }
+.kasir-menu-name { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.kasir-menu-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; color: var(--enji); font-size: .88rem; }
+.kasir-plus { display: grid; place-items: center; color: white; background: var(--enji); min-width: 30px; height: 30px; border-radius: 8px; font-weight: 700; }
+.kasir-warning { color: #8a5100; font-size: .84rem; overflow-wrap: anywhere; }
+.kasir-page button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
+.kasir-cart { position: sticky; top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.kasir-cart-heading { margin: 0; }
+.kasir-text-button { border: 0; background: transparent; color: var(--enji); cursor: pointer; text-decoration: underline; }
+.kasir-cart-list { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; }
+.kasir-cart-list li { display: flex; flex-direction: column; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--garis); }
+.kasir-cart-list li > div:first-child { overflow-wrap: anywhere; }
+.kasir-line-end { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kasir-qty { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.kasir-qty button { min-width: 34px; min-height: 34px; background: var(--washi); color: var(--enji); border: 1px solid var(--garis); border-radius: 7px; cursor: pointer; font-weight: 700; }
+.kasir-empty { padding: 26px 10px; text-align: center; color: #666; border: 1px dashed var(--garis); border-radius: 10px; }
+.kasir-empty span { display: block; font-size: .84rem; }
+.kasir-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); padding: 14px 0; }
+.kasir-total strong { color: var(--enji); font-size: 1.4rem; overflow-wrap: anywhere; }
+.kasir-payment { min-width: 0; border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.kasir-payment legend { font-weight: 700; margin-bottom: 8px; }
+.kasir-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.kasir-methods label { display: flex; flex-direction: row; gap: 4px; justify-content: center; align-items: center; padding: 9px 4px; color: var(--enji); border: 1px solid var(--garis); border-radius: 8px; font-size: .9rem; cursor: pointer; }
+.kasir-methods input { width: auto; accent-color: var(--enji); }
+.kasir-methods label.selected { border-color: var(--enji); background: #fff2ed; }
+.kasir-cash-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.kasir-change { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.kasir-check { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; font-size: .85rem; font-weight: 500; }
+.kasir-check input { width: auto; flex: 0 0 auto; margin-top: 4px; accent-color: var(--enji); }
+.kasir-recipe-warning { padding: 10px; background: #fff5df; border-radius: 8px; color: #795000; }
+.kasir-recipe-warning p { margin: 0 0 8px; font-size: .85rem; }
+.kasir-checkout { width: 100%; min-height: 52px; }
+.kasir-date { max-width: 240px; margin-bottom: 16px; }
+.kasir-history td { vertical-align: middle; }
+.kasir-pending { max-width: 600px; }
+.kasir-pending .action-status { margin-top: 12px; }
+.kasir-dialog { width: min(92vw, 420px); max-height: 90vh; background: #fff; color: var(--sumi); border: 1px solid var(--garis); border-radius: 12px; padding: 22px; }
+.kasir-dialog::backdrop { background: rgba(16, 10, 9, .55); }
+.kasir-dialog .toolbar { justify-content: space-between; margin-top: 16px; }
+.kasir-receipt header { text-align: center; }
+.kasir-receipt h2 { margin: 0; }
+.kasir-receipt header p { margin: 5px 0; font-weight: 600; color: var(--matcha); }
+.kasir-receipt-id { overflow-wrap: anywhere; }
+.kasir-receipt ul { list-style: none; padding: 14px 0; margin: 16px 0; border-top: 1px dashed #aaa; border-bottom: 1px dashed #aaa; }
+.kasir-receipt li { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: .9rem; }
+.kasir-receipt li > div { min-width: 0; overflow-wrap: anywhere; }
+.kasir-receipt li > span { text-align: right; white-space: nowrap; }
+.kasir-receipt dl { margin: 0; font-size: .9rem; }
+.kasir-receipt dl div { display: flex; justify-content: space-between; gap: 8px; }
+.kasir-receipt dd { margin: 0; font-weight: 600; text-align: right; }
+.kasir-receipt-total { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+.kasir-thanks { text-align: center; font-size: .9rem; margin-bottom: 0; }
+@media (max-width: 980px) { .kasir-layout { grid-template-columns: 1fr; } .kasir-grid { max-height: 48vh; } .kasir-cart { position: static; } }
+@media (max-width: 768px) { .app-layout:has(.kasir-page) main { padding-top: 124px; } }
+@media (max-width: 420px) { .kasir-page .card { padding: 12px; } .kasir-menu { padding: 10px; } .kasir-menu-bottom { align-items: flex-end; flex-wrap: wrap; } .kasir-tabs { width: 100%; } .kasir-tabs button { flex: 1; font-size: .83rem; padding: 8px; } }
+@media print {
+  .kasir-page:has(.kasir-dialog[open]) .kasir-controls { display: none !important; }
+  .kasir-dialog[open] { position: static; width: 75mm; max-width: 100%; max-height: none; padding: 0; margin: 0; border: 0; border-radius: 0; overflow: visible; }
+  .kasir-dialog::backdrop { display: none; }
+  .kasir-receipt, .kasir-receipt h2, .kasir-receipt p, .kasir-receipt small { color: #000; }
+  .kasir-page .kasir-dialog .no-print { display: none !important; }
+  .kasir-dialog .kasir-receipt { font-size: 11pt; }
+  .app-layout:has(.kasir-dialog[open]) { display: block; }
+  .app-layout:has(.kasir-dialog[open]) main { padding: 0; min-height: 0; }
+  .kasir-receipt li { break-inside: avoid; }
+}

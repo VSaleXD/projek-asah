@@ -33,7 +33,7 @@ export default function Dashboard() {
   if (error) return <Galat pesan={error} onUlang={muat} />
   if (!data || !ringkasan) return <Memuat />
   return <section>
-    <div className="page-title"><div><h1>Dashboard</h1></div><Link className="button" to="/penjualan">Catat penjualan</Link></div>
+    <div className="page-title"><div><h1>Dashboard</h1></div><Link className="button" to="/kasir">Buka kasir</Link></div>
     <div className="dashboard-grid">
       <Link className="summary-card" to="/penjualan"><span>Penjualan hari ini</span><strong>{ringkasan.porsi} porsi</strong><small>{ringkasan.transaksi} transaksi</small></Link>
       <Link className={`summary-card ${ringkasan.menipis.length ? 'warning' : ''}`} to="/bahan"><span>Stok menipis</span><strong>{ringkasan.menipis.length} bahan</strong><small>{ringkasan.menipis.length ? 'Perlu diperiksa' : 'Semua aman'}</small></Link>
@@ -44,6 +44,6 @@ export default function Dashboard() {
       <div className="card"><h2>Stok bahan yang perlu diperhatikan</h2>{!ringkasan.menipis.length ? <Kosong>Tidak ada bahan di bawah minimum.</Kosong> : <table><thead><tr><th>Bahan</th><th>Stok</th><th>Minimum</th></tr></thead><tbody>{ringkasan.menipis.slice(0, 8).map((b) => <tr key={b.id}><td>{b.nama}</td><td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)}</td></tr>)}</tbody></table>}</div>
       <div className="card"><h2>Daftar belanja</h2>{!ringkasan.belumDibeli.length ? <Kosong>Belum ada belanja yang tertunda.</Kosong> : <ul className="dashboard-list">{ringkasan.belumDibeli.slice(0, 8).map((b) => <li key={b.id}><span>{b.nama}</span><strong>{b.jumlah_beli} {b.satuan}</strong></li>)}</ul>}<Link className="text-link" to="/belanja">Lihat semua belanja</Link></div>
     </div>
-    <div className="quick-links"><h2>Menu utama</h2><Link to="/bahan">Kelola bahan</Link><Link to="/menu">Kelola menu & resep</Link><Link to="/opname">Simpan cek stok malam</Link><Link to="/riwayat">Lihat riwayat stok</Link></div>
+    <div className="quick-links"><h2>Menu utama</h2><Link to="/penjualan">Catat rekap penjualan</Link><Link to="/bahan">Kelola bahan</Link><Link to="/menu">Kelola menu & resep</Link><Link to="/opname">Simpan cek stok malam</Link><Link to="/riwayat">Lihat riwayat stok</Link></div>
   </section>
 }
