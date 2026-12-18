@@ -20,6 +20,9 @@ export default function Prediksi() {
   const [error, setError] = useState('')
   const [status, setStatus] = useState(null)
   const [memproses, setMemproses] = useState(false)
+  const [insight, setInsight] = useState(null)
+  const [insightStatus, setInsightStatus] = useState(null)
+  const [muatInsight, setMuatInsight] = useState(false)
 
   const muat = useCallback(() => {
     return api.get('/prediksi', { params: { tanggal } })
@@ -60,6 +63,25 @@ export default function Prediksi() {
       setStatus({ type: 'gagal', text: ambilPesan(e) })
     } finally {
       setMemproses(false)
+    }
+  }
+
+  const mintaInsight = async () => {
+    setMuatInsight(true)
+    setInsightStatus({ type: 'memuat', text: 'Menyusun AI Inventory Insight stok besok...' })
+    try {
+      const response = await api.post('/prediksi/inventory-insight', { tanggal }, { timeout: 60_000 })
+      setInsight(response.data.data)
+      setInsightStatus({
+        type: 'berhasil',
+        text: response.data.data.fallback_used
+          ? `Insight disusun memakai fallback rule-based (${response.data.data.fallback_reason || 'GENAI_DISABLED'}).`
+          : `Insight berhasil disusun oleh model ${response.data.data.model}.`,
+      })
+    } catch (e) {
+      setInsightStatus({ type: 'gagal', text: ambilPesan(e) })
+    } finally {
+      setMuatInsight(false)
     }
   }
 
@@ -120,7 +142,7 @@ export default function Prediksi() {
         ) : (
           <>
             <p className="muted">Sumber model: {versiML} · {barisML.length} dari 17 bahan · satuan gram</p>
-            <div className="table-wrap">
+            <div className="sticky-table-scroll">
               <table>
                 <thead><tr><th>Bahan</th><th>Estimasi pemakaian</th><th>Tanggal</th></tr></thead>
                 <tbody>{barisML.map((row) => (
@@ -133,6 +155,54 @@ export default function Prediksi() {
               </table>
             </div>
           </>
+        )}
+      </div>
+
+      <div className="card insight-card">
+        <div className="toolbar" style={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div>
+            <h2 style={{ margin: 0 }}>Insight Stok Besok (AI Inventory Insight)</h2>
+            <p className="muted">Penjelasan risiko stok H+1 menggunakan Gemini (atau fallback berbasis aturan bila API nonaktif). Angka proyeksi &amp; rekomendasi selalu dihitung backend.</p>
+          </div>
+          <button type="button" className="button secondary" onClick={mintaInsight} disabled={muatInsight}>
+            {muatInsight ? 'Menyusun insight...' : 'Buat Insight Stok H+1'}
+          </button>
+        </div>
+        <StatusAksi status={insightStatus} />
+        {insight && (
+          <div style={{ marginTop: 12 }}>
+            <div className="insight-meta">
+              <span className="insight-badge">Sumber: {insight.source}</span>
+              <span className="insight-badge">Perlu Perhatian: {insight.ringkasan?.perlu_perhatian ?? 0}</span>
+              <span className="insight-badge">Proyeksi Aman: {insight.ringkasan?.proyeksi_aman ?? 0}</span>
+              {insight.model && <span className="insight-badge">Model: {insight.model}</span>}
+            </div>
+            {insight.catatan && <p style={{ marginBottom: 12 }}>{insight.catatan}</p>}
+            {insight.prioritas?.length > 0 && (
+              <div className="sticky-table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Urgensi</th>
+                      <th>Bahan</th>
+                      <th>Stok / Proyeksi</th>
+                      <th>Masalah &amp; Tindakan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {insight.prioritas.map((p) => (
+                      <tr key={p.nama} className={p.stok < 0 ? 'row-anomali' : ''}>
+                        <td><span className={`chip ${p.tingkat_urgensi === 'KRITIS' ? 'kritis' : 'menipis'}`}>{p.tingkat_urgensi}</span></td>
+                        <td><strong>{p.nama}</strong></td>
+                        <td>{angka(p.stok)} → {p.proyeksi_sisa !== null ? angka(p.proyeksi_sisa) : '—'} {p.satuan}</td>
+                        <td><div>{p.masalah}</div><small className="muted">{p.tindakan}</small></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </section>

@@ -66,7 +66,31 @@ r.post("/", validate(buat), asyncHandler(async (req, res) => {
         [u.bahan_id, -u.jumlah, tgl, p.id],
       );
     }
-    return { penjualan_id: p.id, bahan_terpotong: pemakaian.length, menu_tanpa_resep: menuTanpaResep };
+    let peringatanStokNegatif = [];
+    if (pemakaian.length > 0) {
+      const { rows: saldoSetelah } = await c.query(
+        `select b.id as bahan_id, b.nama, b.satuan, coalesce(sum(s.jumlah), 0)::float8 as stok_setelah
+           from bahan b
+           left join stok_movement s on s.bahan_id = b.id
+          where b.id = any($1::uuid[])
+          group by b.id
+         having coalesce(sum(s.jumlah), 0) < 0
+          order by b.nama`,
+        [pemakaian.map((u) => u.bahan_id)],
+      );
+      peringatanStokNegatif = saldoSetelah.map((row) => ({
+        bahan_id: row.bahan_id,
+        nama: row.nama,
+        satuan: row.satuan,
+        stok_setelah: Math.round(Number(row.stok_setelah) * 1000) / 1000,
+      }));
+    }
+    return {
+      penjualan_id: p.id,
+      bahan_terpotong: pemakaian.length,
+      menu_tanpa_resep: menuTanpaResep,
+      peringatan_stok_negatif: peringatanStokNegatif,
+    };
   });
   res.status(201).json({ data: hasil });
 }));

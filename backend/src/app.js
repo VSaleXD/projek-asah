@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import { AppError, errorHandler } from "./http.js";
+import analitik from "./routes/analitik.js";
 import bahan from "./routes/bahan.js";
 import belanja from "./routes/belanja.js";
 import menu from "./routes/menu.js";
@@ -32,6 +33,7 @@ export function buatApp() {
   app.use("/api/v1/opname", opname);
   app.use("/api/v1/belanja", belanja);
   app.use("/api/v1/prediksi", prediksi);
+  app.use("/api/v1/analitik", analitik);
 
   app.use((_req, _res, next) => next(new AppError(404, "TIDAK_DITEMUKAN", "Alamat API tidak ditemukan.")));
   app.use(errorHandler);

@@ -14,8 +14,10 @@ import {
   ML_PREDICTION_VERSION,
   requestForecast,
 } from "../services/forecast.js";
+import { registerInventoryInsight } from "./inventoryInsight.js";
 
 const r = Router();
+registerInventoryInsight(r, { Joi, query });
 const polaTanggal = Joi.string()
   .pattern(/^\d{4}-\d{2}-\d{2}$/)
   .message("Tanggal harus berformat YYYY-MM-DD");
