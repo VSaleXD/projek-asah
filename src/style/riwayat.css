@@ -62,3 +62,94 @@
   .riwayat-table td { white-space: normal; overflow-wrap: anywhere; }
   .riwayat-scroll-hint { display: none; }
 }
+
+/* Kontrol pagination berada di luar container scroll tabel. */
+.riwayat-table { scroll-margin-top: 12px; }
+.riwayat-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 16px;
+}
+.riwayat-page-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.riwayat-page-info p { margin: 0; }
+.riwayat-page-info strong { color: var(--sumi); }
+.riwayat-page-info .riwayat-page-size {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 500;
+}
+.riwayat-page-size select {
+  width: auto;
+  min-width: 70px;
+  font-size: .85rem;
+  padding: 8px 10px;
+}
+.riwayat-page-nav, .riwayat-page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.riwayat-page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--garis);
+  border-radius: 9px;
+  background: var(--shoji);
+  color: var(--sumi);
+  font-weight: 600;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--ease), background var(--ease), border-color var(--ease);
+}
+.riwayat-page-button:not(:disabled):hover {
+  background: var(--surface-muted);
+  border-color: var(--enji);
+  color: var(--enji);
+}
+.riwayat-page-button.active,
+.riwayat-page-button.active:hover {
+  background: var(--enji);
+  border-color: var(--enji);
+  color: #fff;
+}
+.riwayat-page-button > span { font-size: 1.5rem; line-height: 1; }
+.riwayat-page-ellipsis { padding: 0 3px; color: var(--muted); }
+.riwayat-page-indicator { display: none; font-size: .83rem; color: var(--muted); }
+.riwayat-limit-note {
+  color: var(--muted);
+  border-top: 1px solid var(--garis);
+  margin: 14px 0 0;
+  padding-top: 12px;
+  font-size: .77rem;
+}
+@media (max-width: 899px) {
+  .riwayat-table { scroll-margin-top: calc(var(--mobile-header-height) + 10px); }
+}
+@media (max-width: 599px) {
+  .riwayat-page-info { gap: 9px; width: 100%; justify-content: space-between; }
+  .riwayat-page-nav { width: 100%; justify-content: space-between; }
+  .riwayat-page-numbers { display: none; }
+  .riwayat-page-indicator { display: block; }
+}
+@media print {
+  .riwayat-pagination, .riwayat-limit-note { display: none; }
+}
