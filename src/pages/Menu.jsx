@@ -305,7 +305,7 @@ export default function Menu() {
   if (!menu) return <Memuat/>
 
   return <section className={'menu-page' + (mobileDetail ? ' menu-page-detail-open' : '')}>
-    <PageTitle subjudul="Cari menu, kelola harga, dan perbarui komposisi resep dalam satu tampilan."
+    <PageTitle
       aksi={<button className="button menu-add-button" type="button" disabled={busy} onClick={bukaTambah}><UiIcon name="plus" size={19}/> Tambah menu</button>}>
       Menu &amp; Resep
     </PageTitle>
