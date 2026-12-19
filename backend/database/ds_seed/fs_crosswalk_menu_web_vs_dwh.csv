@@ -1,0 +1,110 @@
+id_menu_web,nama_menu_web,kategori_web,harga_web,id_menu_ds,nama_menu_ds,status_integrasi_bom,memiliki_resep_bom
+1,Gyoza Enak,Gyoza,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+2,Spicy Tori Paitan Ramen,Ramen,51000,,,UNMAPPED_NEW_MENU_2025_2026,False
+3,Strawberry Kult,Kult,23000,89.0,Strawberry Kult,MAPPED_EXACT,True
+4,Redhot Beef Ramen,Ramen,34000,105.0,Ramen Redhot Beef,MAPPED_WEB_ALIAS,True
+5,Chicken Katsu Ramen,Ramen,30000,101.0,Ramen Chicken Katsu,MAPPED_WEB_ALIAS,True
+6,Shiroichi Ramen,Ramen,32000,111.0,Ramen Shiroichi,MAPPED_WEB_ALIAS,True
+7,Mango Kult,Kult,23000,87.0,Manggo Kult,MAPPED_ALIAS,True
+8,Nigiri Tamago Cheese,Sushi,24999,,,UNMAPPED_NEW_MENU_2025_2026,False
+9,Nigiri Kani Mayo,Sushi,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+10,Nigiri Aleyujin,Sushi,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+11,Mie Hot Plate Siram Chicken Katsu,Hot Plate,30000,,,UNMAPPED_NEW_MENU_2025_2026,False
+12,Mie Hot Plate Siram Daging Sapi,Hot Plate,32000,43.0,HP Mie Siram Sapi,MAPPED_WEB_ALIAS,True
+13,Sosis BBQ Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+14,Kani Cheese Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+15,Tuna Mayo Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+16,Salmon Cheese Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+17,Chicken Cheese Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+18,Kani Mentai Gunkan,Sushi,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+19,Risol Ragout Spesial,Snack,26000,,,UNMAPPED_NEW_MENU_2025_2026,False
+20,Risol Jando,Snack,28000,,,UNMAPPED_NEW_MENU_2025_2026,False
+21,Mango Juice,Juice,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+22,Risol Ayam Pedas,Snack,30000,,,UNMAPPED_NEW_MENU_2025_2026,False
+23,Affogato Coffee,Coffee,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+24,Double Expresso,Coffee,15000,,,UNMAPPED_NEW_MENU_2025_2026,False
+25,Strawberry Juice,Juice,23000,,,UNMAPPED_NEW_MENU_2025_2026,False
+26,Orange Juice,Juice,20000,,,UNMAPPED_NEW_MENU_2025_2026,False
+27,Americano,Coffee,15000,,,UNMAPPED_NEW_MENU_2025_2026,False
+28,Le Minerale 330ml,Mineral Water,7000,54.0,Air Mineral,MAPPED_WEB_ALIAS,True
+29,Unagi Don,Premium,58000,,,UNMAPPED_NEW_MENU_2025_2026,False
+30,Sushi Unagi,Premium,49000,,,UNMAPPED_NEW_MENU_2025_2026,False
+31,Brisket Don,Premium,59000,,,UNMAPPED_NEW_MENU_2025_2026,False
+32,Tori Paitan Ramen,Ramen,49000,,,UNMAPPED_NEW_MENU_2025_2026,False
+33,Yakitori Salmon,Yakitori,40000,,,UNMAPPED_NEW_MENU_2025_2026,False
+34,Ebi Furai Ramen,Ramen,36000,,,UNMAPPED_NEW_MENU_2025_2026,False
+35,Ebi Furai Miso Ramen,Ramen,37000,,,UNMAPPED_NEW_MENU_2025_2026,False
+36,Ebi Furai Curry Ramen,Ramen,39000,,,UNMAPPED_NEW_MENU_2025_2026,False
+37,Vanilla Shake,Shake,23000,,,UNMAPPED_NEW_MENU_2025_2026,False
+38,Brisket Ramen,Ramen,59000,,,UNMAPPED_NEW_MENU_2025_2026,False
+39,Abura Ramen Chicken Katsu,Ramen,30000,,,UNMAPPED_NEW_MENU_2025_2026,False
+40,Abura Ramen Beef,Ramen,37000,,,UNMAPPED_NEW_MENU_2025_2026,False
+41,Gyuniku Ramen,Ramen,31000,102.0,Ramen Gyuniku,MAPPED_WEB_ALIAS,True
+42,Kwetiau Hot Plate Siram Chicken Katsu,Hot Plate,31000,49.0,HP Kwetiaw Siram Chicken Katsu,MAPPED_WEB_ALIAS,True
+43,Brastwurst Ramen,Ramen,65000,103.0,Ramen Brastwust,MAPPED_ALIAS,True
+44,Soyu Ramen Original,Ramen,25000,100.0,Ramen Soyu,MAPPED_WEB_ALIAS,True
+45,Chicken Katsu Miso Ramen,Ramen,30000,108.0,Ramen Miso Chicken Katsu,MAPPED_WEB_ALIAS,True
+46,Gyumiso Ramen,Ramen,31000,107.0,Ramen Gyumiso Beef,MAPPED_ALIAS,True
+47,Beef Curry Ramen,Ramen,33000,109.0,Ramen Curry Beef,MAPPED_WEB_ALIAS,True
+48,Chicken Katsu Curry Ramen,Ramen,30000,110.0,Ramen Curry Chicken Katsu,MAPPED_WEB_ALIAS,True
+49,Roti Panggang,Roti Panggang,18000,,,UNMAPPED_NEW_MENU_2025_2026,False
+50,Redhot Chicken Katsu Ramen,Ramen,33000,104.0,Ramen Redhot Katsu,MAPPED_WEB_ALIAS,True
+51,Redhot Bratwurst Ramen,Ramen,33000,,,UNMAPPED_NEW_MENU_2025_2026,False
+52,Vanilla Oreo,Shake,28000,,,UNMAPPED_NEW_MENU_2025_2026,False
+53,Ramen Tomyam,Ramen,34000,,,UNMAPPED_NEW_MENU_2025_2026,False
+54,Gyuniku Don,Donburi,31000,32.0,Donburi Gyuniku,MAPPED_WEB_ALIAS,True
+55,Curry Katsu Don,Donburi,30000,31.0,Donburi Curry Katsu,MAPPED_WEB_ALIAS,True
+56,Mozarella Katsu Don,Donburi,31000,33.0,Donburi Mozaru Katsu,MAPPED_WEB_ALIAS,True
+57,Chicken Katsu Salad,Salad,24000,135.0,Chicken Katsu Salad,MAPPED_EXACT,True
+58,Beef Teriyaki Bento,Bento,42000,,,UNMAPPED_NEW_MENU_2025_2026,False
+59,Kwetiau Hot Plate Siram Daging Sapi,Hot Plate,33000,51.0,HP Kwetiaw Siram Sapi,MAPPED_WEB_ALIAS,True
+60,Beef Yakiniku Bento,Bento,43000,,,UNMAPPED_NEW_MENU_2025_2026,False
+61,Chicken Teriyaki Bento,Bento,41000,,,UNMAPPED_NEW_MENU_2025_2026,False
+62,Cheesy Fries,Snack,20000,133.0,Cheesy Fries,MAPPED_EXACT,True
+63,Siomay Goreng,Snack,18000,131.0,Siomay Goreng,MAPPED_EXACT,True
+64,Takoyaki Isi 6,Snack,24000,119.0,Takoyaki Isi 6,MAPPED_EXACT,True
+65,Takoyaki Mentai Isi 6,Snack,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+66,Cau Katsu 1-2 Rasa,Snack,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+67,Cau Katsu Semua Rasa,Snack,28000,,,UNMAPPED_NEW_MENU_2025_2026,False
+68,Yaki Udon Beef,Udon,38000,,,UNMAPPED_NEW_MENU_2025_2026,False
+69,Nasi Hot Plate Siram Red Hot Chicken,Hot Plate,33000,,,UNMAPPED_NEW_MENU_2025_2026,False
+70,Beef Curry Udon,Udon,42000,,,UNMAPPED_NEW_MENU_2025_2026,False
+71,Chicken Katsu Curry Udon,Udon,41000,,,UNMAPPED_NEW_MENU_2025_2026,False
+72,Lychee Kult,Kult,23000,88.0,Leci Kult,MAPPED_ALIAS,True
+73,Shiroichi Udon,Udon,42000,,,UNMAPPED_NEW_MENU_2025_2026,False
+74,Redhot Beef Udon,Udon,42000,,,UNMAPPED_NEW_MENU_2025_2026,False
+75,Yaki Udon Seafood,Udon,38000,,,UNMAPPED_NEW_MENU_2025_2026,False
+76,Chicken Katsu Udon,Udon,39000,,,UNMAPPED_NEW_MENU_2025_2026,False
+77,Omurice Original,Omurice,27000,95.0,Omurice,MAPPED_ALIAS,True
+78,Dimsum,Snack,46000,,,UNMAPPED_NEW_MENU_2025_2026,False
+79,Dimsum Mentai,Snack,30000,,,UNMAPPED_NEW_MENU_2025_2026,False
+80,Omurice Chicken Katsu,Omurice,28000,97.0,Omurice Chicken Katsu,MAPPED_EXACT,True
+81,Okonomiyaki Original,Snack,24000,114.0,Okonomiyaki Original,MAPPED_DIRECT_MENU,True
+82,Chicken Katsu Okonomiyaki,Snack,46000,115.0,Okonomiyaki Chicken,MAPPED_ALIAS,True
+83,Mie Hot Plate Red Hot Chicken Katsu,Hot Plate,31000,,,UNMAPPED_NEW_MENU_2025_2026,False
+84,Sushi Tuna Pedas,Sushi,36000,,,UNMAPPED_NEW_MENU_2025_2026,False
+85,Sushi Green Tuna,Sushi,34000,,,UNMAPPED_NEW_MENU_2025_2026,False
+86,Sushi Aburi Salmon Mentai,Sushi,41000,,,UNMAPPED_NEW_MENU_2025_2026,False
+87,Sushi Tempura Crispy Roll,Sushi,40000,,,UNMAPPED_NEW_MENU_2025_2026,False
+88,Sushi Chicken Cheese Teriyaki,Sushi,38000,,,UNMAPPED_NEW_MENU_2025_2026,False
+89,Nasi Hot Plate Siram Chicken Katsu,Hot Plate,31000,45.0,HP Nasi Siram Chicken Katsu,MAPPED_WEB_ALIAS,True
+90,Nasi Hot Plate Siram Daging Sapi,Hot Plate,33000,47.0,HP Nasi Siram Sapi,MAPPED_WEB_ALIAS,True
+91,Sushi Aburi Salmon Cheese,Sushi,42000,,,UNMAPPED_NEW_MENU_2025_2026,False
+92,Yakitori Tori,Yakitori,22000,,,UNMAPPED_NEW_MENU_2025_2026,False
+93,Greentea Shake,Shake,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+94,Kwetiau Hot Plate Red Hot Chicken Katsu,Hot Plate,32000,,,UNMAPPED_NEW_MENU_2025_2026,False
+95,Yakitori Beef Enoki,Yakitori,33000,,,UNMAPPED_NEW_MENU_2025_2026,False
+96,Lychee Smoothies,Smoothies,23000,93.0,Leci Smoothies,MAPPED_ALIAS,True
+97,Mango Smoothies,Smoothies,23000,92.0,Manggo Smoothies,MAPPED_WEB_ALIAS,True
+98,Strawberry Smoothies,Smoothies,23000,94.0,Strawberry Smoothies,MAPPED_EXACT,True
+99,Mango Freeze,Freeze,25000,75.0,Mango Freeze,MAPPED_EXACT,True
+101,Strawberry Mojito,Mojito,23000,73.0,Mojito Strawberry,MAPPED_WEB_ALIAS,True
+102,Mango Mojito,Mojito,23000,74.0,Mojito Mango,MAPPED_WEB_ALIAS,True
+103,Lychee Mojito,Mojito,23000,72.0,Mojito Leci,MAPPED_WEB_ALIAS,True
+104,Pingku Greentea,Pingku,30000,1.0,Pingku Green Tea,MAPPED_WEB_ALIAS,True
+105,Pingku Vanilla,Pingku,26000,3.0,Pingku Vanilla,MAPPED_EXACT,True
+106,Pingku Mango,Pingku,28000,2.0,Pingku Manggo,MAPPED_WEB_ALIAS,True
+108,Omurice Smoked Beef,Omurice,28000,96.0,Omurice Smoked Beef,MAPPED_EXACT,True
+110,Beef Okonomiyaki,Snack,27000,116.0,Okonomiyaki Beef,MAPPED_ALIAS,True
+113,Gyoza Enak,Gyoza,25000,,,UNMAPPED_NEW_MENU_2025_2026,False
+114,Gyoza Pedas,Gyoza,50000,,,UNMAPPED_NEW_MENU_2025_2026,False

@@ -1,0 +1,195 @@
+nama,harga,aktif,id_menu_ds,nama_menu_ds,sumber_menu
+Abura Ramen Beef,37000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Abura Ramen Chicken Katsu,30000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Affogato Coffee,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Americano,15000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Beef Burger,13000,True,125.0,Beef Burger,MASTER_BOM_DS_2018
+Beef Curry Ramen,33000,True,109.0,Ramen Curry Beef,WEB_FS_TERHUBUNG_BOM
+Beef Curry Udon,42000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Beef Okonomiyaki,27000,True,116.0,Okonomiyaki Beef,WEB_FS_TERHUBUNG_BOM
+Beef Teriyaki Bento,42000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Beef Yakiniku Bento,43000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Black Cheese Burger,19000,True,126.0,Black Cheese Burger,MASTER_BOM_DS_2018
+Brastwurst Ramen,65000,True,103.0,Ramen Brastwust,WEB_FS_TERHUBUNG_BOM
+Brisket Don,59000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Brisket Ramen,59000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Brownies With Green Tea Ice Cream,16000,True,16.0,Brownies With Green Tea Ice Cream,MASTER_BOM_DS_2018
+Cah Jamur,15000,True,36.0,Cah Jamur,MASTER_BOM_DS_2018
+Cau Katsu 1-2 Rasa,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Cau Katsu Anggur,27000,True,24.0,Cau Katsu Anggur,MASTER_BOM_DS_2018
+Cau Katsu Bubble Gum,27000,True,25.0,Cau Katsu Bubble Gum,MASTER_BOM_DS_2018
+Cau Katsu Chocomaltine,27000,True,23.0,Cau Katsu Chocomaltine,MASTER_BOM_DS_2018
+Cau Katsu Cokelat,27000,True,26.0,Cau Katsu Cokelat,MASTER_BOM_DS_2018
+Cau Katsu Greentea,27000,True,27.0,Cau Katsu Greentea,MASTER_BOM_DS_2018
+Cau Katsu Keju,27000,True,28.0,Cau Katsu Keju,MASTER_BOM_DS_2018
+Cau Katsu Semua Rasa,28000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Cheesy Fries,20000,True,133.0,Cheesy Fries,WEB_FS_TERHUBUNG_BOM
+Chicken Cheese Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Chicken Katsu Curry Ramen,30000,True,110.0,Ramen Curry Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Chicken Katsu Curry Udon,41000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Chicken Katsu Miso Ramen,30000,True,108.0,Ramen Miso Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Chicken Katsu Okonomiyaki,46000,True,115.0,Okonomiyaki Chicken,WEB_FS_TERHUBUNG_BOM
+Chicken Katsu Ramen,30000,True,101.0,Ramen Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Chicken Katsu Salad,24000,True,135.0,Chicken Katsu Salad,WEB_FS_TERHUBUNG_BOM
+Chicken Katsu Udon,39000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Chicken Teriyaki Bento,41000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Choco Prime,41000,True,81.0,Choco Prime,MASTER_BOM_DS_2018
+ChocoChip,18000,True,79.0,ChocoChip,MASTER_BOM_DS_2018
+ChocoLatte,24000,True,67.0,ChocoLatte,MASTER_BOM_DS_2018
+Cold Vietnam Coffe,10000,True,65.0,Cold Vietnam Coffe,MASTER_BOM_DS_2018
+Curry Katsu Don,30000,True,31.0,Donburi Curry Katsu,WEB_FS_TERHUBUNG_BOM
+Dimsum,46000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Dimsum Mentai,30000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Double Choco Chips,19000,True,82.0,Double Choco Chips,MASTER_BOM_DS_2018
+Double Expresso,15000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Ebi Furai Curry Ramen,39000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Ebi Furai Miso Ramen,37000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Ebi Furai Ramen,36000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Es Jeruk,10000,True,58.0,Es Jeruk,MASTER_BOM_DS_2018
+Green Ocean,22000,True,70.0,Green Ocean,MASTER_BOM_DS_2018
+Green Tea Blended,37000,True,83.0,Green Tea Blended,MASTER_BOM_DS_2018
+Green Tea Ice Cream,10000,True,18.0,Green Tea Ice Cream,MASTER_BOM_DS_2018
+GreenTea Latte,24000,True,66.0,GreenTea Latte,MASTER_BOM_DS_2018
+Greenity,20000,True,68.0,Greenity,MASTER_BOM_DS_2018
+Greentea Shake,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Gyoza Enak,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Gyoza Pedas,50000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Gyumiso Ramen,31000,True,107.0,Ramen Gyumiso Beef,WEB_FS_TERHUBUNG_BOM
+Gyuniku Don,31000,True,32.0,Donburi Gyuniku,WEB_FS_TERHUBUNG_BOM
+Gyuniku Ramen,31000,True,102.0,Ramen Gyuniku,WEB_FS_TERHUBUNG_BOM
+HP Kwetiaw Blackpepper Ayam,34000,True,53.0,HP Kwetiaw Blackpepper Ayam,MASTER_BOM_DS_2018
+HP Kwetiaw Blackpepper Sapi,35000,True,52.0,HP Kwetiaw Blackpepper Sapi,MASTER_BOM_DS_2018
+HP Kwetiaw Redhot Ayam,34000,True,50.0,HP Kwetiaw Redhot Ayam,MASTER_BOM_DS_2018
+HP Mie Blackpepper Ayam,33000,True,42.0,HP Mie Blackpepper Ayam,MASTER_BOM_DS_2018
+HP Mie Blackpepper Sapi,34000,True,44.0,HP Mie Blackpepper Sapi,MASTER_BOM_DS_2018
+HP Mie Redhot Ayam,33000,True,41.0,HP Mie Redhot Ayam,MASTER_BOM_DS_2018
+HP Mie Siram Katsu,30000,True,40.0,HP Mie Siram Katsu,MASTER_BOM_DS_2018
+HP Nasi Blackpepper Sapi,35000,True,48.0,HP Nasi Blackpepper Sapi,MASTER_BOM_DS_2018
+HP Nasi Redhot Ayam,37000,True,46.0,HP Nasi Redhot Ayam,MASTER_BOM_DS_2018
+Hot Vietnam Coffe,10000,True,64.0,Hot Vietnam Coffe,MASTER_BOM_DS_2018
+Ice Lemon Tea,20000,True,57.0,Ice Lemon Tea,MASTER_BOM_DS_2018
+Ice Tea,10000,True,56.0,Ice Tea,MASTER_BOM_DS_2018
+Jus Tomat,20000,True,59.0,Jus Tomat,MASTER_BOM_DS_2018
+Kani Cheese Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Kani Mentai Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Kiwi Freeze,21000,True,76.0,Kiwi Freeze,MASTER_BOM_DS_2018
+Kopi Susu,10000,True,61.0,Kopi Susu,MASTER_BOM_DS_2018
+Kopi Tubruk,10000,True,60.0,Kopi Tubruk,MASTER_BOM_DS_2018
+Kwetiau Hot Plate Red Hot Chicken Katsu,32000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Kwetiau Hot Plate Siram Chicken Katsu,31000,True,49.0,HP Kwetiaw Siram Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Kwetiau Hot Plate Siram Daging Sapi,33000,True,51.0,HP Kwetiaw Siram Sapi,WEB_FS_TERHUBUNG_BOM
+Le Minerale 330ml,7000,True,54.0,Air Mineral,WEB_FS_TERHUBUNG_BOM
+Leci Mint Tea,22000,True,69.0,Leci Mint Tea,MASTER_BOM_DS_2018
+Lemon Mint,22000,True,85.0,Lemon Mint,MASTER_BOM_DS_2018
+Lemonade,20000,True,86.0,Lemonade,MASTER_BOM_DS_2018
+Lychee Kult,23000,True,88.0,Leci Kult,WEB_FS_TERHUBUNG_BOM
+Lychee Mojito,23000,True,72.0,Mojito Leci,WEB_FS_TERHUBUNG_BOM
+Lychee Smoothies,23000,True,93.0,Leci Smoothies,WEB_FS_TERHUBUNG_BOM
+Manggo Mint Tea,22000,True,90.0,Manggo Mint Tea,MASTER_BOM_DS_2018
+Mango Freeze,25000,True,75.0,Mango Freeze,WEB_FS_TERHUBUNG_BOM
+Mango Juice,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Mango Kult,23000,True,87.0,Manggo Kult,WEB_FS_TERHUBUNG_BOM
+Mango Mojito,23000,True,74.0,Mojito Mango,WEB_FS_TERHUBUNG_BOM
+Mango Smoothies,23000,True,92.0,Manggo Smoothies,WEB_FS_TERHUBUNG_BOM
+Mie Hot Plate Red Hot Chicken Katsu,31000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Mie Hot Plate Siram Chicken Katsu,30000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Mie Hot Plate Siram Daging Sapi,32000,True,43.0,HP Mie Siram Sapi,WEB_FS_TERHUBUNG_BOM
+Miruku Bath,16000,True,29.0,Miruku Bath,MASTER_BOM_DS_2018
+Miruku Bath Greentea,18000,True,30.0,Miruku Bath Greentea,MASTER_BOM_DS_2018
+Mozarella Katsu Don,31000,True,33.0,Donburi Mozaru Katsu,WEB_FS_TERHUBUNG_BOM
+Nachos Cheese,14000,True,134.0,Nachos Cheese,MASTER_BOM_DS_2018
+Nasi Hot Plate Siram Chicken Katsu,31000,True,45.0,HP Nasi Siram Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Nasi Hot Plate Siram Daging Sapi,33000,True,47.0,HP Nasi Siram Sapi,WEB_FS_TERHUBUNG_BOM
+Nasi Hot Plate Siram Red Hot Chicken,33000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Nigiri Aleyujin,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Nigiri Kani Mayo,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Nigiri Tamago Cheese,24999,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Ocha Refill,16000,True,55.0,Ocha Refill,MASTER_BOM_DS_2018
+Okonomiyaki Mozarella,49000,True,117.0,Okonomiyaki Mozarella,MASTER_BOM_DS_2018
+Okonomiyaki Original,24000,True,114.0,Okonomiyaki Original,WEB_FS_TERHUBUNG_BOM
+Omurice Beef,29000,True,98.0,Omurice Beef,MASTER_BOM_DS_2018
+Omurice Brastwust,29000,True,99.0,Omurice Brastwust,MASTER_BOM_DS_2018
+Omurice Chicken Katsu,28000,True,97.0,Omurice Chicken Katsu,WEB_FS_TERHUBUNG_BOM
+Omurice Original,27000,True,95.0,Omurice,WEB_FS_TERHUBUNG_BOM
+Omurice Smoked Beef,28000,True,96.0,Omurice Smoked Beef,WEB_FS_TERHUBUNG_BOM
+Orange Juice,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Oreo Blended,42000,True,80.0,Oreo Blended,MASTER_BOM_DS_2018
+Otak-Otak,15000,True,132.0,Otak-Otak,MASTER_BOM_DS_2018
+Pingku Greentea,30000,True,1.0,Pingku Green Tea,WEB_FS_TERHUBUNG_BOM
+Pingku Mango,28000,True,2.0,Pingku Manggo,WEB_FS_TERHUBUNG_BOM
+Pingku Vanilla,26000,True,3.0,Pingku Vanilla,WEB_FS_TERHUBUNG_BOM
+Pink Velvet,20000,True,84.0,Pink Velvet,MASTER_BOM_DS_2018
+Purple Breeze,22000,True,71.0,Purple Breeze,MASTER_BOM_DS_2018
+Ramen Redhot Brastwust,65000,True,106.0,Ramen Redhot Brastwust,MASTER_BOM_DS_2018
+Ramen Tomyam,34000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Red Cheese Burger,19000,True,127.0,Red Cheese Burger,MASTER_BOM_DS_2018
+Redhot Beef Ramen,34000,True,105.0,Ramen Redhot Beef,WEB_FS_TERHUBUNG_BOM
+Redhot Beef Udon,42000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Redhot Bratwurst Ramen,33000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Redhot Chicken Katsu Ramen,33000,True,104.0,Ramen Redhot Katsu,WEB_FS_TERHUBUNG_BOM
+Risol Ayam Pedas,30000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Risol Jando,28000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Risol Ragout Spesial,26000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Ropang Anggur,10000,True,4.0,Ropang Anggur,MASTER_BOM_DS_2018
+Ropang Bubble Gum,10000,True,5.0,Ropang Bubble Gum,MASTER_BOM_DS_2018
+Ropang Chocomaltine,20000,True,6.0,Ropang Chocomaltine,MASTER_BOM_DS_2018
+Ropang Cokelat,20000,True,7.0,Ropang Cokelat,MASTER_BOM_DS_2018
+Ropang Greentea,20000,True,8.0,Ropang Greentea,MASTER_BOM_DS_2018
+Ropang Keju,20000,True,9.0,Ropang Keju,MASTER_BOM_DS_2018
+Roti Panggang,18000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Salmon Cheese Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Shiroichi Ramen,32000,True,111.0,Ramen Shiroichi,WEB_FS_TERHUBUNG_BOM
+Shiroichi Udon,42000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Silky Pudding Coklat,5000,True,19.0,Silky Pudding Coklat,MASTER_BOM_DS_2018
+Silky Pudding Greentea,5000,True,20.0,Silky Pudding Greentea,MASTER_BOM_DS_2018
+Silky Pudding Manggo,5000,True,21.0,Silky Pudding Manggo,MASTER_BOM_DS_2018
+Silky Pudding Taro,5000,True,22.0,Silky Pudding Taro,MASTER_BOM_DS_2018
+Siomay Goreng,18000,True,131.0,Siomay Goreng,WEB_FS_TERHUBUNG_BOM
+Siomay Kuah,20000,True,130.0,Siomay Kuah,MASTER_BOM_DS_2018
+Sosis BBQ Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sosis BP,15000,True,123.0,Sosis BP,MASTER_BOM_DS_2018
+Sosis Cheese,15000,True,124.0,Sosis Cheese,MASTER_BOM_DS_2018
+Sosis Ori,15000,True,122.0,Sosis Ori,MASTER_BOM_DS_2018
+Soyu Ramen Original,25000,True,100.0,Ramen Soyu,WEB_FS_TERHUBUNG_BOM
+Spicy Tori Paitan Ramen,51000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Strawberry Freeze,44000,True,77.0,Strawberry Freeze,MASTER_BOM_DS_2018
+Strawberry Juice,23000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Strawberry Kult,23000,True,89.0,Strawberry Kult,WEB_FS_TERHUBUNG_BOM
+Strawberry Mint Tea,22000,True,91.0,Strawberry Mint Tea,MASTER_BOM_DS_2018
+Strawberry Mojito,23000,True,73.0,Mojito Strawberry,WEB_FS_TERHUBUNG_BOM
+Strawberry Smoothies,23000,True,94.0,Strawberry Smoothies,WEB_FS_TERHUBUNG_BOM
+Sushi Aburi Salmon Cheese,42000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Aburi Salmon Mentai,41000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Chicken Cheese Teriyaki,38000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Green Tuna,34000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Hanamera,54000,True,113.0,Sushi Hanamera,MASTER_BOM_DS_2018
+Sushi Kanimaki,53000,True,112.0,Sushi Kanimaki,MASTER_BOM_DS_2018
+Sushi Tempura Crispy Roll,40000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Tuna Pedas,36000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sushi Unagi,49000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Sweet Takoyaki,10000,True,15.0,Sweet Takoyaki,MASTER_BOM_DS_2018
+Sweet Takoyaki Bubblegum,10000,True,13.0,Sweet Takoyaki Bubblegum,MASTER_BOM_DS_2018
+Sweet Takoyaki Chocomaltine,10000,True,11.0,Sweet Takoyaki Chocomaltine,MASTER_BOM_DS_2018
+Sweet Takoyaki Coklat,10000,True,12.0,Sweet Takoyaki Coklat,MASTER_BOM_DS_2018
+Sweet Takoyaki Grape,10000,True,14.0,Sweet Takoyaki Grape,MASTER_BOM_DS_2018
+Sweet Takoyaki Greentea,10000,True,10.0,Sweet Takoyaki Greentea,MASTER_BOM_DS_2018
+Tabom,28000,True,129.0,Tabom,MASTER_BOM_DS_2018
+Takoyaki Isi 12,24000,True,121.0,Takoyaki Isi 12,MASTER_BOM_DS_2018
+Takoyaki Isi 6,24000,True,119.0,Takoyaki Isi 6,WEB_FS_TERHUBUNG_BOM
+Takoyaki Isi 9,18000,True,120.0,Takoyaki Isi 9,MASTER_BOM_DS_2018
+Takoyaki Mentai Isi 6,25000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Teh Tarik,10000,True,62.0,Teh Tarik,MASTER_BOM_DS_2018
+Thai Tea,24000,True,63.0,Thai Tea,MASTER_BOM_DS_2018
+Tokyo Chicken Burger,20000,True,128.0,Tokyo Chicken Burger,MASTER_BOM_DS_2018
+Tori Paitan Ramen,49000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Tuna Mayo Gunkan,20000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Unagi Don,58000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Vanilla Blend,23000,True,78.0,Vanilla Blend,MASTER_BOM_DS_2018
+Vanilla Ice Cream,6000,True,17.0,Vanilla Ice Cream,MASTER_BOM_DS_2018
+Vanilla Oreo,28000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Vanilla Shake,23000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Yaki Udon Beef,38000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Yaki Udon Seafood,38000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Yakitori Beef Enoki,33000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Yakitori Salmon,40000,True,,,WEB_FS_BELUM_ADA_BOM_2018
+Yakitori Tori,22000,True,,,WEB_FS_BELUM_ADA_BOM_2018

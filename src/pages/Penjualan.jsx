@@ -3,7 +3,6 @@ import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
 
 const hariIni = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' })
-
 export default function Penjualan() {
   const [menu, setMenu] = useState(null); const [items, setItems] = useState([]); const [tanggal, setTanggal] = useState(hariIni()); const [pencarian, setPencarian] = useState(''); const [status, setStatus] = useState(null); const [error, setError] = useState('')
   const muat = useCallback(() => api.get('/menu').then((r) => { setMenu(r.data.data); setItems(r.data.data.map((m) => ({ menu_id: m.id, qty: '' }))) }).catch((e) => setError(ambilPesan(e))), [])
