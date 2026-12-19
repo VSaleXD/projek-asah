@@ -1,0 +1,1468 @@
+nama_menu,nama_bahan,jumlah,satuan,id_menu_ds,id_bahan_ds
+Beef Burger,DAGING BURGER,1.0,pcs,125,40
+Beef Burger,MARGARIN,15.0,gram,125,86
+Beef Burger,MAYONAISE,10.0,gram,125,90
+Beef Burger,MENTIMUN,10.0,gram,125,91
+Beef Burger,ROTI BURGER,1.0,pcs,125,123
+Beef Burger,SAOS CABE,5.0,gram,125,133
+Beef Burger,SELADA,10.0,gram,125,143
+Beef Burger,TOMAT,10.0,gram,125,169
+Beef Burger,WIJEN,0.5,gram,125,175
+Beef Curry Ramen,AO NORI,0.1,gram,109,4
+Beef Curry Ramen,BASO SALMON,2.0,gram,109,6
+Beef Curry Ramen,BAWANG BOMBAY,1.0,gram,109,7
+Beef Curry Ramen,BAWANG DAUN,1.0,gram,109,8
+Beef Curry Ramen,BAWANG PUTIH,10.0,gram,109,9
+Beef Curry Ramen,BUMBU KERING,10.0,gram,109,21
+Beef Curry Ramen,BUMBU MINYAK,10.0,gram,109,22
+Beef Curry Ramen,CABE BUBUK,15.0,gram,109,24
+Beef Curry Ramen,CENGKEH,1.0,gram,109,28
+Beef Curry Ramen,CHIKUWA,2.0,gram,109,31
+Beef Curry Ramen,CRAB STICK,2.0,gram,109,35
+Beef Curry Ramen,CURRY BLOCK,8.0,gram,109,39
+Beef Curry Ramen,DAGING SAPI,50.0,gram,109,41
+Beef Curry Ramen,JAHE,1.0,gram,109,66
+Beef Curry Ramen,MIE,60.0,gram,109,93
+Beef Curry Ramen,PAKCOY HIDROPONIK,20.0,gram,109,101
+Beef Curry Ramen,SAMBEL,1.0,ml,109,130
+Beef Curry Ramen,SELEDRI,1.0,gram,109,144
+Beef Curry Ramen,SOYU,20.0,ml,109,153
+Beef Curry Ramen,TELUR,0.5,pcs,109,164
+Beef Curry Ramen,TULANG BALUNG,1.0,gram,109,170
+Beef Curry Ramen,WIJEN,0.1,gram,109,175
+Beef Curry Ramen,WORTEL,10.0,gram,109,176
+Beef Okonomiyaki,AO NORI,0.5,gram,116,4
+Beef Okonomiyaki,BAWANG DAUN,30.0,gram,116,8
+Beef Okonomiyaki,DAGING SAPI,30.0,gram,116,41
+Beef Okonomiyaki,KATSUOBUSHI,5.0,gram,116,71
+Beef Okonomiyaki,KOL,50.0,gram,116,78
+Beef Okonomiyaki,MARGARIN,5.0,gram,116,86
+Beef Okonomiyaki,MAYONAISE,5.0,gram,116,90
+Beef Okonomiyaki,MIE,10.0,gram,116,93
+Beef Okonomiyaki,POWDER TAKOYAKI,20.0,gram,116,118
+Beef Okonomiyaki,ROYCO AYAM,3.0,gram,116,127
+Beef Okonomiyaki,SAOS CABE,5.0,gram,116,133
+Beef Okonomiyaki,SAUS TAKOYAKI,3.0,ml,116,140
+Beef Okonomiyaki,TELUR,1.0,pcs,116,164
+Beef Okonomiyaki,WORTEL,20.0,gram,116,176
+Black Cheese Burger,DAGING BURGER,1.0,pcs,126,40
+Black Cheese Burger,KEJU CHEDDAR,10.0,gram,126,73
+Black Cheese Burger,MARGARIN,15.0,gram,126,86
+Black Cheese Burger,MAYONAISE,10.0,gram,126,90
+Black Cheese Burger,MENTIMUN,10.0,gram,126,91
+Black Cheese Burger,ROTI BURGER BLACK,1.0,pcs,126,124
+Black Cheese Burger,SAOS CABE,5.0,gram,126,133
+Black Cheese Burger,SAOS KEJU,10.0,gram,126,134
+Black Cheese Burger,SELADA,10.0,gram,126,143
+Black Cheese Burger,TOMAT,10.0,gram,126,169
+Black Cheese Burger,WIJEN,0.5,gram,126,175
+Brastwurst Ramen,AO NORI,0.1,gram,103,4
+Brastwurst Ramen,BASO SALMON,2.0,gram,103,6
+Brastwurst Ramen,BAWANG BOMBAY,1.0,gram,103,7
+Brastwurst Ramen,BAWANG DAUN,1.0,gram,103,8
+Brastwurst Ramen,BAWANG PUTIH,1.0,gram,103,9
+Brastwurst Ramen,BUMBU KERING,10.0,gram,103,21
+Brastwurst Ramen,BUMBU MINYAK,10.0,gram,103,22
+Brastwurst Ramen,CABE BUBUK,0.1,gram,103,24
+Brastwurst Ramen,CENGKEH,1.0,gram,103,28
+Brastwurst Ramen,CHIKUWA,2.0,gram,103,31
+Brastwurst Ramen,CRAB STICK,2.0,gram,103,35
+Brastwurst Ramen,JAHE,1.0,gram,103,66
+Brastwurst Ramen,MIE,60.0,gram,103,93
+Brastwurst Ramen,PAKCOY HIDROPONIK,20.0,gram,103,101
+Brastwurst Ramen,SAMBEL,15.0,ml,103,130
+Brastwurst Ramen,SELEDRI,1.0,gram,103,144
+Brastwurst Ramen,SOSIS ISI 7,1.0,pcs,103,152
+Brastwurst Ramen,SOYU,20.0,ml,103,153
+Brastwurst Ramen,TELUR,0.5,pcs,103,164
+Brastwurst Ramen,TULANG BALUNG,1.0,gram,103,170
+Brastwurst Ramen,WIJEN,0.1,gram,103,175
+Brastwurst Ramen,WORTEL,10.0,gram,103,176
+Brownies With Green Tea Ice Cream,BROWNIES,1.0,pcs,16,16
+Brownies With Green Tea Ice Cream,DAUN MINT,5.0,gram,16,44
+Brownies With Green Tea Ice Cream,ELMER COKELAT,10.0,gram,16,49
+Brownies With Green Tea Ice Cream,ICE CREAM GREENTEA,50.0,ml,16,61
+Cah Jamur,BAWANG BOMBAY,11.0,gram,36,7
+Cah Jamur,BAWANG DAUN,6.0,gram,36,8
+Cah Jamur,BAWANG PUTIH,11.0,gram,36,9
+Cah Jamur,BUMBU HOTPLATE,15.0,gram,36,20
+Cah Jamur,BUMBU KERING,5.0,gram,36,21
+Cah Jamur,BUMBU MINYAK,10.0,gram,36,22
+Cah Jamur,CENGKEH,1.0,gram,36,28
+Cah Jamur,DAUN JERUK,2.0,gram,36,43
+Cah Jamur,JAGUNG MANIS,20.0,gram,36,64
+Cah Jamur,JAGUNG SEMI,20.0,gram,36,65
+Cah Jamur,JAHE,1.0,gram,36,66
+Cah Jamur,JAMUR,40.0,gram,36,67
+Cah Jamur,KALDU,350.0,ml,36,70
+Cah Jamur,MAIZENA,2.0,gram,36,85
+Cah Jamur,MINYAK GORENG,15.0,ml,36,95
+Cah Jamur,PAKCOY HIDROPONIK,10.0,gram,36,101
+Cah Jamur,SELEDRI,1.0,gram,36,144
+Cah Jamur,TULANG BALUNG,1.0,gram,36,170
+Cah Jamur,WORTEL,30.0,gram,36,176
+Cau Katsu Anggur,AIR GALON,33.333,ml,24,1
+Cau Katsu Anggur,CAU KATSU,24.0,gram,24,26
+Cau Katsu Anggur,ELMER ANGGUR,3.333,gram,24,46
+Cau Katsu Anggur,GARPU PLASTIK,1.0,pcs,24,55
+Cau Katsu Anggur,MARGARIN,3.333,gram,24,86
+Cau Katsu Anggur,MINYAK GORENG,133.333,ml,24,95
+Cau Katsu Anggur,PAPER BOX,1.0,pcs,24,102
+Cau Katsu Anggur,PISANG GALEK,453.333,gram,24,111
+Cau Katsu Anggur,TELUR,0.067,pcs,24,164
+Cau Katsu Anggur,TEPUNG ROTI,53.333,gram,24,165
+Cau Katsu Bubble Gum,AIR GALON,33.333,ml,25,1
+Cau Katsu Bubble Gum,CAU KATSU,24.0,gram,25,26
+Cau Katsu Bubble Gum,ELMER BUBLE GUM,3.333,gram,25,47
+Cau Katsu Bubble Gum,GARPU PLASTIK,1.0,pcs,25,55
+Cau Katsu Bubble Gum,MARGARIN,3.333,gram,25,86
+Cau Katsu Bubble Gum,MINYAK GORENG,133.333,ml,25,95
+Cau Katsu Bubble Gum,PAPER BOX,1.0,pcs,25,102
+Cau Katsu Bubble Gum,PISANG GALEK,453.333,gram,25,111
+Cau Katsu Bubble Gum,TELUR,0.067,pcs,25,164
+Cau Katsu Bubble Gum,TEPUNG ROTI,53.333,gram,25,165
+Cau Katsu Chocomaltine,AIR GALON,33.333,ml,23,1
+Cau Katsu Chocomaltine,CAU KATSU,24.0,gram,23,26
+Cau Katsu Chocomaltine,ELMER CHOCOMALTINE,3.333,gram,23,48
+Cau Katsu Chocomaltine,GARPU PLASTIK,1.0,pcs,23,55
+Cau Katsu Chocomaltine,MARGARIN,3.333,gram,23,86
+Cau Katsu Chocomaltine,MINYAK GORENG,133.333,ml,23,95
+Cau Katsu Chocomaltine,PAPER BOX,1.0,pcs,23,102
+Cau Katsu Chocomaltine,PISANG GALEK,453.333,gram,23,111
+Cau Katsu Chocomaltine,TELUR,0.067,pcs,23,164
+Cau Katsu Chocomaltine,TEPUNG ROTI,53.333,gram,23,165
+Cau Katsu Cokelat,AIR GALON,33.333,ml,26,1
+Cau Katsu Cokelat,CAU KATSU,24.0,gram,26,26
+Cau Katsu Cokelat,ELMER COKELAT,3.333,gram,26,49
+Cau Katsu Cokelat,GARPU PLASTIK,1.0,pcs,26,55
+Cau Katsu Cokelat,MARGARIN,3.333,gram,26,86
+Cau Katsu Cokelat,MINYAK GORENG,133.333,ml,26,95
+Cau Katsu Cokelat,PAPER BOX,1.0,pcs,26,102
+Cau Katsu Cokelat,PISANG GALEK,453.333,gram,26,111
+Cau Katsu Cokelat,TELUR,0.067,pcs,26,164
+Cau Katsu Cokelat,TEPUNG ROTI,53.333,gram,26,165
+Cau Katsu Greentea,AIR GALON,33.333,ml,27,1
+Cau Katsu Greentea,CAU KATSU,24.0,gram,27,26
+Cau Katsu Greentea,ELMER GREENTEA,3.333,gram,27,50
+Cau Katsu Greentea,GARPU PLASTIK,1.0,pcs,27,55
+Cau Katsu Greentea,MARGARIN,3.333,gram,27,86
+Cau Katsu Greentea,MINYAK GORENG,133.333,ml,27,95
+Cau Katsu Greentea,PAPER BOX,1.0,pcs,27,102
+Cau Katsu Greentea,PISANG GALEK,453.333,gram,27,111
+Cau Katsu Greentea,TELUR,0.067,pcs,27,164
+Cau Katsu Greentea,TEPUNG ROTI,53.333,gram,27,165
+Cau Katsu Keju,AIR GALON,33.333,ml,28,1
+Cau Katsu Keju,CAU KATSU,24.0,gram,28,26
+Cau Katsu Keju,GARPU PLASTIK,1.0,pcs,28,55
+Cau Katsu Keju,KEJU CHEDDAR,3.333,gram,28,73
+Cau Katsu Keju,MARGARIN,3.333,gram,28,86
+Cau Katsu Keju,MINYAK GORENG,133.333,ml,28,95
+Cau Katsu Keju,PAPER BOX,1.0,pcs,28,102
+Cau Katsu Keju,PISANG GALEK,453.333,gram,28,111
+Cau Katsu Keju,TELUR,0.067,pcs,28,164
+Cau Katsu Keju,TEPUNG ROTI,53.333,gram,28,165
+Cheesy Fries,ANTAKA,3.0,gram,133,3
+Cheesy Fries,FRENCH FRIES - SHOESTRING,100.0,gram,133,53
+Cheesy Fries,KEJU CHEDDAR,10.0,gram,133,73
+Cheesy Fries,PARSLEY,1.0,gram,133,104
+Cheesy Fries,SAOS KEJU,20.0,gram,133,134
+Chicken Katsu Curry Ramen,AO NORI,0.1,gram,110,4
+Chicken Katsu Curry Ramen,BASO SALMON,2.0,gram,110,6
+Chicken Katsu Curry Ramen,BAWANG BOMBAY,1.0,gram,110,7
+Chicken Katsu Curry Ramen,BAWANG DAUN,1.0,gram,110,8
+Chicken Katsu Curry Ramen,BAWANG PUTIH,10.0,gram,110,9
+Chicken Katsu Curry Ramen,BUMBU KERING,10.0,gram,110,21
+Chicken Katsu Curry Ramen,BUMBU MINYAK,10.0,gram,110,22
+Chicken Katsu Curry Ramen,CABE BUBUK,15.0,gram,110,24
+Chicken Katsu Curry Ramen,CENGKEH,1.0,gram,110,28
+Chicken Katsu Curry Ramen,CHICKEN KATSU,50.0,gram,110,30
+Chicken Katsu Curry Ramen,CHIKUWA,2.0,gram,110,31
+Chicken Katsu Curry Ramen,CRAB STICK,2.0,gram,110,35
+Chicken Katsu Curry Ramen,CURRY BLOCK,8.0,gram,110,39
+Chicken Katsu Curry Ramen,JAHE,1.0,gram,110,66
+Chicken Katsu Curry Ramen,MIE,60.0,gram,110,93
+Chicken Katsu Curry Ramen,PAKCOY HIDROPONIK,20.0,gram,110,101
+Chicken Katsu Curry Ramen,SAMBEL,1.0,ml,110,130
+Chicken Katsu Curry Ramen,SELEDRI,1.0,gram,110,144
+Chicken Katsu Curry Ramen,SOYU,20.0,ml,110,153
+Chicken Katsu Curry Ramen,TELUR,0.5,pcs,110,164
+Chicken Katsu Curry Ramen,TULANG BALUNG,1.0,gram,110,170
+Chicken Katsu Curry Ramen,WIJEN,0.1,gram,110,175
+Chicken Katsu Curry Ramen,WORTEL,10.0,gram,110,176
+Chicken Katsu Miso Ramen,AO NORI,0.1,gram,108,4
+Chicken Katsu Miso Ramen,BASO SALMON,2.0,gram,108,6
+Chicken Katsu Miso Ramen,BAWANG BOMBAY,1.0,gram,108,7
+Chicken Katsu Miso Ramen,BAWANG DAUN,1.0,gram,108,8
+Chicken Katsu Miso Ramen,BAWANG PUTIH,10.0,gram,108,9
+Chicken Katsu Miso Ramen,BUMBU KERING,10.0,gram,108,21
+Chicken Katsu Miso Ramen,BUMBU MINYAK,10.0,gram,108,22
+Chicken Katsu Miso Ramen,CABE BUBUK,15.0,gram,108,24
+Chicken Katsu Miso Ramen,CENGKEH,1.0,gram,108,28
+Chicken Katsu Miso Ramen,CHICKEN KATSU,50.0,gram,108,30
+Chicken Katsu Miso Ramen,CHIKUWA,2.0,gram,108,31
+Chicken Katsu Miso Ramen,CRAB STICK,2.0,gram,108,35
+Chicken Katsu Miso Ramen,JAHE,1.0,gram,108,66
+Chicken Katsu Miso Ramen,MIE,60.0,gram,108,93
+Chicken Katsu Miso Ramen,MISO,15.0,gram,108,96
+Chicken Katsu Miso Ramen,PAKCOY HIDROPONIK,20.0,gram,108,101
+Chicken Katsu Miso Ramen,SAMBEL,1.0,ml,108,130
+Chicken Katsu Miso Ramen,SELEDRI,1.0,gram,108,144
+Chicken Katsu Miso Ramen,SOYU,20.0,ml,108,153
+Chicken Katsu Miso Ramen,TELUR,0.5,pcs,108,164
+Chicken Katsu Miso Ramen,TULANG BALUNG,1.0,gram,108,170
+Chicken Katsu Miso Ramen,WIJEN,0.1,gram,108,175
+Chicken Katsu Miso Ramen,WORTEL,10.0,gram,108,176
+Chicken Katsu Okonomiyaki,AO NORI,0.5,gram,115,4
+Chicken Katsu Okonomiyaki,BAWANG DAUN,30.0,gram,115,8
+Chicken Katsu Okonomiyaki,CHICKEN KATSU,30.0,gram,115,30
+Chicken Katsu Okonomiyaki,KATSUOBUSHI,5.0,gram,115,71
+Chicken Katsu Okonomiyaki,KOL,50.0,gram,115,78
+Chicken Katsu Okonomiyaki,MARGARIN,5.0,gram,115,86
+Chicken Katsu Okonomiyaki,MAYONAISE,5.0,gram,115,90
+Chicken Katsu Okonomiyaki,MIE,10.0,gram,115,93
+Chicken Katsu Okonomiyaki,POWDER TAKOYAKI,20.0,gram,115,118
+Chicken Katsu Okonomiyaki,ROYCO AYAM,3.0,gram,115,127
+Chicken Katsu Okonomiyaki,SAOS CABE,5.0,gram,115,133
+Chicken Katsu Okonomiyaki,SAUS TAKOYAKI,3.0,ml,115,140
+Chicken Katsu Okonomiyaki,TELUR,1.0,pcs,115,164
+Chicken Katsu Okonomiyaki,WORTEL,20.0,gram,115,176
+Chicken Katsu Ramen,AO NORI,0.1,gram,101,4
+Chicken Katsu Ramen,BASO SALMON,2.0,gram,101,6
+Chicken Katsu Ramen,BAWANG BOMBAY,1.0,gram,101,7
+Chicken Katsu Ramen,BAWANG DAUN,1.0,gram,101,8
+Chicken Katsu Ramen,BAWANG PUTIH,1.0,gram,101,9
+Chicken Katsu Ramen,BUMBU KERING,10.0,gram,101,21
+Chicken Katsu Ramen,BUMBU MINYAK,10.0,gram,101,22
+Chicken Katsu Ramen,CABE BUBUK,0.1,gram,101,24
+Chicken Katsu Ramen,CENGKEH,1.0,gram,101,28
+Chicken Katsu Ramen,CHICKEN KATSU,50.0,gram,101,30
+Chicken Katsu Ramen,CHIKUWA,2.0,gram,101,31
+Chicken Katsu Ramen,CRAB STICK,2.0,gram,101,35
+Chicken Katsu Ramen,JAHE,1.0,gram,101,66
+Chicken Katsu Ramen,MIE,60.0,gram,101,93
+Chicken Katsu Ramen,PAKCOY HIDROPONIK,20.0,gram,101,101
+Chicken Katsu Ramen,SAMBEL,15.0,ml,101,130
+Chicken Katsu Ramen,SELEDRI,1.0,gram,101,144
+Chicken Katsu Ramen,SOYU,20.0,ml,101,153
+Chicken Katsu Ramen,TELUR,0.5,pcs,101,164
+Chicken Katsu Ramen,TULANG BALUNG,1.0,gram,101,170
+Chicken Katsu Ramen,WIJEN,0.1,gram,101,175
+Chicken Katsu Ramen,WORTEL,10.0,gram,101,176
+Chicken Katsu Salad,AO NORI,1.0,gram,135,4
+Chicken Katsu Salad,CHICKEN KATSU,40.0,gram,135,30
+Chicken Katsu Salad,KEJU CHEDDAR,10.0,gram,135,73
+Chicken Katsu Salad,LETTUCE,100.0,gram,135,84
+Chicken Katsu Salad,MAYONAISE,10.0,gram,135,90
+Chicken Katsu Salad,MENTIMUN,10.0,gram,135,91
+Chicken Katsu Salad,TOMAT,10.0,gram,135,169
+Chicken Katsu Salad,WIJEN,0.5,gram,135,175
+Chicken Katsu Salad,WORTEL,10.0,gram,135,176
+Choco Prime,DIAMOND,100.0,ml,81,45
+Choco Prime,ES BATU,100.0,gram,81,51
+Choco Prime,POWDER CHOCO PRIME,50.0,gram,81,115
+Choco Prime,SEDOTAN HITAM BESAR,1.0,pcs,81,141
+ChocoChip,CHOCOCHIP,10.0,gram,79,32
+ChocoChip,DIAMOND,100.0,ml,79,45
+ChocoChip,ES BATU,100.0,gram,79,51
+ChocoChip,SEDOTAN HITAM BESAR,1.0,pcs,79,141
+ChocoChip,VANILLA,50.0,gram,79,172
+ChocoLatte,DIAMOND,100.0,ml,67,45
+ChocoLatte,GULA PASIR,15.0,gram,67,57
+ChocoLatte,POWDER CHOCO PRIME,50.0,gram,67,115
+ChocoLatte,SEDOTAN HITAM BESAR,1.0,pcs,67,141
+Cold Vietnam Coffe,DAIRY CHARM,30.0,gram,65,42
+Cold Vietnam Coffe,ES BATU,200.0,gram,65,51
+Cold Vietnam Coffe,GULA PASIR,15.0,gram,65,57
+Cold Vietnam Coffe,KOPI,10.0,gram,65,79
+Cold Vietnam Coffe,SEDOTAN HITAM BESAR,1.0,pcs,65,141
+Curry Katsu Don,AO NORI,0.5,gram,31,4
+Curry Katsu Don,BAWANG BOMBAY,21.0,gram,31,7
+Curry Katsu Don,BAWANG DAUN,11.0,gram,31,8
+Curry Katsu Don,BAWANG PUTIH,1.0,gram,31,9
+Curry Katsu Don,BERAS,125.0,gram,31,10
+Curry Katsu Don,BUMBU KERING,3.0,gram,31,21
+Curry Katsu Don,BUMBU MINYAK,5.0,gram,31,22
+Curry Katsu Don,CENGKEH,1.0,gram,31,28
+Curry Katsu Don,CHICKEN KATSU,40.0,gram,31,30
+Curry Katsu Don,CURRY BLOCK,10.0,gram,31,39
+Curry Katsu Don,JAHE,1.0,gram,31,66
+Curry Katsu Don,MARGARIN,5.0,gram,31,86
+Curry Katsu Don,MAYONAISE,5.0,gram,31,90
+Curry Katsu Don,MENTIMUN,5.0,gram,31,91
+Curry Katsu Don,SAOS CABE,5.0,gram,31,133
+Curry Katsu Don,SELEDRI,1.0,gram,31,144
+Curry Katsu Don,TELUR,1.0,pcs,31,164
+Curry Katsu Don,TOMAT,5.0,gram,31,169
+Curry Katsu Don,TULANG BALUNG,1.0,gram,31,170
+Curry Katsu Don,WIJEN,0.5,gram,31,175
+Curry Katsu Don,WORTEL,10.0,gram,31,176
+Double Choco Chips,CHOCOCHIP,10.0,gram,82,32
+Double Choco Chips,DIAMOND,100.0,ml,82,45
+Double Choco Chips,ES BATU,100.0,gram,82,51
+Double Choco Chips,POWDER CHOCO PRIME,50.0,gram,82,115
+Double Choco Chips,SEDOTAN HITAM BESAR,1.0,pcs,82,141
+Es Jeruk,AIR GALON,100.0,ml,58,1
+Es Jeruk,ES BATU,150.0,gram,58,51
+Es Jeruk,GULA PASIR,50.0,gram,58,57
+Es Jeruk,JERUK PERAS,100.0,gram,58,68
+Es Jeruk,SEDOTAN HITAM BESAR,1.0,pcs,58,141
+Green Ocean,DAUN MINT,3.0,gram,70,44
+Green Ocean,ES BATU,100.0,gram,70,51
+Green Ocean,LECI BUAH,1.0,pcs,70,82
+Green Ocean,LEMON BUAH,10.0,gram,70,83
+Green Ocean,PEWARNA BIRU,1.0,ml,70,108
+Green Ocean,SANQUIK MANGGA,25.0,ml,70,132
+Green Ocean,SEDOTAN HITAM BESAR,1.0,pcs,70,141
+Green Ocean,SPRITE,200.0,ml,70,154
+Green Tea Blended,DIAMOND,100.0,ml,83,45
+Green Tea Blended,ES BATU,100.0,gram,83,51
+Green Tea Blended,POWDER GREENTEA,50.0,gram,83,116
+Green Tea Blended,SEDOTAN HITAM BESAR,1.0,pcs,83,141
+Green Tea Ice Cream,DAUN MINT,5.0,gram,18,44
+Green Tea Ice Cream,ICE CREAM GREENTEA,50.0,ml,18,61
+GreenTea Latte,AIR GALON,150.0,ml,66,1
+GreenTea Latte,DIAMOND,100.0,ml,66,45
+GreenTea Latte,POWDER GREENTEA,50.0,gram,66,116
+GreenTea Latte,SEDOTAN HITAM BESAR,1.0,pcs,66,141
+Greenity,AIR GALON,100.0,ml,68,1
+Greenity,DAUN MINT,2.0,gram,68,44
+Greenity,ES BATU,150.0,gram,68,51
+Greenity,GULA PASIR,25.0,gram,68,57
+Greenity,MARJAN LECI,25.0,ml,68,87
+Greenity,MENTIMUN,100.0,gram,68,91
+Greenity,SANQUIK LEMON,25.0,ml,68,131
+Greenity,SEDOTAN HITAM BESAR,1.0,pcs,68,141
+Gyumiso Ramen,AO NORI,0.1,gram,107,4
+Gyumiso Ramen,BASO SALMON,2.0,gram,107,6
+Gyumiso Ramen,BAWANG BOMBAY,1.0,gram,107,7
+Gyumiso Ramen,BAWANG DAUN,1.0,gram,107,8
+Gyumiso Ramen,BAWANG PUTIH,10.0,gram,107,9
+Gyumiso Ramen,BUMBU KERING,10.0,gram,107,21
+Gyumiso Ramen,BUMBU MINYAK,10.0,gram,107,22
+Gyumiso Ramen,CABE BUBUK,15.0,gram,107,24
+Gyumiso Ramen,CENGKEH,1.0,gram,107,28
+Gyumiso Ramen,CHIKUWA,2.0,gram,107,31
+Gyumiso Ramen,CRAB STICK,2.0,gram,107,35
+Gyumiso Ramen,DAGING SAPI,50.0,gram,107,41
+Gyumiso Ramen,JAHE,1.0,gram,107,66
+Gyumiso Ramen,MIE,60.0,gram,107,93
+Gyumiso Ramen,MISO,15.0,gram,107,96
+Gyumiso Ramen,PAKCOY HIDROPONIK,20.0,gram,107,101
+Gyumiso Ramen,SAMBEL,1.0,ml,107,130
+Gyumiso Ramen,SELEDRI,1.0,gram,107,144
+Gyumiso Ramen,SOYU,20.0,ml,107,153
+Gyumiso Ramen,TELUR,0.5,pcs,107,164
+Gyumiso Ramen,TULANG BALUNG,1.0,gram,107,170
+Gyumiso Ramen,WIJEN,0.1,gram,107,175
+Gyumiso Ramen,WORTEL,10.0,gram,107,176
+Gyuniku Don,AO NORI,0.5,gram,32,4
+Gyuniku Don,BAWANG BOMBAY,31.0,gram,32,7
+Gyuniku Don,BAWANG DAUN,1.0,gram,32,8
+Gyuniku Don,BAWANG PUTIH,1.0,gram,32,9
+Gyuniku Don,BERAS,125.0,gram,32,10
+Gyuniku Don,BUMBU MINYAK,5.0,gram,32,22
+Gyuniku Don,CENGKEH,1.0,gram,32,28
+Gyuniku Don,DAGING SAPI,50.0,gram,32,41
+Gyuniku Don,JAHE,1.0,gram,32,66
+Gyuniku Don,KECAP MANIS,5.0,ml,32,72
+Gyuniku Don,MAIZENA,3.0,gram,32,85
+Gyuniku Don,MARGARIN,8.0,gram,32,86
+Gyuniku Don,PAPRIKA,5.0,gram,32,103
+Gyuniku Don,SAOS TERIYAKI,10.0,ml,32,137
+Gyuniku Don,SELEDRI,1.0,gram,32,144
+Gyuniku Don,TELUR,1.0,pcs,32,164
+Gyuniku Don,TULANG BALUNG,1.0,gram,32,170
+Gyuniku Don,WIJEN,0.5,gram,32,175
+Gyuniku Don,WORTEL,10.0,gram,32,176
+Gyuniku Ramen,AO NORI,0.1,gram,102,4
+Gyuniku Ramen,BASO SALMON,2.0,gram,102,6
+Gyuniku Ramen,BAWANG BOMBAY,1.0,gram,102,7
+Gyuniku Ramen,BAWANG DAUN,1.0,gram,102,8
+Gyuniku Ramen,BAWANG PUTIH,1.0,gram,102,9
+Gyuniku Ramen,BUMBU KERING,10.0,gram,102,21
+Gyuniku Ramen,BUMBU MINYAK,10.0,gram,102,22
+Gyuniku Ramen,CABE BUBUK,0.1,gram,102,24
+Gyuniku Ramen,CENGKEH,1.0,gram,102,28
+Gyuniku Ramen,CHIKUWA,2.0,gram,102,31
+Gyuniku Ramen,CRAB STICK,2.0,gram,102,35
+Gyuniku Ramen,DAGING SAPI,50.0,gram,102,41
+Gyuniku Ramen,JAHE,1.0,gram,102,66
+Gyuniku Ramen,MIE,60.0,gram,102,93
+Gyuniku Ramen,PAKCOY HIDROPONIK,20.0,gram,102,101
+Gyuniku Ramen,SAMBEL,15.0,ml,102,130
+Gyuniku Ramen,SELEDRI,1.0,gram,102,144
+Gyuniku Ramen,SOYU,20.0,ml,102,153
+Gyuniku Ramen,TELUR,0.5,pcs,102,164
+Gyuniku Ramen,TULANG BALUNG,1.0,gram,102,170
+Gyuniku Ramen,WIJEN,0.1,gram,102,175
+Gyuniku Ramen,WORTEL,10.0,gram,102,176
+HP Kwetiaw Blackpepper Ayam,BAWANG BOMBAY,11.0,gram,53,7
+HP Kwetiaw Blackpepper Ayam,BAWANG DAUN,1.0,gram,53,8
+HP Kwetiaw Blackpepper Ayam,BAWANG PUTIH,11.0,gram,53,9
+HP Kwetiaw Blackpepper Ayam,BUMBU HOTPLATE,15.0,gram,53,20
+HP Kwetiaw Blackpepper Ayam,BUMBU KERING,5.0,gram,53,21
+HP Kwetiaw Blackpepper Ayam,BUMBU MINYAK,10.0,gram,53,22
+HP Kwetiaw Blackpepper Ayam,CENGKEH,1.0,gram,53,28
+HP Kwetiaw Blackpepper Ayam,CHICKEN KATSU,60.0,gram,53,30
+HP Kwetiaw Blackpepper Ayam,DAUN JERUK,2.0,gram,53,43
+HP Kwetiaw Blackpepper Ayam,JAGUNG MANIS,20.0,gram,53,64
+HP Kwetiaw Blackpepper Ayam,JAGUNG SEMI,20.0,gram,53,65
+HP Kwetiaw Blackpepper Ayam,JAHE,1.0,gram,53,66
+HP Kwetiaw Blackpepper Ayam,KALDU,350.0,ml,53,70
+HP Kwetiaw Blackpepper Ayam,KEMBANG KOL,20.0,gram,53,75
+HP Kwetiaw Blackpepper Ayam,KWETIAW,50.0,gram,53,80
+HP Kwetiaw Blackpepper Ayam,LADA HITAM,3.0,gram,53,81
+HP Kwetiaw Blackpepper Ayam,MAIZENA,2.0,gram,53,85
+HP Kwetiaw Blackpepper Ayam,MERICA,3.0,gram,53,92
+HP Kwetiaw Blackpepper Ayam,MINYAK GORENG,15.0,ml,53,95
+HP Kwetiaw Blackpepper Ayam,PAKCOY HIDROPONIK,10.0,gram,53,101
+HP Kwetiaw Blackpepper Ayam,PAPRIKA,5.0,gram,53,103
+HP Kwetiaw Blackpepper Ayam,PARSLEY,1.0,gram,53,104
+HP Kwetiaw Blackpepper Ayam,SAOS TIRAM PANDA,15.0,gram,53,138
+HP Kwetiaw Blackpepper Ayam,SELEDRI,1.0,gram,53,144
+HP Kwetiaw Blackpepper Ayam,TULANG BALUNG,1.0,gram,53,170
+HP Kwetiaw Blackpepper Ayam,WIJEN,0.5,gram,53,175
+HP Kwetiaw Blackpepper Ayam,WORTEL,30.0,gram,53,176
+HP Kwetiaw Blackpepper Sapi,BAWANG BOMBAY,11.0,gram,52,7
+HP Kwetiaw Blackpepper Sapi,BAWANG DAUN,1.0,gram,52,8
+HP Kwetiaw Blackpepper Sapi,BAWANG PUTIH,11.0,gram,52,9
+HP Kwetiaw Blackpepper Sapi,BUMBU HOTPLATE,15.0,gram,52,20
+HP Kwetiaw Blackpepper Sapi,BUMBU KERING,5.0,gram,52,21
+HP Kwetiaw Blackpepper Sapi,BUMBU MINYAK,10.0,gram,52,22
+HP Kwetiaw Blackpepper Sapi,CENGKEH,1.0,gram,52,28
+HP Kwetiaw Blackpepper Sapi,DAGING SAPI,60.0,gram,52,41
+HP Kwetiaw Blackpepper Sapi,DAUN JERUK,2.0,gram,52,43
+HP Kwetiaw Blackpepper Sapi,JAGUNG MANIS,20.0,gram,52,64
+HP Kwetiaw Blackpepper Sapi,JAGUNG SEMI,20.0,gram,52,65
+HP Kwetiaw Blackpepper Sapi,JAHE,1.0,gram,52,66
+HP Kwetiaw Blackpepper Sapi,KALDU,350.0,ml,52,70
+HP Kwetiaw Blackpepper Sapi,KEMBANG KOL,20.0,gram,52,75
+HP Kwetiaw Blackpepper Sapi,KWETIAW,50.0,gram,52,80
+HP Kwetiaw Blackpepper Sapi,LADA HITAM,3.0,gram,52,81
+HP Kwetiaw Blackpepper Sapi,MAIZENA,2.0,gram,52,85
+HP Kwetiaw Blackpepper Sapi,MERICA,3.0,gram,52,92
+HP Kwetiaw Blackpepper Sapi,MINYAK GORENG,15.0,ml,52,95
+HP Kwetiaw Blackpepper Sapi,PAKCOY HIDROPONIK,10.0,gram,52,101
+HP Kwetiaw Blackpepper Sapi,PAPRIKA,5.0,gram,52,103
+HP Kwetiaw Blackpepper Sapi,PARSLEY,1.0,gram,52,104
+HP Kwetiaw Blackpepper Sapi,SAOS TIRAM PANDA,15.0,gram,52,138
+HP Kwetiaw Blackpepper Sapi,SELEDRI,1.0,gram,52,144
+HP Kwetiaw Blackpepper Sapi,TULANG BALUNG,1.0,gram,52,170
+HP Kwetiaw Blackpepper Sapi,WIJEN,0.5,gram,52,175
+HP Kwetiaw Blackpepper Sapi,WORTEL,30.0,gram,52,176
+HP Kwetiaw Redhot Ayam,BAWANG BOMBAY,11.0,gram,50,7
+HP Kwetiaw Redhot Ayam,BAWANG DAUN,1.0,gram,50,8
+HP Kwetiaw Redhot Ayam,BAWANG PUTIH,11.0,gram,50,9
+HP Kwetiaw Redhot Ayam,BUMBU CABE,5.0,ml,50,19
+HP Kwetiaw Redhot Ayam,BUMBU HOTPLATE,15.0,gram,50,20
+HP Kwetiaw Redhot Ayam,BUMBU KERING,10.0,gram,50,21
+HP Kwetiaw Redhot Ayam,BUMBU MINYAK,10.0,gram,50,22
+HP Kwetiaw Redhot Ayam,CENGKEH,1.0,gram,50,28
+HP Kwetiaw Redhot Ayam,CHICKEN KATSU,50.0,gram,50,30
+HP Kwetiaw Redhot Ayam,DAUN JERUK,2.0,gram,50,43
+HP Kwetiaw Redhot Ayam,JAGUNG MANIS,20.0,gram,50,64
+HP Kwetiaw Redhot Ayam,JAGUNG SEMI,20.0,gram,50,65
+HP Kwetiaw Redhot Ayam,JAHE,1.0,gram,50,66
+HP Kwetiaw Redhot Ayam,KALDU,350.0,ml,50,70
+HP Kwetiaw Redhot Ayam,KEMBANG KOL,20.0,gram,50,75
+HP Kwetiaw Redhot Ayam,KWETIAW,125.0,gram,50,80
+HP Kwetiaw Redhot Ayam,MAIZENA,15.0,gram,50,85
+HP Kwetiaw Redhot Ayam,MINYAK GORENG,15.0,ml,50,95
+HP Kwetiaw Redhot Ayam,PAKCOY HIDROPONIK,10.0,gram,50,101
+HP Kwetiaw Redhot Ayam,PARSLEY,1.0,gram,50,104
+HP Kwetiaw Redhot Ayam,SAMBEL,15.0,ml,50,130
+HP Kwetiaw Redhot Ayam,SELEDRI,1.0,gram,50,144
+HP Kwetiaw Redhot Ayam,TULANG BALUNG,1.0,gram,50,170
+HP Kwetiaw Redhot Ayam,WIJEN,0.5,gram,50,175
+HP Kwetiaw Redhot Ayam,WORTEL,30.0,gram,50,176
+HP Mie Blackpepper Ayam,BAWANG BOMBAY,11.0,gram,42,7
+HP Mie Blackpepper Ayam,BAWANG DAUN,1.0,gram,42,8
+HP Mie Blackpepper Ayam,BAWANG PUTIH,11.0,gram,42,9
+HP Mie Blackpepper Ayam,BUMBU HOTPLATE,15.0,gram,42,20
+HP Mie Blackpepper Ayam,BUMBU KERING,5.0,gram,42,21
+HP Mie Blackpepper Ayam,BUMBU MINYAK,10.0,gram,42,22
+HP Mie Blackpepper Ayam,CENGKEH,1.0,gram,42,28
+HP Mie Blackpepper Ayam,CHICKEN KATSU,50.0,gram,42,30
+HP Mie Blackpepper Ayam,DAUN JERUK,2.0,gram,42,43
+HP Mie Blackpepper Ayam,JAGUNG MANIS,20.0,gram,42,64
+HP Mie Blackpepper Ayam,JAGUNG SEMI,20.0,gram,42,65
+HP Mie Blackpepper Ayam,JAHE,1.0,gram,42,66
+HP Mie Blackpepper Ayam,KALDU,350.0,ml,42,70
+HP Mie Blackpepper Ayam,KEMBANG KOL,20.0,gram,42,75
+HP Mie Blackpepper Ayam,LADA HITAM,3.0,gram,42,81
+HP Mie Blackpepper Ayam,MAIZENA,2.0,gram,42,85
+HP Mie Blackpepper Ayam,MERICA,3.0,gram,42,92
+HP Mie Blackpepper Ayam,MIE,60.0,gram,42,93
+HP Mie Blackpepper Ayam,MINYAK GORENG,15.0,ml,42,95
+HP Mie Blackpepper Ayam,PAKCOY HIDROPONIK,10.0,gram,42,101
+HP Mie Blackpepper Ayam,PAPRIKA,5.0,gram,42,103
+HP Mie Blackpepper Ayam,PARSLEY,1.0,gram,42,104
+HP Mie Blackpepper Ayam,SAOS TIRAM PANDA,15.0,gram,42,138
+HP Mie Blackpepper Ayam,SELEDRI,1.0,gram,42,144
+HP Mie Blackpepper Ayam,TULANG BALUNG,1.0,gram,42,170
+HP Mie Blackpepper Ayam,WIJEN,0.5,gram,42,175
+HP Mie Blackpepper Ayam,WORTEL,30.0,gram,42,176
+HP Mie Blackpepper Sapi,BAWANG BOMBAY,11.0,gram,44,7
+HP Mie Blackpepper Sapi,BAWANG DAUN,1.0,gram,44,8
+HP Mie Blackpepper Sapi,BAWANG PUTIH,11.0,gram,44,9
+HP Mie Blackpepper Sapi,BUMBU HOTPLATE,15.0,gram,44,20
+HP Mie Blackpepper Sapi,BUMBU KERING,5.0,gram,44,21
+HP Mie Blackpepper Sapi,BUMBU MINYAK,10.0,gram,44,22
+HP Mie Blackpepper Sapi,CENGKEH,1.0,gram,44,28
+HP Mie Blackpepper Sapi,DAGING SAPI,60.0,gram,44,41
+HP Mie Blackpepper Sapi,DAUN JERUK,2.0,gram,44,43
+HP Mie Blackpepper Sapi,JAGUNG MANIS,20.0,gram,44,64
+HP Mie Blackpepper Sapi,JAGUNG SEMI,20.0,gram,44,65
+HP Mie Blackpepper Sapi,JAHE,1.0,gram,44,66
+HP Mie Blackpepper Sapi,KALDU,350.0,ml,44,70
+HP Mie Blackpepper Sapi,KEMBANG KOL,20.0,gram,44,75
+HP Mie Blackpepper Sapi,LADA HITAM,3.0,gram,44,81
+HP Mie Blackpepper Sapi,MAIZENA,2.0,gram,44,85
+HP Mie Blackpepper Sapi,MERICA,3.0,gram,44,92
+HP Mie Blackpepper Sapi,MIE,50.0,gram,44,93
+HP Mie Blackpepper Sapi,MINYAK GORENG,15.0,ml,44,95
+HP Mie Blackpepper Sapi,PAKCOY HIDROPONIK,10.0,gram,44,101
+HP Mie Blackpepper Sapi,PAPRIKA,5.0,gram,44,103
+HP Mie Blackpepper Sapi,PARSLEY,1.0,gram,44,104
+HP Mie Blackpepper Sapi,SAOS TIRAM PANDA,15.0,gram,44,138
+HP Mie Blackpepper Sapi,SELEDRI,1.0,gram,44,144
+HP Mie Blackpepper Sapi,TULANG BALUNG,1.0,gram,44,170
+HP Mie Blackpepper Sapi,WIJEN,0.5,gram,44,175
+HP Mie Blackpepper Sapi,WORTEL,30.0,gram,44,176
+HP Mie Redhot Ayam,BAWANG BOMBAY,11.0,gram,41,7
+HP Mie Redhot Ayam,BAWANG DAUN,1.0,gram,41,8
+HP Mie Redhot Ayam,BAWANG PUTIH,11.0,gram,41,9
+HP Mie Redhot Ayam,BUMBU CABE,5.0,ml,41,19
+HP Mie Redhot Ayam,BUMBU HOTPLATE,15.0,gram,41,20
+HP Mie Redhot Ayam,BUMBU KERING,10.0,gram,41,21
+HP Mie Redhot Ayam,BUMBU MINYAK,10.0,gram,41,22
+HP Mie Redhot Ayam,CENGKEH,1.0,gram,41,28
+HP Mie Redhot Ayam,CHICKEN KATSU,50.0,gram,41,30
+HP Mie Redhot Ayam,DAUN JERUK,2.0,gram,41,43
+HP Mie Redhot Ayam,JAGUNG MANIS,20.0,gram,41,64
+HP Mie Redhot Ayam,JAGUNG SEMI,20.0,gram,41,65
+HP Mie Redhot Ayam,JAHE,1.0,gram,41,66
+HP Mie Redhot Ayam,KALDU,350.0,ml,41,70
+HP Mie Redhot Ayam,KEMBANG KOL,20.0,gram,41,75
+HP Mie Redhot Ayam,MAIZENA,15.0,gram,41,85
+HP Mie Redhot Ayam,MIE,60.0,gram,41,93
+HP Mie Redhot Ayam,MINYAK GORENG,15.0,ml,41,95
+HP Mie Redhot Ayam,PAKCOY HIDROPONIK,10.0,gram,41,101
+HP Mie Redhot Ayam,PARSLEY,1.0,gram,41,104
+HP Mie Redhot Ayam,SAMBEL,15.0,ml,41,130
+HP Mie Redhot Ayam,SELEDRI,1.0,gram,41,144
+HP Mie Redhot Ayam,TULANG BALUNG,1.0,gram,41,170
+HP Mie Redhot Ayam,WIJEN,0.5,gram,41,175
+HP Mie Redhot Ayam,WORTEL,30.0,gram,41,176
+HP Mie Siram Katsu,BAWANG BOMBAY,11.0,gram,40,7
+HP Mie Siram Katsu,BAWANG DAUN,1.0,gram,40,8
+HP Mie Siram Katsu,BAWANG PUTIH,11.0,gram,40,9
+HP Mie Siram Katsu,BUMBU HOTPLATE,15.0,gram,40,20
+HP Mie Siram Katsu,BUMBU KERING,5.0,gram,40,21
+HP Mie Siram Katsu,BUMBU MINYAK,10.0,gram,40,22
+HP Mie Siram Katsu,CENGKEH,1.0,gram,40,28
+HP Mie Siram Katsu,CHICKEN KATSU,50.0,gram,40,30
+HP Mie Siram Katsu,DAUN JERUK,2.0,gram,40,43
+HP Mie Siram Katsu,JAGUNG MANIS,20.0,gram,40,64
+HP Mie Siram Katsu,JAGUNG SEMI,20.0,gram,40,65
+HP Mie Siram Katsu,JAHE,1.0,gram,40,66
+HP Mie Siram Katsu,KALDU,350.0,ml,40,70
+HP Mie Siram Katsu,KEMBANG KOL,20.0,gram,40,75
+HP Mie Siram Katsu,MAIZENA,15.0,gram,40,85
+HP Mie Siram Katsu,MIE,60.0,gram,40,93
+HP Mie Siram Katsu,MINYAK GORENG,15.0,ml,40,95
+HP Mie Siram Katsu,PAKCOY HIDROPONIK,10.0,gram,40,101
+HP Mie Siram Katsu,PARSLEY,1.0,gram,40,104
+HP Mie Siram Katsu,SELEDRI,1.0,gram,40,144
+HP Mie Siram Katsu,TOMAT,20.0,gram,40,169
+HP Mie Siram Katsu,TULANG BALUNG,1.0,gram,40,170
+HP Mie Siram Katsu,WIJEN,0.5,gram,40,175
+HP Mie Siram Katsu,WORTEL,30.0,gram,40,176
+HP Nasi Blackpepper Sapi,BAWANG BOMBAY,11.0,gram,48,7
+HP Nasi Blackpepper Sapi,BAWANG DAUN,1.0,gram,48,8
+HP Nasi Blackpepper Sapi,BAWANG PUTIH,11.0,gram,48,9
+HP Nasi Blackpepper Sapi,BERAS,50.0,gram,48,10
+HP Nasi Blackpepper Sapi,BUMBU HOTPLATE,15.0,gram,48,20
+HP Nasi Blackpepper Sapi,BUMBU KERING,5.0,gram,48,21
+HP Nasi Blackpepper Sapi,BUMBU MINYAK,10.0,gram,48,22
+HP Nasi Blackpepper Sapi,CENGKEH,1.0,gram,48,28
+HP Nasi Blackpepper Sapi,DAGING SAPI,60.0,gram,48,41
+HP Nasi Blackpepper Sapi,DAUN JERUK,2.0,gram,48,43
+HP Nasi Blackpepper Sapi,JAGUNG MANIS,20.0,gram,48,64
+HP Nasi Blackpepper Sapi,JAGUNG SEMI,20.0,gram,48,65
+HP Nasi Blackpepper Sapi,JAHE,1.0,gram,48,66
+HP Nasi Blackpepper Sapi,KALDU,350.0,ml,48,70
+HP Nasi Blackpepper Sapi,KEMBANG KOL,20.0,gram,48,75
+HP Nasi Blackpepper Sapi,LADA HITAM,3.0,gram,48,81
+HP Nasi Blackpepper Sapi,MAIZENA,20.0,gram,48,85
+HP Nasi Blackpepper Sapi,MERICA,3.0,gram,48,92
+HP Nasi Blackpepper Sapi,MINYAK GORENG,15.0,ml,48,95
+HP Nasi Blackpepper Sapi,PAKCOY HIDROPONIK,10.0,gram,48,101
+HP Nasi Blackpepper Sapi,PAPRIKA,5.0,gram,48,103
+HP Nasi Blackpepper Sapi,PARSLEY,1.0,gram,48,104
+HP Nasi Blackpepper Sapi,SAOS TIRAM PANDA,15.0,gram,48,138
+HP Nasi Blackpepper Sapi,SELEDRI,1.0,gram,48,144
+HP Nasi Blackpepper Sapi,TULANG BALUNG,1.0,gram,48,170
+HP Nasi Blackpepper Sapi,WIJEN,0.5,gram,48,175
+HP Nasi Blackpepper Sapi,WORTEL,30.0,gram,48,176
+HP Nasi Redhot Ayam,BAWANG BOMBAY,11.0,gram,46,7
+HP Nasi Redhot Ayam,BAWANG DAUN,1.0,gram,46,8
+HP Nasi Redhot Ayam,BAWANG PUTIH,11.0,gram,46,9
+HP Nasi Redhot Ayam,BERAS,125.0,gram,46,10
+HP Nasi Redhot Ayam,BUMBU CABE,5.0,ml,46,19
+HP Nasi Redhot Ayam,BUMBU HOTPLATE,15.0,gram,46,20
+HP Nasi Redhot Ayam,BUMBU KERING,10.0,gram,46,21
+HP Nasi Redhot Ayam,BUMBU MINYAK,10.0,gram,46,22
+HP Nasi Redhot Ayam,CENGKEH,1.0,gram,46,28
+HP Nasi Redhot Ayam,CHICKEN KATSU,50.0,gram,46,30
+HP Nasi Redhot Ayam,DAUN JERUK,2.0,gram,46,43
+HP Nasi Redhot Ayam,JAGUNG MANIS,20.0,gram,46,64
+HP Nasi Redhot Ayam,JAGUNG SEMI,20.0,gram,46,65
+HP Nasi Redhot Ayam,JAHE,1.0,gram,46,66
+HP Nasi Redhot Ayam,KALDU,350.0,ml,46,70
+HP Nasi Redhot Ayam,KEMBANG KOL,20.0,gram,46,75
+HP Nasi Redhot Ayam,MAIZENA,20.0,gram,46,85
+HP Nasi Redhot Ayam,MINYAK GORENG,15.0,ml,46,95
+HP Nasi Redhot Ayam,PAKCOY HIDROPONIK,10.0,gram,46,101
+HP Nasi Redhot Ayam,PARSLEY,1.0,gram,46,104
+HP Nasi Redhot Ayam,SAMBEL,15.0,ml,46,130
+HP Nasi Redhot Ayam,SELEDRI,1.0,gram,46,144
+HP Nasi Redhot Ayam,TULANG BALUNG,1.0,gram,46,170
+HP Nasi Redhot Ayam,WIJEN,0.5,gram,46,175
+HP Nasi Redhot Ayam,WORTEL,30.0,gram,46,176
+Hot Vietnam Coffe,AIR GALON,200.0,ml,64,1
+Hot Vietnam Coffe,DAIRY CHARM,30.0,gram,64,42
+Hot Vietnam Coffe,KOPI,10.0,gram,64,79
+Hot Vietnam Coffe,SEDOTAN HITAM BESAR,1.0,pcs,64,141
+Ice Lemon Tea,AIR GALON,100.0,ml,57,1
+Ice Lemon Tea,ES BATU,150.0,gram,57,51
+Ice Lemon Tea,GULA PASIR,50.0,gram,57,57
+Ice Lemon Tea,SANQUIK LEMON,25.0,ml,57,131
+Ice Lemon Tea,SEDOTAN HITAM BESAR,1.0,pcs,57,141
+Ice Lemon Tea,TEH TUBRUK GOALPARA,3.0,gram,57,163
+Ice Tea,AIR GALON,100.0,ml,56,1
+Ice Tea,ES BATU,150.0,gram,56,51
+Ice Tea,GULA PASIR,50.0,gram,56,57
+Ice Tea,SEDOTAN HITAM BESAR,1.0,pcs,56,141
+Ice Tea,TEH TUBRUK GOALPARA,3.0,gram,56,163
+Jus Tomat,AIR GALON,100.0,ml,59,1
+Jus Tomat,ES BATU,50.0,gram,59,51
+Jus Tomat,GULA PASIR,30.0,gram,59,57
+Jus Tomat,SEDOTAN HITAM BESAR,1.0,pcs,59,141
+Jus Tomat,TOMAT,100.0,gram,59,169
+Kiwi Freeze,BOBBA MANGGO,30.0,gram,76,14
+Kiwi Freeze,ES BATU,100.0,gram,76,51
+Kiwi Freeze,GULA PASIR,50.0,gram,76,57
+Kiwi Freeze,KIWI KONSENTRAT,50.0,ml,76,77
+Kiwi Freeze,PEWARNA HIJAU,1.0,ml,76,109
+Kiwi Freeze,SEDOTAN HITAM BESAR,1.0,pcs,76,141
+Kopi Susu,AIR GALON,200.0,ml,61,1
+Kopi Susu,DAIRY CHARM,50.0,gram,61,42
+Kopi Susu,KOPI,10.0,gram,61,79
+Kopi Tubruk,AIR GALON,200.0,ml,60,1
+Kopi Tubruk,GULA PASIR,30.0,gram,60,57
+Kopi Tubruk,KOPI,10.0,gram,60,79
+Kwetiau Hot Plate Siram Chicken Katsu,BAWANG BOMBAY,11.0,gram,49,7
+Kwetiau Hot Plate Siram Chicken Katsu,BAWANG DAUN,1.0,gram,49,8
+Kwetiau Hot Plate Siram Chicken Katsu,BAWANG PUTIH,11.0,gram,49,9
+Kwetiau Hot Plate Siram Chicken Katsu,BUMBU HOTPLATE,15.0,gram,49,20
+Kwetiau Hot Plate Siram Chicken Katsu,BUMBU KERING,5.0,gram,49,21
+Kwetiau Hot Plate Siram Chicken Katsu,BUMBU MINYAK,10.0,gram,49,22
+Kwetiau Hot Plate Siram Chicken Katsu,CENGKEH,1.0,gram,49,28
+Kwetiau Hot Plate Siram Chicken Katsu,CHICKEN KATSU,50.0,gram,49,30
+Kwetiau Hot Plate Siram Chicken Katsu,DAUN JERUK,2.0,gram,49,43
+Kwetiau Hot Plate Siram Chicken Katsu,JAGUNG MANIS,20.0,gram,49,64
+Kwetiau Hot Plate Siram Chicken Katsu,JAGUNG SEMI,20.0,gram,49,65
+Kwetiau Hot Plate Siram Chicken Katsu,JAHE,1.0,gram,49,66
+Kwetiau Hot Plate Siram Chicken Katsu,KALDU,350.0,ml,49,70
+Kwetiau Hot Plate Siram Chicken Katsu,KEMBANG KOL,20.0,gram,49,75
+Kwetiau Hot Plate Siram Chicken Katsu,KWETIAW,125.0,gram,49,80
+Kwetiau Hot Plate Siram Chicken Katsu,MAIZENA,15.0,gram,49,85
+Kwetiau Hot Plate Siram Chicken Katsu,MINYAK GORENG,15.0,ml,49,95
+Kwetiau Hot Plate Siram Chicken Katsu,PAKCOY HIDROPONIK,10.0,gram,49,101
+Kwetiau Hot Plate Siram Chicken Katsu,PARSLEY,1.0,gram,49,104
+Kwetiau Hot Plate Siram Chicken Katsu,SELEDRI,1.0,gram,49,144
+Kwetiau Hot Plate Siram Chicken Katsu,TOMAT,20.0,gram,49,169
+Kwetiau Hot Plate Siram Chicken Katsu,TULANG BALUNG,1.0,gram,49,170
+Kwetiau Hot Plate Siram Chicken Katsu,WIJEN,0.5,gram,49,175
+Kwetiau Hot Plate Siram Chicken Katsu,WORTEL,30.0,gram,49,176
+Kwetiau Hot Plate Siram Daging Sapi,BAWANG BOMBAY,11.0,gram,51,7
+Kwetiau Hot Plate Siram Daging Sapi,BAWANG DAUN,1.0,gram,51,8
+Kwetiau Hot Plate Siram Daging Sapi,BAWANG PUTIH,11.0,gram,51,9
+Kwetiau Hot Plate Siram Daging Sapi,BUMBU HOTPLATE,15.0,gram,51,20
+Kwetiau Hot Plate Siram Daging Sapi,BUMBU KERING,5.0,gram,51,21
+Kwetiau Hot Plate Siram Daging Sapi,BUMBU MINYAK,10.0,gram,51,22
+Kwetiau Hot Plate Siram Daging Sapi,CENGKEH,1.0,gram,51,28
+Kwetiau Hot Plate Siram Daging Sapi,DAGING SAPI,60.0,gram,51,41
+Kwetiau Hot Plate Siram Daging Sapi,DAUN JERUK,2.0,gram,51,43
+Kwetiau Hot Plate Siram Daging Sapi,JAGUNG MANIS,20.0,gram,51,64
+Kwetiau Hot Plate Siram Daging Sapi,JAGUNG SEMI,20.0,gram,51,65
+Kwetiau Hot Plate Siram Daging Sapi,JAHE,1.0,gram,51,66
+Kwetiau Hot Plate Siram Daging Sapi,KALDU,350.0,ml,51,70
+Kwetiau Hot Plate Siram Daging Sapi,KEMBANG KOL,20.0,gram,51,75
+Kwetiau Hot Plate Siram Daging Sapi,KWETIAW,60.0,gram,51,80
+Kwetiau Hot Plate Siram Daging Sapi,MAIZENA,15.0,gram,51,85
+Kwetiau Hot Plate Siram Daging Sapi,MINYAK GORENG,15.0,ml,51,95
+Kwetiau Hot Plate Siram Daging Sapi,PAKCOY HIDROPONIK,10.0,gram,51,101
+Kwetiau Hot Plate Siram Daging Sapi,PARSLEY,1.0,gram,51,104
+Kwetiau Hot Plate Siram Daging Sapi,SELEDRI,1.0,gram,51,144
+Kwetiau Hot Plate Siram Daging Sapi,TOMAT,20.0,gram,51,169
+Kwetiau Hot Plate Siram Daging Sapi,TULANG BALUNG,1.0,gram,51,170
+Kwetiau Hot Plate Siram Daging Sapi,WIJEN,0.5,gram,51,175
+Kwetiau Hot Plate Siram Daging Sapi,WORTEL,30.0,gram,51,176
+Le Minerale 330ml,AIR MINERAL,1.0,pcs,54,2
+Le Minerale 330ml,SEDOTAN HITAM BESAR,1.0,pcs,54,141
+Leci Mint Tea,AIR GALON,100.0,ml,69,1
+Leci Mint Tea,DAUN MINT,10.0,gram,69,44
+Leci Mint Tea,ES BATU,150.0,gram,69,51
+Leci Mint Tea,GULA PASIR,50.0,gram,69,57
+Leci Mint Tea,LECI BUAH,1.0,pcs,69,82
+Leci Mint Tea,LEMON BUAH,10.0,gram,69,83
+Leci Mint Tea,MARJAN LECI,30.0,ml,69,87
+Leci Mint Tea,SANQUIK LEMON,10.0,ml,69,131
+Leci Mint Tea,SEDOTAN HITAM BESAR,1.0,pcs,69,141
+Leci Mint Tea,TEH TUBRUK GOALPARA,5.0,gram,69,163
+Lemon Mint,AIR GALON,100.0,ml,85,1
+Lemon Mint,DAUN MINT,20.0,gram,85,44
+Lemon Mint,ES BATU,150.0,gram,85,51
+Lemon Mint,GULA PASIR,50.0,gram,85,57
+Lemon Mint,LEMON BUAH,10.0,gram,85,83
+Lemon Mint,SANQUIK LEMON,30.0,ml,85,131
+Lemon Mint,SEDOTAN HITAM BESAR,1.0,pcs,85,141
+Lemonade,AIR GALON,100.0,ml,86,1
+Lemonade,DAUN MINT,5.0,gram,86,44
+Lemonade,ES BATU,150.0,gram,86,51
+Lemonade,GULA PASIR,50.0,gram,86,57
+Lemonade,LEMON BUAH,10.0,gram,86,83
+Lemonade,SANQUIK LEMON,30.0,ml,86,131
+Lemonade,SEDOTAN HITAM BESAR,1.0,pcs,86,141
+Lychee Kult,AIR GALON,100.0,ml,88,1
+Lychee Kult,DAUN MINT,5.0,gram,88,44
+Lychee Kult,ES BATU,150.0,gram,88,51
+Lychee Kult,GULA PASIR,50.0,gram,88,57
+Lychee Kult,LEMON BUAH,10.0,gram,88,83
+Lychee Kult,MARJAN LECI,30.0,ml,88,87
+Lychee Kult,SEDOTAN HITAM BESAR,1.0,pcs,88,141
+Lychee Kult,YAKULT,1.0,pcs,88,177
+Lychee Mojito,DAUN MINT,10.0,gram,72,44
+Lychee Mojito,ES BATU,100.0,gram,72,51
+Lychee Mojito,LECI BUAH,1.0,pcs,72,82
+Lychee Mojito,LEMON BUAH,10.0,gram,72,83
+Lychee Mojito,MARJAN LECI,30.0,ml,72,87
+Lychee Mojito,SANQUIK LEMON,20.0,ml,72,131
+Lychee Mojito,SEDOTAN HITAM BESAR,1.0,pcs,72,141
+Lychee Mojito,SPRITE,200.0,ml,72,154
+Lychee Smoothies,AIR GALON,150.0,ml,93,1
+Lychee Smoothies,ES BATU,100.0,gram,93,51
+Lychee Smoothies,MARJAN LECI,30.0,ml,93,87
+Lychee Smoothies,SEDOTAN HITAM BESAR,1.0,pcs,93,141
+Lychee Smoothies,VANILLA,25.0,gram,93,172
+Lychee Smoothies,YOGHURT,50.0,ml,93,178
+Manggo Mint Tea,AIR GALON,100.0,ml,90,1
+Manggo Mint Tea,BUAH MANGGA,1.0,gram,90,17
+Manggo Mint Tea,DAUN MINT,10.0,gram,90,44
+Manggo Mint Tea,ES BATU,150.0,gram,90,51
+Manggo Mint Tea,GULA PASIR,50.0,gram,90,57
+Manggo Mint Tea,LEMON BUAH,10.0,gram,90,83
+Manggo Mint Tea,SANQUIK LEMON,10.0,ml,90,131
+Manggo Mint Tea,SANQUIK MANGGA,30.0,ml,90,132
+Manggo Mint Tea,SEDOTAN HITAM BESAR,1.0,pcs,90,141
+Manggo Mint Tea,TEH TUBRUK GOALPARA,5.0,gram,90,163
+Mango Freeze,ES BATU,100.0,gram,75,51
+Mango Freeze,GULA PASIR,50.0,gram,75,57
+Mango Freeze,POPPING BOBBA,30.0,gram,75,113
+Mango Freeze,SANQUIK MANGGA,50.0,ml,75,132
+Mango Freeze,SEDOTAN HITAM BESAR,1.0,pcs,75,141
+Mango Kult,AIR GALON,100.0,ml,87,1
+Mango Kult,DAUN MINT,5.0,gram,87,44
+Mango Kult,ES BATU,150.0,gram,87,51
+Mango Kult,GULA PASIR,50.0,gram,87,57
+Mango Kult,LEMON BUAH,10.0,gram,87,83
+Mango Kult,SANQUIK MANGGA,30.0,ml,87,132
+Mango Kult,SEDOTAN HITAM BESAR,1.0,pcs,87,141
+Mango Kult,YAKULT,1.0,pcs,87,177
+Mango Mojito,BUAH MANGGA,15.0,gram,74,17
+Mango Mojito,DAUN MINT,10.0,gram,74,44
+Mango Mojito,ES BATU,100.0,gram,74,51
+Mango Mojito,SANQUIK LEMON,20.0,ml,74,131
+Mango Mojito,SANQUIK MANGGA,30.0,ml,74,132
+Mango Mojito,SEDOTAN HITAM BESAR,1.0,pcs,74,141
+Mango Mojito,SPRITE,200.0,ml,74,154
+Mango Smoothies,AIR GALON,150.0,ml,92,1
+Mango Smoothies,ES BATU,100.0,gram,92,51
+Mango Smoothies,SANQUIK MANGGA,30.0,ml,92,132
+Mango Smoothies,SEDOTAN HITAM BESAR,1.0,pcs,92,141
+Mango Smoothies,VANILLA,25.0,gram,92,172
+Mango Smoothies,YOGHURT,50.0,ml,92,178
+Mie Hot Plate Siram Daging Sapi,BAWANG BOMBAY,11.0,gram,43,7
+Mie Hot Plate Siram Daging Sapi,BAWANG DAUN,1.0,gram,43,8
+Mie Hot Plate Siram Daging Sapi,BAWANG PUTIH,11.0,gram,43,9
+Mie Hot Plate Siram Daging Sapi,BUMBU HOTPLATE,15.0,gram,43,20
+Mie Hot Plate Siram Daging Sapi,BUMBU KERING,5.0,gram,43,21
+Mie Hot Plate Siram Daging Sapi,BUMBU MINYAK,10.0,gram,43,22
+Mie Hot Plate Siram Daging Sapi,CENGKEH,1.0,gram,43,28
+Mie Hot Plate Siram Daging Sapi,DAGING SAPI,60.0,gram,43,41
+Mie Hot Plate Siram Daging Sapi,DAUN JERUK,2.0,gram,43,43
+Mie Hot Plate Siram Daging Sapi,JAGUNG MANIS,20.0,gram,43,64
+Mie Hot Plate Siram Daging Sapi,JAGUNG SEMI,20.0,gram,43,65
+Mie Hot Plate Siram Daging Sapi,JAHE,1.0,gram,43,66
+Mie Hot Plate Siram Daging Sapi,KALDU,350.0,ml,43,70
+Mie Hot Plate Siram Daging Sapi,KEMBANG KOL,20.0,gram,43,75
+Mie Hot Plate Siram Daging Sapi,MAIZENA,15.0,gram,43,85
+Mie Hot Plate Siram Daging Sapi,MIE,60.0,gram,43,93
+Mie Hot Plate Siram Daging Sapi,MINYAK GORENG,15.0,ml,43,95
+Mie Hot Plate Siram Daging Sapi,PAKCOY HIDROPONIK,10.0,gram,43,101
+Mie Hot Plate Siram Daging Sapi,PARSLEY,1.0,gram,43,104
+Mie Hot Plate Siram Daging Sapi,SELEDRI,1.0,gram,43,144
+Mie Hot Plate Siram Daging Sapi,TOMAT,20.0,gram,43,169
+Mie Hot Plate Siram Daging Sapi,TULANG BALUNG,1.0,gram,43,170
+Mie Hot Plate Siram Daging Sapi,WIJEN,0.5,gram,43,175
+Mie Hot Plate Siram Daging Sapi,WORTEL,30.0,gram,43,176
+Miruku Bath,BAKING POWDER,0.312,gram,29,5
+Miruku Bath,COCOA POWDER,5.0,gram,29,34
+Miruku Bath,DAIRY CHARM,14.375,gram,29,42
+Miruku Bath,DIAMOND,25.0,ml,29,45
+Miruku Bath,FN,23.75,gram,29,52
+Miruku Bath,GULA PASIR,8.75,gram,29,57
+Miruku Bath,MARGARIN,11.25,gram,29,86
+Miruku Bath,MILLAC GOLD,25.0,ml,29,94
+Miruku Bath,PERISA VANILLA,0.312,gram,29,107
+Miruku Bath,SENDOK MIRUKU,1.0,pcs,29,145
+Miruku Bath,STIKER ALES,1.0,pcs,29,155
+Miruku Bath,TBM,0.312,gram,29,161
+Miruku Bath,TELUR,0.25,pcs,29,164
+Miruku Bath,TERIGU,11.25,gram,29,166
+Miruku Bath,WADAH MIRUKU,1.0,pcs,29,173
+Miruku Bath Greentea,BAKING POWDER,0.312,gram,30,5
+Miruku Bath Greentea,COCOA POWDER,5.0,gram,30,34
+Miruku Bath Greentea,DAIRY CHARM,14.375,gram,30,42
+Miruku Bath Greentea,DIAMOND,25.0,ml,30,45
+Miruku Bath Greentea,FN,23.75,gram,30,52
+Miruku Bath Greentea,GULA PASIR,8.75,gram,30,57
+Miruku Bath Greentea,MARGARIN,11.25,gram,30,86
+Miruku Bath Greentea,MATCHA PURE,1.562,gram,30,89
+Miruku Bath Greentea,MILLAC GOLD,25.0,ml,30,94
+Miruku Bath Greentea,PERISA VANILLA,0.312,gram,30,107
+Miruku Bath Greentea,SENDOK MIRUKU,1.0,pcs,30,145
+Miruku Bath Greentea,STIKER ALES,1.0,pcs,30,155
+Miruku Bath Greentea,TBM,0.312,gram,30,161
+Miruku Bath Greentea,TELUR,0.25,pcs,30,164
+Miruku Bath Greentea,TERIGU,11.25,gram,30,166
+Miruku Bath Greentea,WADAH MIRUKU,1.0,pcs,30,173
+Mozarella Katsu Don,AO NORI,0.5,gram,33,4
+Mozarella Katsu Don,BAWANG DAUN,10.0,gram,33,8
+Mozarella Katsu Don,BERAS,125.0,gram,33,10
+Mozarella Katsu Don,BUMBU KERING,5.0,gram,33,21
+Mozarella Katsu Don,BUMBU MINYAK,5.0,gram,33,22
+Mozarella Katsu Don,CHICKEN KATSU,50.0,gram,33,30
+Mozarella Katsu Don,KEJU MOZZARELLA,50.0,gram,33,74
+Mozarella Katsu Don,MARGARIN,10.0,gram,33,86
+Mozarella Katsu Don,MAYONAISE,5.0,gram,33,90
+Mozarella Katsu Don,MENTIMUN,10.0,gram,33,91
+Mozarella Katsu Don,SAOS TOMAT,30.0,gram,33,139
+Mozarella Katsu Don,TOMAT,10.0,gram,33,169
+Mozarella Katsu Don,WIJEN,1.0,gram,33,175
+Mozarella Katsu Don,WORTEL,10.0,gram,33,176
+Nachos Cheese,BAWANG BOMBAY,10.0,gram,134,7
+Nachos Cheese,MENTIMUN,10.0,gram,134,91
+Nachos Cheese,NACHOS,50.0,gram,134,97
+Nachos Cheese,PAPRIKA,5.0,gram,134,103
+Nachos Cheese,SAOS KEJU,20.0,gram,134,134
+Nachos Cheese,TOMAT,10.0,gram,134,169
+Nasi Hot Plate Siram Chicken Katsu,BAWANG BOMBAY,11.0,gram,45,7
+Nasi Hot Plate Siram Chicken Katsu,BAWANG DAUN,1.0,gram,45,8
+Nasi Hot Plate Siram Chicken Katsu,BAWANG PUTIH,11.0,gram,45,9
+Nasi Hot Plate Siram Chicken Katsu,BERAS,125.0,gram,45,10
+Nasi Hot Plate Siram Chicken Katsu,BUMBU HOTPLATE,15.0,gram,45,20
+Nasi Hot Plate Siram Chicken Katsu,BUMBU KERING,5.0,gram,45,21
+Nasi Hot Plate Siram Chicken Katsu,BUMBU MINYAK,10.0,gram,45,22
+Nasi Hot Plate Siram Chicken Katsu,CENGKEH,1.0,gram,45,28
+Nasi Hot Plate Siram Chicken Katsu,CHICKEN KATSU,50.0,gram,45,30
+Nasi Hot Plate Siram Chicken Katsu,DAUN JERUK,2.0,gram,45,43
+Nasi Hot Plate Siram Chicken Katsu,JAGUNG MANIS,20.0,gram,45,64
+Nasi Hot Plate Siram Chicken Katsu,JAGUNG SEMI,20.0,gram,45,65
+Nasi Hot Plate Siram Chicken Katsu,JAHE,1.0,gram,45,66
+Nasi Hot Plate Siram Chicken Katsu,KALDU,350.0,ml,45,70
+Nasi Hot Plate Siram Chicken Katsu,KEMBANG KOL,20.0,gram,45,75
+Nasi Hot Plate Siram Chicken Katsu,MAIZENA,20.0,gram,45,85
+Nasi Hot Plate Siram Chicken Katsu,MINYAK GORENG,15.0,ml,45,95
+Nasi Hot Plate Siram Chicken Katsu,PAKCOY HIDROPONIK,10.0,gram,45,101
+Nasi Hot Plate Siram Chicken Katsu,PARSLEY,1.0,gram,45,104
+Nasi Hot Plate Siram Chicken Katsu,SELEDRI,1.0,gram,45,144
+Nasi Hot Plate Siram Chicken Katsu,TOMAT,20.0,gram,45,169
+Nasi Hot Plate Siram Chicken Katsu,TULANG BALUNG,1.0,gram,45,170
+Nasi Hot Plate Siram Chicken Katsu,WIJEN,0.5,gram,45,175
+Nasi Hot Plate Siram Chicken Katsu,WORTEL,30.0,gram,45,176
+Nasi Hot Plate Siram Daging Sapi,BAWANG BOMBAY,11.0,gram,47,7
+Nasi Hot Plate Siram Daging Sapi,BAWANG DAUN,1.0,gram,47,8
+Nasi Hot Plate Siram Daging Sapi,BAWANG PUTIH,11.0,gram,47,9
+Nasi Hot Plate Siram Daging Sapi,BERAS,125.0,gram,47,10
+Nasi Hot Plate Siram Daging Sapi,BUMBU HOTPLATE,15.0,gram,47,20
+Nasi Hot Plate Siram Daging Sapi,BUMBU KERING,5.0,gram,47,21
+Nasi Hot Plate Siram Daging Sapi,BUMBU MINYAK,10.0,gram,47,22
+Nasi Hot Plate Siram Daging Sapi,CENGKEH,1.0,gram,47,28
+Nasi Hot Plate Siram Daging Sapi,DAGING SAPI,60.0,gram,47,41
+Nasi Hot Plate Siram Daging Sapi,DAUN JERUK,2.0,gram,47,43
+Nasi Hot Plate Siram Daging Sapi,JAGUNG MANIS,20.0,gram,47,64
+Nasi Hot Plate Siram Daging Sapi,JAGUNG SEMI,20.0,gram,47,65
+Nasi Hot Plate Siram Daging Sapi,JAHE,1.0,gram,47,66
+Nasi Hot Plate Siram Daging Sapi,KALDU,350.0,ml,47,70
+Nasi Hot Plate Siram Daging Sapi,KEMBANG KOL,20.0,gram,47,75
+Nasi Hot Plate Siram Daging Sapi,MAIZENA,20.0,gram,47,85
+Nasi Hot Plate Siram Daging Sapi,MINYAK GORENG,15.0,ml,47,95
+Nasi Hot Plate Siram Daging Sapi,PAKCOY HIDROPONIK,10.0,gram,47,101
+Nasi Hot Plate Siram Daging Sapi,PARSLEY,1.0,gram,47,104
+Nasi Hot Plate Siram Daging Sapi,SELEDRI,1.0,gram,47,144
+Nasi Hot Plate Siram Daging Sapi,TOMAT,20.0,gram,47,169
+Nasi Hot Plate Siram Daging Sapi,TULANG BALUNG,1.0,gram,47,170
+Nasi Hot Plate Siram Daging Sapi,WIJEN,0.5,gram,47,175
+Nasi Hot Plate Siram Daging Sapi,WORTEL,30.0,gram,47,176
+Ocha Refill,AIR GALON,100.0,ml,55,1
+Ocha Refill,TEH OCHA,6.0,gram,55,162
+Okonomiyaki Mozarella,AO NORI,0.5,gram,117,4
+Okonomiyaki Mozarella,BAWANG DAUN,30.0,gram,117,8
+Okonomiyaki Mozarella,KATSUOBUSHI,5.0,gram,117,71
+Okonomiyaki Mozarella,KEJU MOZZARELLA,30.0,gram,117,74
+Okonomiyaki Mozarella,KOL,50.0,gram,117,78
+Okonomiyaki Mozarella,MARGARIN,5.0,gram,117,86
+Okonomiyaki Mozarella,MAYONAISE,5.0,gram,117,90
+Okonomiyaki Mozarella,MIE,10.0,gram,117,93
+Okonomiyaki Mozarella,POWDER TAKOYAKI,20.0,gram,117,118
+Okonomiyaki Mozarella,ROYCO AYAM,3.0,gram,117,127
+Okonomiyaki Mozarella,SAOS CABE,5.0,gram,117,133
+Okonomiyaki Mozarella,SAUS TAKOYAKI,3.0,ml,117,140
+Okonomiyaki Mozarella,TELUR,1.0,pcs,117,164
+Okonomiyaki Mozarella,WORTEL,20.0,gram,117,176
+Okonomiyaki Original,AO NORI,0.5,gram,114,4
+Okonomiyaki Original,BAWANG DAUN,30.0,gram,114,8
+Okonomiyaki Original,KATSUOBUSHI,5.0,gram,114,71
+Okonomiyaki Original,KOL,50.0,gram,114,78
+Okonomiyaki Original,MARGARIN,5.0,gram,114,86
+Okonomiyaki Original,MAYONAISE,5.0,gram,114,90
+Okonomiyaki Original,MIE,10.0,gram,114,93
+Okonomiyaki Original,POWDER TAKOYAKI,20.0,gram,114,118
+Okonomiyaki Original,ROYCO AYAM,3.0,gram,114,127
+Okonomiyaki Original,SAOS CABE,5.0,gram,114,133
+Okonomiyaki Original,SAUS TAKOYAKI,3.0,ml,114,140
+Okonomiyaki Original,TELUR,1.0,pcs,114,164
+Okonomiyaki Original,WORTEL,20.0,gram,114,176
+Omurice Beef,AIR GALON,15.48,ml,98,1
+Omurice Beef,BAWANG DAUN,5.0,gram,98,8
+Omurice Beef,BERAS,125.0,gram,98,10
+Omurice Beef,BUMBU CABE,5.0,ml,98,19
+Omurice Beef,BUMBU KERING,10.0,gram,98,21
+Omurice Beef,BUMBU MINYAK,5.0,gram,98,22
+Omurice Beef,DAGING SAPI,50.0,gram,98,41
+Omurice Beef,KOL,5.0,gram,98,78
+Omurice Beef,MARGARIN,5.0,gram,98,86
+Omurice Beef,MAYONAISE,5.0,gram,98,90
+Omurice Beef,PARSLEY,0.1,gram,98,104
+Omurice Beef,POWDER TAKOYAKI,6.67,gram,98,118
+Omurice Beef,SAOS CABE,5.0,gram,98,133
+Omurice Beef,SELADA,5.0,gram,98,143
+Omurice Beef,TELUR,1.05,pcs,98,164
+Omurice Beef,WIJEN,0.5,gram,98,175
+Omurice Beef,WORTEL,10.0,gram,98,176
+Omurice Brastwust,AIR GALON,15.48,ml,99,1
+Omurice Brastwust,BAWANG DAUN,5.0,gram,99,8
+Omurice Brastwust,BERAS,125.0,gram,99,10
+Omurice Brastwust,BUMBU CABE,5.0,ml,99,19
+Omurice Brastwust,BUMBU KERING,10.0,gram,99,21
+Omurice Brastwust,BUMBU MINYAK,5.0,gram,99,22
+Omurice Brastwust,KOL,5.0,gram,99,78
+Omurice Brastwust,MARGARIN,5.0,gram,99,86
+Omurice Brastwust,MAYONAISE,5.0,gram,99,90
+Omurice Brastwust,PARSLEY,0.1,gram,99,104
+Omurice Brastwust,POWDER TAKOYAKI,6.67,gram,99,118
+Omurice Brastwust,SAOS CABE,5.0,gram,99,133
+Omurice Brastwust,SELADA,5.0,gram,99,143
+Omurice Brastwust,SOSIS ISI 7,1.0,pcs,99,152
+Omurice Brastwust,TELUR,1.05,pcs,99,164
+Omurice Brastwust,WIJEN,0.5,gram,99,175
+Omurice Brastwust,WORTEL,10.0,gram,99,176
+Omurice Chicken Katsu,AIR GALON,15.48,ml,97,1
+Omurice Chicken Katsu,BAWANG DAUN,5.0,gram,97,8
+Omurice Chicken Katsu,BERAS,125.0,gram,97,10
+Omurice Chicken Katsu,BUMBU CABE,5.0,ml,97,19
+Omurice Chicken Katsu,BUMBU KERING,10.0,gram,97,21
+Omurice Chicken Katsu,BUMBU MINYAK,5.0,gram,97,22
+Omurice Chicken Katsu,CHICKEN KATSU,50.0,gram,97,30
+Omurice Chicken Katsu,KOL,5.0,gram,97,78
+Omurice Chicken Katsu,MARGARIN,5.0,gram,97,86
+Omurice Chicken Katsu,MAYONAISE,5.0,gram,97,90
+Omurice Chicken Katsu,PARSLEY,0.1,gram,97,104
+Omurice Chicken Katsu,POWDER TAKOYAKI,6.67,gram,97,118
+Omurice Chicken Katsu,SAOS CABE,5.0,gram,97,133
+Omurice Chicken Katsu,SELADA,5.0,gram,97,143
+Omurice Chicken Katsu,TELUR,1.05,pcs,97,164
+Omurice Chicken Katsu,WIJEN,0.5,gram,97,175
+Omurice Chicken Katsu,WORTEL,10.0,gram,97,176
+Omurice Original,AIR GALON,15.48,ml,95,1
+Omurice Original,BAWANG DAUN,5.0,gram,95,8
+Omurice Original,BERAS,125.0,gram,95,10
+Omurice Original,BUMBU CABE,5.0,ml,95,19
+Omurice Original,BUMBU KERING,10.0,gram,95,21
+Omurice Original,BUMBU MINYAK,5.0,gram,95,22
+Omurice Original,KOL,5.0,gram,95,78
+Omurice Original,MARGARIN,5.0,gram,95,86
+Omurice Original,MAYONAISE,5.0,gram,95,90
+Omurice Original,PARSLEY,0.1,gram,95,104
+Omurice Original,POWDER TAKOYAKI,6.67,gram,95,118
+Omurice Original,SAOS CABE,5.0,gram,95,133
+Omurice Original,SELADA,5.0,gram,95,143
+Omurice Original,TELUR,1.05,pcs,95,164
+Omurice Original,WIJEN,0.5,gram,95,175
+Omurice Original,WORTEL,10.0,gram,95,176
+Omurice Smoked Beef,AIR GALON,15.48,ml,96,1
+Omurice Smoked Beef,BAWANG DAUN,5.0,gram,96,8
+Omurice Smoked Beef,BERAS,125.0,gram,96,10
+Omurice Smoked Beef,BUMBU CABE,5.0,ml,96,19
+Omurice Smoked Beef,BUMBU KERING,10.0,gram,96,21
+Omurice Smoked Beef,BUMBU MINYAK,5.0,gram,96,22
+Omurice Smoked Beef,KOL,5.0,gram,96,78
+Omurice Smoked Beef,MARGARIN,5.0,gram,96,86
+Omurice Smoked Beef,MAYONAISE,5.0,gram,96,90
+Omurice Smoked Beef,PARSLEY,0.1,gram,96,104
+Omurice Smoked Beef,POWDER TAKOYAKI,6.7,gram,96,118
+Omurice Smoked Beef,SAOS CABE,5.0,gram,96,133
+Omurice Smoked Beef,SELADA,5.0,gram,96,143
+Omurice Smoked Beef,SMOKED BEEF,1.0,pcs,96,147
+Omurice Smoked Beef,TELUR,1.05,pcs,96,164
+Omurice Smoked Beef,WIJEN,0.5,gram,96,175
+Omurice Smoked Beef,WORTEL,10.0,gram,96,176
+Oreo Blended,DIAMOND,100.0,ml,80,45
+Oreo Blended,ES BATU,100.0,gram,80,51
+Oreo Blended,OREO BUBUK,10.0,gram,80,99
+Oreo Blended,SEDOTAN HITAM BESAR,1.0,pcs,80,141
+Oreo Blended,VANILLA,50.0,gram,80,172
+Otak-Otak,MAYONAISE,5.0,gram,132,90
+Otak-Otak,OTAK-OTAK,3.0,pcs,132,100
+Otak-Otak,PARSLEY,1.5,gram,132,104
+Otak-Otak,SAOS CABE,5.0,gram,132,133
+Otak-Otak,WIJEN,0.5,gram,132,175
+Pingku Greentea,AIR GALON,354.0,ml,1,1
+Pingku Greentea,BIJI SELASIH,1.0,gram,1,11
+Pingku Greentea,BUBBLE TAPIOCA,20.0,gram,1,18
+Pingku Greentea,CETAKAN PUDING,2.0,pcs,1,29
+Pingku Greentea,CINCAU,100.0,gram,1,33
+Pingku Greentea,FN,50.0,gram,1,52
+Pingku Greentea,GULA PASIR,63.0,gram,1,57
+Pingku Greentea,ICE CREAM GREENTEA,50.0,ml,1,61
+Pingku Greentea,KACANG TANAH,2.0,gram,1,69
+Pingku Greentea,POWDER CANDIL,11.0,gram,1,114
+Pingku Greentea,PUDING COKLAT,8.0,gram,1,119
+Pingku Greentea,PUDING GREENTEA,8.0,gram,1,120
+Pingku Greentea,SAGU MUTIARA,2.0,gram,1,128
+Pingku Mango,AIR GALON,354.0,ml,2,1
+Pingku Mango,BIJI SELASIH,1.0,gram,2,11
+Pingku Mango,BUBBLE TAPIOCA,20.0,gram,2,18
+Pingku Mango,CETAKAN PUDING,2.0,pcs,2,29
+Pingku Mango,CINCAU,100.0,gram,2,33
+Pingku Mango,FN,50.0,gram,2,52
+Pingku Mango,GULA PASIR,63.0,gram,2,57
+Pingku Mango,ICE CREAM MANGO,50.0,ml,2,62
+Pingku Mango,KACANG TANAH,2.0,gram,2,69
+Pingku Mango,POWDER CANDIL,11.0,gram,2,114
+Pingku Mango,PUDING COKLAT,8.0,gram,2,119
+Pingku Mango,PUDING MANGO,8.0,gram,2,121
+Pingku Mango,SAGU MUTIARA,2.0,gram,2,128
+Pingku Vanilla,AIR GALON,354.0,ml,3,1
+Pingku Vanilla,BIJI SELASIH,1.0,gram,3,11
+Pingku Vanilla,BUBBLE TAPIOCA,20.0,gram,3,18
+Pingku Vanilla,CETAKAN PUDING,2.0,pcs,3,29
+Pingku Vanilla,CINCAU,100.0,gram,3,33
+Pingku Vanilla,FN,50.0,gram,3,52
+Pingku Vanilla,GULA PASIR,63.0,gram,3,57
+Pingku Vanilla,ICE CREAM VANILA,50.0,ml,3,63
+Pingku Vanilla,KACANG TANAH,2.0,gram,3,69
+Pingku Vanilla,POWDER CANDIL,11.0,gram,3,114
+Pingku Vanilla,PUDING COKLAT,8.0,gram,3,119
+Pingku Vanilla,PUDING TARO,8.0,gram,3,122
+Pingku Vanilla,SAGU MUTIARA,2.0,gram,3,128
+Pink Velvet,DIAMOND,100.0,ml,84,45
+Pink Velvet,ES BATU,100.0,gram,84,51
+Pink Velvet,POWDER PINK VELVET,50.0,gram,84,117
+Pink Velvet,SEDOTAN HITAM BESAR,1.0,pcs,84,141
+Purple Breeze,DAUN MINT,3.0,gram,71,44
+Purple Breeze,ES BATU,100.0,gram,71,51
+Purple Breeze,LECI BUAH,1.0,pcs,71,82
+Purple Breeze,LEMON BUAH,10.0,gram,71,83
+Purple Breeze,MARJAN STRAWBERRY,15.0,ml,71,88
+Purple Breeze,PEWARNA BIRU,1.0,ml,71,108
+Purple Breeze,SEDOTAN HITAM BESAR,1.0,pcs,71,141
+Purple Breeze,SPRITE,200.0,ml,71,154
+Ramen Redhot Brastwust,AO NORI,0.1,gram,106,4
+Ramen Redhot Brastwust,BASO SALMON,2.0,gram,106,6
+Ramen Redhot Brastwust,BAWANG BOMBAY,1.0,gram,106,7
+Ramen Redhot Brastwust,BAWANG DAUN,1.0,gram,106,8
+Ramen Redhot Brastwust,BAWANG PUTIH,10.0,gram,106,9
+Ramen Redhot Brastwust,BUMBU CABE,10.0,ml,106,19
+Ramen Redhot Brastwust,BUMBU KERING,10.0,gram,106,21
+Ramen Redhot Brastwust,BUMBU MINYAK,5.0,gram,106,22
+Ramen Redhot Brastwust,CABE BUBUK,0.1,gram,106,24
+Ramen Redhot Brastwust,CENGKEH,1.0,gram,106,28
+Ramen Redhot Brastwust,CHIKUWA,2.0,gram,106,31
+Ramen Redhot Brastwust,CRAB STICK,2.0,gram,106,35
+Ramen Redhot Brastwust,JAHE,1.0,gram,106,66
+Ramen Redhot Brastwust,MIE,60.0,gram,106,93
+Ramen Redhot Brastwust,PAKCOY HIDROPONIK,20.0,gram,106,101
+Ramen Redhot Brastwust,SAMBEL,15.0,ml,106,130
+Ramen Redhot Brastwust,SELEDRI,1.0,gram,106,144
+Ramen Redhot Brastwust,SOSIS ISI 7,1.0,pcs,106,152
+Ramen Redhot Brastwust,SOYU,20.0,ml,106,153
+Ramen Redhot Brastwust,TELUR,0.5,pcs,106,164
+Ramen Redhot Brastwust,TULANG BALUNG,1.0,gram,106,170
+Ramen Redhot Brastwust,WIJEN,0.1,gram,106,175
+Ramen Redhot Brastwust,WORTEL,10.0,gram,106,176
+Red Cheese Burger,DAGING BURGER,1.0,pcs,127,40
+Red Cheese Burger,KEJU CHEDDAR,10.0,gram,127,73
+Red Cheese Burger,MARGARIN,15.0,gram,127,86
+Red Cheese Burger,MAYONAISE,10.0,gram,127,90
+Red Cheese Burger,MENTIMUN,10.0,gram,127,91
+Red Cheese Burger,ROTI BURGER RED,1.0,pcs,127,125
+Red Cheese Burger,SAOS CABE,5.0,gram,127,133
+Red Cheese Burger,SAOS KEJU,10.0,gram,127,134
+Red Cheese Burger,SELADA,10.0,gram,127,143
+Red Cheese Burger,TOMAT,10.0,gram,127,169
+Red Cheese Burger,WIJEN,0.5,gram,127,175
+Redhot Beef Ramen,AO NORI,0.1,gram,105,4
+Redhot Beef Ramen,BASO SALMON,2.0,gram,105,6
+Redhot Beef Ramen,BAWANG BOMBAY,1.0,gram,105,7
+Redhot Beef Ramen,BAWANG DAUN,1.0,gram,105,8
+Redhot Beef Ramen,BAWANG PUTIH,1.0,gram,105,9
+Redhot Beef Ramen,BUMBU CABE,10.0,ml,105,19
+Redhot Beef Ramen,BUMBU KERING,10.0,gram,105,21
+Redhot Beef Ramen,BUMBU MINYAK,5.0,gram,105,22
+Redhot Beef Ramen,CABE BUBUK,0.1,gram,105,24
+Redhot Beef Ramen,CENGKEH,1.0,gram,105,28
+Redhot Beef Ramen,CHIKUWA,2.0,gram,105,31
+Redhot Beef Ramen,CRAB STICK,2.0,gram,105,35
+Redhot Beef Ramen,DAGING SAPI,50.0,gram,105,41
+Redhot Beef Ramen,JAHE,1.0,gram,105,66
+Redhot Beef Ramen,MIE,60.0,gram,105,93
+Redhot Beef Ramen,PAKCOY HIDROPONIK,20.0,gram,105,101
+Redhot Beef Ramen,SAMBEL,15.0,ml,105,130
+Redhot Beef Ramen,SELEDRI,1.0,gram,105,144
+Redhot Beef Ramen,SOYU,20.0,ml,105,153
+Redhot Beef Ramen,TELUR,0.5,pcs,105,164
+Redhot Beef Ramen,TULANG BALUNG,1.0,gram,105,170
+Redhot Beef Ramen,WIJEN,0.1,gram,105,175
+Redhot Beef Ramen,WORTEL,10.0,gram,105,176
+Redhot Chicken Katsu Ramen,AO NORI,0.1,gram,104,4
+Redhot Chicken Katsu Ramen,BASO SALMON,2.0,gram,104,6
+Redhot Chicken Katsu Ramen,BAWANG BOMBAY,1.0,gram,104,7
+Redhot Chicken Katsu Ramen,BAWANG DAUN,1.0,gram,104,8
+Redhot Chicken Katsu Ramen,BAWANG PUTIH,1.0,gram,104,9
+Redhot Chicken Katsu Ramen,BUMBU CABE,10.0,ml,104,19
+Redhot Chicken Katsu Ramen,BUMBU KERING,10.0,gram,104,21
+Redhot Chicken Katsu Ramen,BUMBU MINYAK,5.0,gram,104,22
+Redhot Chicken Katsu Ramen,CABE BUBUK,0.1,gram,104,24
+Redhot Chicken Katsu Ramen,CENGKEH,1.0,gram,104,28
+Redhot Chicken Katsu Ramen,CHICKEN KATSU,50.0,gram,104,30
+Redhot Chicken Katsu Ramen,CHIKUWA,2.0,gram,104,31
+Redhot Chicken Katsu Ramen,CRAB STICK,2.0,gram,104,35
+Redhot Chicken Katsu Ramen,JAHE,1.0,gram,104,66
+Redhot Chicken Katsu Ramen,MIE,60.0,gram,104,93
+Redhot Chicken Katsu Ramen,PAKCOY HIDROPONIK,20.0,gram,104,101
+Redhot Chicken Katsu Ramen,SAMBEL,15.0,ml,104,130
+Redhot Chicken Katsu Ramen,SELEDRI,1.0,gram,104,144
+Redhot Chicken Katsu Ramen,SOYU,20.0,ml,104,153
+Redhot Chicken Katsu Ramen,TELUR,0.5,pcs,104,164
+Redhot Chicken Katsu Ramen,TULANG BALUNG,1.0,gram,104,170
+Redhot Chicken Katsu Ramen,WIJEN,0.1,gram,104,175
+Redhot Chicken Katsu Ramen,WORTEL,10.0,gram,104,176
+Ropang Anggur,DAIRY CHARM,20.0,gram,4,42
+Ropang Anggur,ELMER ANGGUR,20.0,gram,4,46
+Ropang Anggur,MARGARIN,5.0,gram,4,86
+Ropang Anggur,ROTI TAWAR,1.0,pcs,4,126
+Ropang Bubble Gum,DAIRY CHARM,20.0,gram,5,42
+Ropang Bubble Gum,ELMER BUBLE GUM,20.0,gram,5,47
+Ropang Bubble Gum,MARGARIN,5.0,gram,5,86
+Ropang Bubble Gum,ROTI TAWAR,1.0,pcs,5,126
+Ropang Chocomaltine,DAIRY CHARM,20.0,gram,6,42
+Ropang Chocomaltine,ELMER CHOCOMALTINE,20.0,gram,6,48
+Ropang Chocomaltine,MARGARIN,5.0,gram,6,86
+Ropang Chocomaltine,ROTI TAWAR,1.0,pcs,6,126
+Ropang Cokelat,DAIRY CHARM,20.0,gram,7,42
+Ropang Cokelat,ELMER COKELAT,20.0,gram,7,49
+Ropang Cokelat,MARGARIN,5.0,gram,7,86
+Ropang Cokelat,ROTI TAWAR,1.0,pcs,7,126
+Ropang Greentea,DAIRY CHARM,20.0,gram,8,42
+Ropang Greentea,ELMER GREENTEA,20.0,gram,8,50
+Ropang Greentea,MARGARIN,5.0,gram,8,86
+Ropang Greentea,ROTI TAWAR,1.0,pcs,8,126
+Ropang Keju,DAIRY CHARM,20.0,gram,9,42
+Ropang Keju,KEJU CHEDDAR,20.0,gram,9,73
+Ropang Keju,MARGARIN,5.0,gram,9,86
+Ropang Keju,ROTI TAWAR,1.0,pcs,9,126
+Shiroichi Ramen,AO NORI,0.1,gram,111,4
+Shiroichi Ramen,BASO SALMON,2.0,gram,111,6
+Shiroichi Ramen,BAWANG BOMBAY,1.0,gram,111,7
+Shiroichi Ramen,BAWANG DAUN,1.0,gram,111,8
+Shiroichi Ramen,BAWANG PUTIH,10.0,gram,111,9
+Shiroichi Ramen,BUMBU KERING,10.0,gram,111,21
+Shiroichi Ramen,BUMBU MINYAK,10.0,gram,111,22
+Shiroichi Ramen,CABE BUBUK,15.0,gram,111,24
+Shiroichi Ramen,CENGKEH,1.0,gram,111,28
+Shiroichi Ramen,CHIKUWA,2.0,gram,111,31
+Shiroichi Ramen,CRAB STICK,2.0,gram,111,35
+Shiroichi Ramen,JAHE,1.0,gram,111,66
+Shiroichi Ramen,KEJU CHEDDAR,10.0,gram,111,73
+Shiroichi Ramen,MIE,60.0,gram,111,93
+Shiroichi Ramen,PAKCOY HIDROPONIK,20.0,gram,111,101
+Shiroichi Ramen,SAMBEL,1.0,ml,111,130
+Shiroichi Ramen,SELEDRI,1.0,gram,111,144
+Shiroichi Ramen,SMOKED BEEF,1.0,pcs,111,147
+Shiroichi Ramen,SOYU,20.0,ml,111,153
+Shiroichi Ramen,SUSU DANCOW FULL CREAM,10.0,gram,111,158
+Shiroichi Ramen,TELUR,0.5,pcs,111,164
+Shiroichi Ramen,TULANG BALUNG,1.0,gram,111,170
+Shiroichi Ramen,WIJEN,0.1,gram,111,175
+Shiroichi Ramen,WORTEL,10.0,gram,111,176
+Silky Pudding Coklat,AIR GALON,83.333,ml,19,1
+Silky Pudding Coklat,CETAKAN PUDING,1.0,pcs,19,29
+Silky Pudding Coklat,PUDING COKLAT,8.333,gram,19,119
+Silky Pudding Greentea,AIR GALON,83.333,ml,20,1
+Silky Pudding Greentea,CETAKAN PUDING,1.0,pcs,20,29
+Silky Pudding Greentea,PUDING GREENTEA,8.333,gram,20,120
+Silky Pudding Manggo,AIR GALON,83.333,ml,21,1
+Silky Pudding Manggo,CETAKAN PUDING,1.0,pcs,21,29
+Silky Pudding Manggo,PUDING MANGO,8.333,gram,21,121
+Silky Pudding Taro,AIR GALON,83.333,ml,22,1
+Silky Pudding Taro,CETAKAN PUDING,1.0,pcs,22,29
+Silky Pudding Taro,PUDING TARO,8.333,gram,22,122
+Siomay Goreng,MAYONAISE,5.0,gram,131,90
+Siomay Goreng,PARSLEY,1.5,gram,131,104
+Siomay Goreng,SAOS CABE,5.0,gram,131,133
+Siomay Goreng,SIOMAY,1.5,pcs,131,146
+Siomay Goreng,WIJEN,0.5,gram,131,175
+Siomay Kuah,BAWANG BOMBAY,1.0,gram,130,7
+Siomay Kuah,BAWANG DAUN,1.0,gram,130,8
+Siomay Kuah,BAWANG PUTIH,1.0,gram,130,9
+Siomay Kuah,BUMBU KERING,5.0,gram,130,21
+Siomay Kuah,BUMBU MINYAK,5.0,gram,130,22
+Siomay Kuah,CENGKEH,1.0,gram,130,28
+Siomay Kuah,JAHE,1.0,gram,130,66
+Siomay Kuah,PAKCOY HIDROPONIK,10.0,gram,130,101
+Siomay Kuah,SAMBEL,10.0,ml,130,130
+Siomay Kuah,SELEDRI,1.0,gram,130,144
+Siomay Kuah,SIOMAY,1.0,pcs,130,146
+Siomay Kuah,TULANG BALUNG,1.0,gram,130,170
+Siomay Kuah,WIJEN,0.5,gram,130,175
+Sosis BP,MARGARIN,8.0,gram,123,86
+Sosis BP,MAYONAISE,5.0,gram,123,90
+Sosis BP,PARSLEY,1.0,gram,123,104
+Sosis BP,SAOS CABE,5.0,gram,123,133
+Sosis BP,SOSIS BP,1.0,pcs,123,149
+Sosis BP,WIJEN,0.5,gram,123,175
+Sosis Cheese,MARGARIN,8.0,gram,124,86
+Sosis Cheese,MAYONAISE,5.0,gram,124,90
+Sosis Cheese,PARSLEY,1.0,gram,124,104
+Sosis Cheese,SAOS CABE,5.0,gram,124,133
+Sosis Cheese,SOSIS CHEESE,1.0,pcs,124,150
+Sosis Cheese,WIJEN,0.5,gram,124,175
+Sosis Ori,MARGARIN,8.0,gram,122,86
+Sosis Ori,MAYONAISE,5.0,gram,122,90
+Sosis Ori,PARSLEY,1.0,gram,122,104
+Sosis Ori,SAOS CABE,5.0,gram,122,133
+Sosis Ori,SOSIS ISI 6,1.0,pcs,122,151
+Sosis Ori,WIJEN,0.5,gram,122,175
+Soyu Ramen Original,AO NORI,0.1,gram,100,4
+Soyu Ramen Original,BASO SALMON,2.0,gram,100,6
+Soyu Ramen Original,BAWANG BOMBAY,1.0,gram,100,7
+Soyu Ramen Original,BAWANG DAUN,1.0,gram,100,8
+Soyu Ramen Original,BAWANG PUTIH,1.0,gram,100,9
+Soyu Ramen Original,BUMBU KERING,10.0,gram,100,21
+Soyu Ramen Original,BUMBU MINYAK,10.0,gram,100,22
+Soyu Ramen Original,CABE BUBUK,0.1,gram,100,24
+Soyu Ramen Original,CENGKEH,1.0,gram,100,28
+Soyu Ramen Original,CHIKUWA,2.0,gram,100,31
+Soyu Ramen Original,CRAB STICK,2.0,gram,100,35
+Soyu Ramen Original,JAHE,1.0,gram,100,66
+Soyu Ramen Original,MIE,60.0,gram,100,93
+Soyu Ramen Original,PAKCOY HIDROPONIK,20.0,gram,100,101
+Soyu Ramen Original,SAMBEL,15.0,ml,100,130
+Soyu Ramen Original,SELEDRI,1.0,gram,100,144
+Soyu Ramen Original,SOYU,20.0,ml,100,153
+Soyu Ramen Original,TELUR,0.5,pcs,100,164
+Soyu Ramen Original,TULANG BALUNG,1.0,gram,100,170
+Soyu Ramen Original,WIJEN,0.1,gram,100,175
+Soyu Ramen Original,WORTEL,10.0,gram,100,176
+Strawberry Freeze,BOBBA STRAWBERRY,30.0,gram,77,15
+Strawberry Freeze,ES BATU,100.0,gram,77,51
+Strawberry Freeze,GULA PASIR,50.0,gram,77,57
+Strawberry Freeze,MARJAN STRAWBERRY,25.0,ml,77,88
+Strawberry Freeze,PEWARNA MERAH,1.0,ml,77,110
+Strawberry Freeze,SEDOTAN HITAM BESAR,1.0,pcs,77,141
+Strawberry Freeze,STRAWBERRY BUAH,1.0,pcs,77,156
+Strawberry Kult,AIR GALON,100.0,ml,89,1
+Strawberry Kult,DAUN MINT,5.0,gram,89,44
+Strawberry Kult,ES BATU,150.0,gram,89,51
+Strawberry Kult,GULA PASIR,50.0,gram,89,57
+Strawberry Kult,LEMON BUAH,10.0,gram,89,83
+Strawberry Kult,MARJAN STRAWBERRY,30.0,ml,89,88
+Strawberry Kult,SEDOTAN HITAM BESAR,1.0,pcs,89,141
+Strawberry Kult,YAKULT,1.0,pcs,89,177
+Strawberry Mint Tea,AIR GALON,100.0,ml,91,1
+Strawberry Mint Tea,DAUN MINT,10.0,gram,91,44
+Strawberry Mint Tea,ES BATU,150.0,gram,91,51
+Strawberry Mint Tea,GULA PASIR,50.0,gram,91,57
+Strawberry Mint Tea,LEMON BUAH,10.0,gram,91,83
+Strawberry Mint Tea,MARJAN STRAWBERRY,30.0,ml,91,88
+Strawberry Mint Tea,SANQUIK LEMON,10.0,ml,91,131
+Strawberry Mint Tea,SEDOTAN HITAM BESAR,1.0,pcs,91,141
+Strawberry Mint Tea,STRAWBERRY BUAH,1.0,pcs,91,156
+Strawberry Mint Tea,TEH TUBRUK GOALPARA,5.0,gram,91,163
+Strawberry Mojito,DAUN MINT,10.0,gram,73,44
+Strawberry Mojito,ES BATU,100.0,gram,73,51
+Strawberry Mojito,MARJAN STRAWBERRY,30.0,ml,73,88
+Strawberry Mojito,SANQUIK LEMON,20.0,ml,73,131
+Strawberry Mojito,SEDOTAN HITAM BESAR,1.0,pcs,73,141
+Strawberry Mojito,SPRITE,200.0,ml,73,154
+Strawberry Mojito,STRAWBERRY BUAH,1.0,pcs,73,156
+Strawberry Smoothies,AIR GALON,150.0,ml,94,1
+Strawberry Smoothies,ES BATU,100.0,gram,94,51
+Strawberry Smoothies,MARJAN STRAWBERRY,30.0,ml,94,88
+Strawberry Smoothies,SEDOTAN HITAM BESAR,1.0,pcs,94,141
+Strawberry Smoothies,VANILLA,25.0,gram,94,172
+Strawberry Smoothies,YOGHURT,50.0,ml,94,178
+Sushi Hanamera,AO NORI,0.5,gram,113,4
+Sushi Hanamera,BERAS,125.0,gram,113,10
+Sushi Hanamera,CHICKEN KATSU,30.0,gram,113,30
+Sushi Hanamera,CUKA BERAS,5.0,ml,113,37
+Sushi Hanamera,KEJU CHEDDAR,10.0,gram,113,73
+Sushi Hanamera,MENTIMUN,15.0,gram,113,91
+Sushi Hanamera,NORI LEMBAR,1.0,pcs,113,98
+Sushi Hanamera,ROYCO AYAM,5.0,gram,113,127
+Sushi Hanamera,SOYU,30.0,ml,113,153
+Sushi Hanamera,THOUSAND ISLAND,10.0,gram,113,168
+Sushi Hanamera,WASABI,10.0,gram,113,174
+Sushi Hanamera,WIJEN,0.5,gram,113,175
+Sushi Hanamera,WORTEL,10.0,gram,113,176
+Sushi Kanimaki,AO NORI,0.5,gram,112,4
+Sushi Kanimaki,BERAS,125.0,gram,112,10
+Sushi Kanimaki,CRAB STICK,32.0,gram,112,35
+Sushi Kanimaki,CUKA BERAS,5.0,ml,112,37
+Sushi Kanimaki,KEJU CHEDDAR,10.0,gram,112,73
+Sushi Kanimaki,MENTIMUN,15.0,gram,112,91
+Sushi Kanimaki,NORI LEMBAR,1.0,pcs,112,98
+Sushi Kanimaki,ROYCO AYAM,5.0,gram,112,127
+Sushi Kanimaki,SOYU,30.0,ml,112,153
+Sushi Kanimaki,THOUSAND ISLAND,10.0,gram,112,168
+Sushi Kanimaki,WASABI,10.0,gram,112,174
+Sushi Kanimaki,WIJEN,0.5,gram,112,175
+Sushi Kanimaki,WORTEL,10.0,gram,112,176
+Sweet Takoyaki,AIR GALON,62.5,ml,15,1
+Sweet Takoyaki,DAUN MINT,2.5,gram,15,44
+Sweet Takoyaki,ELMER COKELAT,7.5,gram,15,49
+Sweet Takoyaki,GULA TEPUNG,2.5,gram,15,58
+Sweet Takoyaki,KEJU CHEDDAR,7.5,gram,15,73
+Sweet Takoyaki,MINYAK GORENG,5.0,ml,15,95
+Sweet Takoyaki,SWEET TAKOYAKI,62.5,gram,15,159
+Sweet Takoyaki,TELUR,0.5,pcs,15,164
+Sweet Takoyaki Bubblegum,AIR GALON,62.5,ml,13,1
+Sweet Takoyaki Bubblegum,DAUN MINT,2.5,gram,13,44
+Sweet Takoyaki Bubblegum,ELMER BUBLE GUM,7.5,gram,13,47
+Sweet Takoyaki Bubblegum,GULA TEPUNG,2.5,gram,13,58
+Sweet Takoyaki Bubblegum,MINYAK GORENG,5.0,ml,13,95
+Sweet Takoyaki Bubblegum,SWEET TAKOYAKI,62.5,gram,13,159
+Sweet Takoyaki Bubblegum,TELUR,0.5,pcs,13,164
+Sweet Takoyaki Chocomaltine,AIR GALON,62.5,ml,11,1
+Sweet Takoyaki Chocomaltine,DAUN MINT,2.5,gram,11,44
+Sweet Takoyaki Chocomaltine,ELMER CHOCOMALTINE,7.5,gram,11,48
+Sweet Takoyaki Chocomaltine,GULA TEPUNG,2.5,gram,11,58
+Sweet Takoyaki Chocomaltine,MINYAK GORENG,5.0,ml,11,95
+Sweet Takoyaki Chocomaltine,SWEET TAKOYAKI,62.5,gram,11,159
+Sweet Takoyaki Chocomaltine,TELUR,0.5,pcs,11,164
+Sweet Takoyaki Coklat,AIR GALON,62.5,ml,12,1
+Sweet Takoyaki Coklat,DAUN MINT,2.5,gram,12,44
+Sweet Takoyaki Coklat,ELMER COKELAT,7.5,gram,12,49
+Sweet Takoyaki Coklat,GULA TEPUNG,2.5,gram,12,58
+Sweet Takoyaki Coklat,MINYAK GORENG,5.0,ml,12,95
+Sweet Takoyaki Coklat,SWEET TAKOYAKI,62.5,gram,12,159
+Sweet Takoyaki Coklat,TELUR,0.5,pcs,12,164
+Sweet Takoyaki Grape,AIR GALON,62.5,ml,14,1
+Sweet Takoyaki Grape,DAUN MINT,2.5,gram,14,44
+Sweet Takoyaki Grape,ELMER ANGGUR,7.5,gram,14,46
+Sweet Takoyaki Grape,GULA TEPUNG,2.5,gram,14,58
+Sweet Takoyaki Grape,MINYAK GORENG,5.0,ml,14,95
+Sweet Takoyaki Grape,SWEET TAKOYAKI,62.5,gram,14,159
+Sweet Takoyaki Grape,TELUR,0.5,pcs,14,164
+Sweet Takoyaki Greentea,AIR GALON,62.5,ml,10,1
+Sweet Takoyaki Greentea,DAUN MINT,2.5,gram,10,44
+Sweet Takoyaki Greentea,ELMER GREENTEA,7.5,gram,10,50
+Sweet Takoyaki Greentea,GULA TEPUNG,2.5,gram,10,58
+Sweet Takoyaki Greentea,MINYAK GORENG,5.0,ml,10,95
+Sweet Takoyaki Greentea,SWEET TAKOYAKI,62.5,gram,10,159
+Sweet Takoyaki Greentea,TELUR,0.5,pcs,10,164
+Tabom,CENGEK DOMBA,10.0,gram,129,27
+Tabom,MINYAK GORENG,50.0,ml,129,95
+Tabom,PARSLEY,1.0,gram,129,104
+Tabom,ROYCO AYAM,15.0,gram,129,127
+Tabom,SAGU TANI/ACI,100.0,gram,129,129
+Tabom,TAHU,2.0,pcs,129,160
+Takoyaki Isi 12,AIR GALON,185.714,ml,121,1
+Takoyaki Isi 12,AO NORI,1.2,gram,121,4
+Takoyaki Isi 12,BAWANG DAUN,14.286,gram,121,8
+Takoyaki Isi 12,CHIKUWA,62.286,gram,121,31
+Takoyaki Isi 12,KATSUOBUSHI,2.0,gram,121,71
+Takoyaki Isi 12,MARGARIN,1.429,gram,121,86
+Takoyaki Isi 12,MAYONAISE,12.0,gram,121,90
+Takoyaki Isi 12,POWDER TAKOYAKI,80.0,gram,121,118
+Takoyaki Isi 12,SAOS CABE,12.0,gram,121,133
+Takoyaki Isi 12,SAUS TAKOYAKI,12.0,ml,121,140
+Takoyaki Isi 12,TELUR,0.571,pcs,121,164
+Takoyaki Isi 12,WORTEL,14.286,gram,121,176
+Takoyaki Isi 6,AIR GALON,92.857,ml,119,1
+Takoyaki Isi 6,AO NORI,0.6,gram,119,4
+Takoyaki Isi 6,BAWANG DAUN,7.143,gram,119,8
+Takoyaki Isi 6,CHIKUWA,31.143,gram,119,31
+Takoyaki Isi 6,KATSUOBUSHI,1.0,gram,119,71
+Takoyaki Isi 6,MARGARIN,0.714,gram,119,86
+Takoyaki Isi 6,MAYONAISE,6.0,gram,119,90
+Takoyaki Isi 6,POWDER TAKOYAKI,40.0,gram,119,118
+Takoyaki Isi 6,SAOS CABE,6.0,gram,119,133
+Takoyaki Isi 6,SAUS TAKOYAKI,6.0,ml,119,140
+Takoyaki Isi 6,TELUR,0.286,pcs,119,164
+Takoyaki Isi 6,WORTEL,7.143,gram,119,176
+Takoyaki Isi 9,AIR GALON,139.286,ml,120,1
+Takoyaki Isi 9,AO NORI,0.9,gram,120,4
+Takoyaki Isi 9,BAWANG DAUN,10.714,gram,120,8
+Takoyaki Isi 9,CHIKUWA,46.714,gram,120,31
+Takoyaki Isi 9,KATSUOBUSHI,1.5,gram,120,71
+Takoyaki Isi 9,MARGARIN,1.071,gram,120,86
+Takoyaki Isi 9,MAYONAISE,9.0,gram,120,90
+Takoyaki Isi 9,POWDER TAKOYAKI,60.0,gram,120,118
+Takoyaki Isi 9,SAOS CABE,9.0,gram,120,133
+Takoyaki Isi 9,SAUS TAKOYAKI,9.0,ml,120,140
+Takoyaki Isi 9,TELUR,0.429,pcs,120,164
+Takoyaki Isi 9,WORTEL,10.714,gram,120,176
+Teh Tarik,AIR GALON,100.0,ml,62,1
+Teh Tarik,BLACK TEA,5.0,gram,62,12
+Teh Tarik,DAIRY CHARM,50.0,gram,62,42
+Teh Tarik,ES BATU,150.0,gram,62,51
+Teh Tarik,GULA PASIR,10.0,gram,62,57
+Teh Tarik,SEDOTAN HITAM BESAR,1.0,pcs,62,141
+Thai Tea,AIR GALON,100.0,ml,63,1
+Thai Tea,ES BATU,150.0,gram,63,51
+Thai Tea,FN,50.0,gram,63,52
+Thai Tea,GULA PASIR,50.0,gram,63,57
+Thai Tea,SEDOTAN HITAM BESAR,1.0,pcs,63,141
+Thai Tea,THAI TEA,10.0,gram,63,167
+Tokyo Chicken Burger,CHICKEN KATSU,40.0,gram,128,30
+Tokyo Chicken Burger,KATSUOBUSHI,3.0,gram,128,71
+Tokyo Chicken Burger,MARGARIN,15.0,gram,128,86
+Tokyo Chicken Burger,MAYONAISE,10.0,gram,128,90
+Tokyo Chicken Burger,MENTIMUN,10.0,gram,128,91
+Tokyo Chicken Burger,ROTI BURGER BLACK,1.0,pcs,128,124
+Tokyo Chicken Burger,SAOS CABE,5.0,gram,128,133
+Tokyo Chicken Burger,SAUS TAKOYAKI,5.0,ml,128,140
+Tokyo Chicken Burger,SELADA,10.0,gram,128,143
+Tokyo Chicken Burger,TOMAT,10.0,gram,128,169
+Tokyo Chicken Burger,WIJEN,0.5,gram,128,175
+Vanilla Blend,DIAMOND,100.0,ml,78,45
+Vanilla Blend,ES BATU,100.0,gram,78,51
+Vanilla Blend,SEDOTAN HITAM BESAR,1.0,pcs,78,141
+Vanilla Blend,VANILLA,50.0,gram,78,172
+Vanilla Ice Cream,DAUN MINT,5.0,gram,17,44
+Vanilla Ice Cream,ICE CREAM VANILA,50.0,ml,17,63

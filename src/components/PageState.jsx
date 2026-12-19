@@ -21,8 +21,8 @@ export function ambilPesan(error) {
   return pesanError(error)
 }
 
-export function PageTitle({ children, aksi, subjudul }) {
-  return <div className="page-title"><div className="page-heading"><h1>{children}</h1>{subjudul && <p>{subjudul}</p>}</div>{aksi}</div>
+export function PageTitle({ kanji, children, aksi }) {
+  return <div className="page-title"><div><span className="kanji">{kanji}</span><h1>{children}</h1></div>{aksi}</div>
 }
 
 export function StatusAksi({ status }) {
