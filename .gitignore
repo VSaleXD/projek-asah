@@ -9,9 +9,7 @@ lerna-debug.log*
 
 node_modules
 docs
-!docs/
-docs/**
-!docs/API.md
+patch
 _ref
 dist
 dist-ssr

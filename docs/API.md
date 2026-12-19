@@ -39,3 +39,36 @@ Header `x-kode-akses` wajib bila server memakai `KODE_AKSES`.
 - Bila prediksi belum ada, sistem tetap bekerja dengan aturan batas minimum.
 - Opsi lanjutan: tim DS menyediakan layanan model (FastAPI/Flask) dan backend memanggilnya. Kontraknya perlu didiskusikan
   terpisah; untuk MVP, pengiriman lewat `POST /prediksi` sudah cukup.
+
+## Kasir (POS)
+Kasir memakai master menu dan buku besar stok yang sama dengan rekap manual.
+Jalankan migrasi `0002_kasir.sql` sebelum mengaktifkan fitur.
+
+| Metode | Alamat | Fungsi |
+|---|---|---|
+| PATCH | `/menu/:id` | `{harga: 30000}` atau null untuk menghapus harga |
+| POST | `/kasir/transaksi` | Simpan pembayaran, struk, dan potong stok secara atomik |
+| GET | `/kasir/transaksi?tanggal=` | Maksimal 50 transaksi kasir terbaru pada tanggal (default hari ini, WIB) |
+| GET | `/kasir/transaksi/:id` | Detail struk sesuai snapshot saat penjualan |
+
+Contoh checkout tunai (ID UUID contoh, ganti dengan ID menu terdaftar dan UUID unik):
+```json
+{
+  "request_id": "5137bc8a-5cfb-4998-8ec5-73d1541c0121",
+  "metode_bayar": "tunai",
+  "jumlah_bayar": 100000,
+  "konfirmasi_tanpa_resep": false,
+  "items": [
+    {"menu_id": "bf64bc38-18c5-4e29-a43f-5e0e71eb5129", "qty": 2, "harga_satuan": 30000}
+  ]
+}
+```
+
+- `request_id`: UUID unik per pesanan. Retry payload persis sama mengembalikan struk lama (200), tanpa potong stok ulang. Checkout baru mengembalikan 201. ID sama dengan payload berbeda ditolak (409).
+- Backend memverifikasi harga yang ditampilkan terhadap harga master dan menghitung ulang total dari harga database. Harga berubah menghasilkan 409 `HARGA_BERUBAH`.
+- Untuk `qris` atau `debit`, jangan kirim `jumlah_bayar`. Pembayaran dicatat sebagai sudah diterima sesuai konfirmasi staf (bukan integrasi penyedia pembayaran).
+- Menu nonaktif, tidak ditemukan, atau harga null ditolak. Menu tanpa resep memerlukan `konfirmasi_tanpa_resep: true`, dan masuk peringatan dalam struk.
+- Respons `data` berisi `id`, `tanggal`, `dibuat_pada`, `metode_bayar`, `total_harga`, `jumlah_bayar`, `kembalian`, `items` (snapshot nama, harga, qty, subtotal, resep_tercatat), serta `menu_tanpa_resep` (nama).
+- Tanggal checkout dihitung backend di zona Asia/Jakarta; `sumber` penjualan = `kasir`, dan semua stok movement memakai referensi ID penjualan yang sama dengan penjualan item.
+- Stok estimasi dapat negatif sesuai mekanisme opname aplikasi yang sudah ada. Stok hanya dipotong saat pembayaran dicatat.
+- Jangan input kembali transaksi POS sebagai rekap penjualan manual; keduanya masuk riwayat stok dan ringkasan penjualan yang sama.

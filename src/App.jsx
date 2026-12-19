@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard.jsx'
 import Bahan from './pages/Bahan.jsx'
 import Menu from './pages/Menu.jsx'
 import Penjualan from './pages/Penjualan.jsx'
+import Kasir from './pages/Kasir.jsx'
 import Opname from './pages/Opname.jsx'
 import Belanja from './pages/Belanja.jsx'
 import Riwayat from './pages/Riwayat.jsx'
@@ -27,6 +28,7 @@ function RuteTerlindungi() {
           <Route path="/bahan" element={<Bahan />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/penjualan" element={<Penjualan />} />
+          <Route path="/kasir" element={<Kasir />} />
           <Route path="/opname" element={<Opname />} />
           <Route path="/belanja" element={<Belanja />} />
           <Route path="/riwayat" element={<Riwayat />} />

@@ -1,43 +1,20 @@
 import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { AppError } from "../http.js";
 
 const bulatkan = (n) => Math.round(n * 1000) / 1000;
 
 const URL_BASELINE = new URL("../../database/ds_seed/ds_burn_rate_baseline.json", import.meta.url);
-const PATH_BASELINE_DEFAULT = fileURLToPath(URL_BASELINE);
 let cacheBaseline = null;
-let pathBaselineCache = null;
 
 export const MODEL_VERSI_DS_DEFAULT = "ds-burnrate-v1";
 
-export function muatKamusBaselineDS(pathBaseline = process.env.DS_BASELINE_PATH || PATH_BASELINE_DEFAULT) {
-  const resolvedPath = path.resolve(pathBaseline);
-  if (!cacheBaseline || pathBaselineCache !== resolvedPath) {
-    if (!fs.existsSync(resolvedPath)) {
-      throw new AppError(
-        503,
-        "BASELINE_DS_TIDAK_TERSEDIA",
-        "File baseline Data Science tidak ditemukan. Atur DS_BASELINE_PATH ke lokasi file baseline yang disediakan tim Data Science.",
-      );
-    }
-
-    let mentah;
-    try {
-      mentah = JSON.parse(fs.readFileSync(resolvedPath, "utf8"));
-    } catch (error) {
-      if (error instanceof SyntaxError) {
-        throw new AppError(503, "BASELINE_DS_TIDAK_VALID", "File baseline Data Science bukan JSON yang valid.");
-      }
-      throw error;
-    }
+export function muatKamusBaselineDS() {
+  if (!cacheBaseline) {
+    const mentah = JSON.parse(fs.readFileSync(URL_BASELINE, "utf8"));
     const map = new Map();
     for (const item of mentah.profil_bahan ?? []) {
       map.set(String(item.nama).trim().toUpperCase(), item);
     }
     cacheBaseline = { modelVersi: mentah.model_versi ?? MODEL_VERSI_DS_DEFAULT, map };
-    pathBaselineCache = resolvedPath;
   }
   return cacheBaseline;
 }

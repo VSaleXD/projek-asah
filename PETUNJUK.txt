@@ -1,0 +1,13 @@
+STOK DAPUR — REVISI UI MODERN
+Basis: fitur-kasir-dari-ale (commit dc28dd4).
+Isi: 14 file frontend lengkap dengan path asli, bukan patch.
+Ekstrak folder src/ ke root repo dan ganti file yang sudah ada.
+Jika versi UI Jepang sebelumnya sudah dipasang, Penjualan.jsx dan Riwayat.jsx
+sudah identik dengan revisi sebelumnya. Kedua file disertakan agar paket bisa
+dipasang langsung di branch fitur kasir yang asli.
+Tidak ada perubahan backend, package.json, maupun dependency baru.
+Jalankan npm run dev di root dan di backend/ dengan konfigurasi yang sudah ada.
+Grafik membaca /penjualan/ringkasan?tanggal=YYYY-MM-DD (WIB) per hari.
+Periode bulanan mengelompokkan tanggal dalam interval 7 hari dari awal bulan.
+Porsi dan pencatatan adalah data asli; pengeluaran tidak tersedia dalam API ini.
+Status cek stok tidak dianggap selesai jika tidak dapat dibuktikan dari daftar belanja.
