@@ -68,40 +68,15 @@ export default function Dashboard() {
     return () => controller.abort()
   }, [data, dates, chartKey])
 
-  if (error) return <Galat pesan={error} onUlang={() => { setError(''); setData(null); setRevisi((n) => n + 1) }}/>
-  if (!data) return <Memuat/>
-  const stats = ringkasStok(data.bahan)
-  const perlu = stats.aktif.filter((b) => statusStok(b) !== 'aman')
-    .sort((a, b) => Number(statusStok(a) !== 'habis') - Number(statusStok(b) !== 'habis'))
-  const belum = data.belanja.filter((b) => !b.sudah_dibeli)
-  const kata = cari.trim().toLocaleLowerCase('id-ID')
-  const cocok = (b) => b.nama.toLocaleLowerCase('id-ID').includes(kata)
-  const bahanTampil = perlu.filter(cocok)
-  const belanjaTampil = belum.filter(cocok)
-  const selisih = data.yesterday ? data.today.porsi - data.yesterday.porsi : null
-  const delta = selisih === null ? null : selisih === 0 ? 'Sama dengan kemarin' : (selisih > 0 ? '+' : '−') + angka(Math.abs(selisih)) + ' porsi dari kemarin'
-  const cekTercatat = data.belanja.some((b) => String(b.tanggal_cek).slice(0, 10) === hari)
-  const range = dates.length === 1 ? formatTanggal(hari, { day: 'numeric', month: 'long', year: 'numeric' }) : formatTanggal(dates[0]) + ' – ' + formatTanggal(hari, { day: 'numeric', month: 'short', year: 'numeric' })
-  const chartReady = chartState.key === chartKey
-
-  return <section className="overview-page">
-    <header className="overview-header">
-      <div className="page-heading"><h1>Dashboard</h1></div>
-      <div className="overview-actions">
-        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan di dashboard" placeholder="Cari bahan…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
-        <label className="period-field"><UiIcon name="calendar" size={17}/><select aria-label="Periode grafik penjualan" value={periode} onChange={(e) => { setPeriode(e.target.value); setChartRetry((n) => n + 1) }}><option value="hari">Hari ini</option><option value="minggu">Minggu ini</option><option value="bulan">Bulan ini</option></select></label>
-        <Link className="button cashier-action" to="/kasir"><UiIcon name="cashier" size={18}/> Buka kasir</Link>
-      </div>
-    </header>
-    <div className="stats-grid">
-      <StatCard to="/penjualan" label="Penjualan hari ini" value={angka(data.today.porsi)} unit="porsi" note={angka(data.today.transaksi) + ' transaksi / rekap'} dateNote={delta} icon="chart" primary/>
-      <StatCard to="/bahan" label="Stok menipis" value={angka(stats.menipis + stats.habis)} unit="bahan" note={stats.habis ? angka(stats.habis) + ' bahan habis' : (stats.menipis ? 'Perlu diperiksa' : 'Semua stok aman')} icon="box" tone="gold"/>
-      <StatCard to="/belanja" label="Belanja belum selesai" value={angka(belum.length)} unit="item" note={belum.length ? 'Dari daftar belanja terakhir' : 'Tidak ada item tertunda'} icon="bag" tone="green"/>
-      <StatCard to="/opname" label="Cek stok malam" value={cekTercatat ? 'Tercatat' : 'Cek fisik'} note={cekTercatat ? 'Daftar belanja hari ini tersedia' : 'Status belum dapat dipastikan'} icon="check"/>
-    </div>
-    <div className="analytics-grid">
-      <SalesChart key={periode} rows={chartReady ? chartState.rows : []} periode={periode} range={range} loading={!chartReady} error={chartReady ? chartState.error : ''} retry={() => setChartRetry((n) => n + 1)}/>
-      <StockGauge stats={stats}/>
+  if (error) return <Galat pesan={error} onUlang={muat} />
+  if (!data || !ringkasan) return <Memuat />
+  return <section>
+    <div className="page-title"><div><h1>Dashboard</h1></div><Link className="button" to="/kasir">Buka kasir</Link></div>
+    <div className="dashboard-grid">
+      <Link className="summary-card" to="/penjualan"><span>Penjualan hari ini</span><strong>{ringkasan.porsi} porsi</strong><small>{ringkasan.transaksi} transaksi</small></Link>
+      <Link className={`summary-card ${ringkasan.menipis.length ? 'warning' : ''}`} to="/bahan"><span>Stok menipis</span><strong>{ringkasan.menipis.length} bahan</strong><small>{ringkasan.menipis.length ? 'Perlu diperiksa' : 'Semua aman'}</small></Link>
+      <Link className={`summary-card ${ringkasan.belumDibeli.length ? 'warning' : ''}`} to="/belanja"><span>Belanja belum selesai</span><strong>{ringkasan.belumDibeli.length} item</strong><small>{ringkasan.belumDibeli.length ? 'Buka daftar belanja' : 'Tidak ada yang tertunda'}</small></Link>
+      <Link className="summary-card" to="/opname"><span>Cek stok</span><strong>Stok malam</strong><small>Isi jumlah fisik bahan</small></Link>
     </div>
     <div className="operations-grid">
       <section className="card attention-card">
@@ -114,5 +89,6 @@ export default function Dashboard() {
         <Link className="text-link" to="/belanja">Lihat semua belanja <UiIcon name="arrow" size={17}/></Link>
       </section>
     </div>
+    <div className="quick-links"><h2>Menu utama</h2><Link to="/penjualan">Catat rekap penjualan</Link><Link to="/bahan">Kelola bahan</Link><Link to="/menu">Kelola menu & resep</Link><Link to="/opname">Simpan cek stok malam</Link><Link to="/riwayat">Lihat riwayat stok</Link></div>
   </section>
 }

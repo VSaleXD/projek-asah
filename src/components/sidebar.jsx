@@ -4,28 +4,9 @@ import logo from '../assets/Logo.jpg'
 import UiIcon from './UiIcon.jsx'
 
 const groups = [
-  {
-    title: '',
-    links: [['/', 'Dashboard', 'dashboard']],
-  },
-  {
-    title: 'Data utama',
-    links: [
-      ['/bahan', 'Bahan', 'box'],
-      ['/menu', 'Menu & resep', 'menu'],
-    ],
-  },
-  {
-    title: 'Operasional',
-    links: [
-      ['/kasir', 'Kasir', 'cashier'],
-      ['/penjualan', 'Rekap penjualan', 'chart'],
-      ['/opname', 'Cek stok', 'check'],
-      ['/belanja', 'Belanja', 'bag'],
-      ['/prediksi', 'Prediksi pemakaian', 'forecast'],
-      ['/riwayat', 'Riwayat', 'history'],
-    ],
-  },
+  { title: '', links: [['/', 'Dashboard']] },
+  { title: 'Database', links: [['/bahan', 'Bahan'], ['/menu', 'Menu & resep']] },
+  { title: 'Operasional', links: [['/kasir', 'Kasir'], ['/penjualan', 'Rekap penjualan'], ['/opname', 'Cek stok'], ['/belanja', 'Belanja'], ['/prediksi', 'Prediksi pemakaian'], ['/riwayat', 'Riwayat']] },
 ]
 
 export default function Sidebar() {
