@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
+import UiIcon from '../components/UiIcon.jsx'
+import StockBadge from '../components/StockBadge.jsx'
+import { ringkasStok, statusStok } from '../utils/stockStatus.js'
+import '../style/dashboard.css'
 
 const awal = { nama: '', satuan: '', kategori: '', stok_minimum: '', stok_target: '', ukuran_kemasan: '1' }
 const angka = (n) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 }).format(Number(n))
@@ -14,7 +18,9 @@ export default function Bahan() {
   const [filterStatus, setFilterStatus] = useState('semua')
   const [error, setError] = useState('')
   const [status, setStatus] = useState(null)
-  const muat = useCallback(() => {
+  const [cari, setCari] = useState('')
+  const [filterStatus, setFilterStatus] = useState('semua')
+  const muat = useCallback((force = false) => {
     setError('')
     api.get('/bahan').then((r) => setBahan(r.data.data)).catch((e) => setError(ambilPesan(e)))
   }, [])
@@ -50,8 +56,33 @@ export default function Bahan() {
   const bukaTambah = () => { setEditId(null); setForm(awal); setStatus(null); setFormTerbuka(true) }
   if (error) return <Galat pesan={error} onUlang={muat} />
   if (!bahan) return <Memuat />
-  return <section>
-    <PageTitle aksi={<button className="button" type="button" onClick={bukaTambah}>+ Tambah bahan</button>}>Bahan</PageTitle>
+  const stats = ringkasStok(bahan)
+  const keyword = cari.trim().toLocaleLowerCase('id-ID')
+  const tampil = bahan.filter((b) =>
+    (filterStatus === 'semua' || (b.aktif && statusStok(b) === filterStatus)) &&
+    (b.nama + ' ' + (b.kategori || '')).toLocaleLowerCase('id-ID').includes(keyword)
+  )
+  const cards = [
+    { label: 'Total bahan', value: stats.total, note: 'Seluruh bahan yang dipantau', icon: 'box', tone: 'stat-primary' },
+    { label: 'Stok aman', value: stats.aman, note: 'Stok mencukupi batas minimum', icon: 'tick', tone: 'stat-green' },
+    { label: 'Stok menipis', value: stats.menipis, note: 'Di bawah batas minimum', icon: 'alert', tone: 'stat-gold' },
+    { label: 'Stok habis', value: stats.habis, note: 'Jumlah stok nol atau kurang', icon: 'empty', tone: '' },
+  ]
+
+  return <section className="inventory-page">
+    <PageTitle aksi={
+      <div className="inventory-actions">
+        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan" placeholder="Cari nama atau kategori…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
+        <button className="button cashier-action" type="button" onClick={bukaTambah}><UiIcon name="plus" size={19}/> Tambah bahan</button>
+      </div>
+    }>Bahan</PageTitle>
+    <div className="stats-grid inventory-stats">
+      {cards.map((card) => <div className={'stat-card ' + card.tone} key={card.label}>
+        <div className="stat-top">{card.label}</div>
+        <div className="stat-main"><div><strong>{angka(card.value)}</strong><span className="stat-unit"> bahan</span></div><span className="stat-icon"><UiIcon name={card.icon} size={25}/></span></div>
+        <small>{card.note}</small>
+      </div>)}
+    </div>
     {formTerbuka && <form className="card form-card master-form" onSubmit={simpan}>
         <h2>{editId ? 'Edit bahan' : 'Tambah bahan'}</h2>
         {['nama', 'satuan', 'kategori'].map((name) => <label key={name}>{name[0].toUpperCase() + name.slice(1)}

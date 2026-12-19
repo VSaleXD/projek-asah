@@ -7,7 +7,10 @@ const r = Router();
 
 const buat = Joi.object({
   nama: Joi.string().trim().min(1).max(100).required(),
-  harga: Joi.number().min(0).allow(null),
+  harga: Joi.number().integer().min(0).max(999999999999).allow(null),
+});
+const ubahHarga = Joi.object({
+  harga: Joi.number().integer().min(0).max(999999999999).allow(null).required(),
 });
 const resepSkema = Joi.object({
   resep: Joi.array()
@@ -38,9 +41,15 @@ r.post("/", validate(buat), asyncHandler(async (req, res) => {
   res.status(201).json({ data: rows[0] });
 }));
 
+r.patch("/:id", validate(Joi.object({ id: Joi.string().uuid().required() }), "params"), validate(ubahHarga), asyncHandler(async (req, res) => {
+  const { rows: [menu] } = await query("update menu set harga = $1 where id = $2 returning *", [req.body.harga, req.params.id]);
+  if (!menu) throw new AppError(404, "TIDAK_DITEMUKAN", "Menu tidak ditemukan.");
+  res.json({ data: menu });
+}));
+
 r.put("/:id/resep", validate(resepSkema), asyncHandler(async (req, res) => {
   await tx(async (c) => {
-    const ada = await c.query("select 1 from menu where id = $1", [req.params.id]);
+    const ada = await c.query("select 1 from menu where id = $1 for update", [req.params.id]);
     if (!ada.rowCount) throw new AppError(404, "TIDAK_DITEMUKAN", "Menu tidak ditemukan.");
     await c.query("delete from resep where menu_id = $1", [req.params.id]);
     for (const { bahan_id, jumlah } of req.body.resep) {
