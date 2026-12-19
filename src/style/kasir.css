@@ -39,14 +39,17 @@
 .kasir-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 9px;
   margin-top: 16px;
   padding: 4px;
   max-height: 52vh;
   max-height: 52dvh;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
   scrollbar-color: #cdbb9d transparent;
 }
 .kasir-menu {

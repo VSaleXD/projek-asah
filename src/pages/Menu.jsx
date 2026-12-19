@@ -1,5 +1,3 @@
-import Pagination from '../components/Pagination.jsx'
-import usePagination from '../hooks/usePagination.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
@@ -107,7 +105,6 @@ export default function Menu() {
     return { total, ada, belum: total - ada }
   }, [menu])
   const visible = useMemo(() => filterMenu(menu, cari, filter), [menu, cari, filter])
-  const halaman = usePagination(visible)
   const busy = status?.type === 'memuat'
   const isAdding = mode === 'tambah'
   const selectedInResults = visible.some((m) => m.id === selectedId)
@@ -125,6 +122,19 @@ export default function Menu() {
     }
   }, [mobileDetail, selectedId, isAdding])
 
+  // Saat hasil penyimpanan memindahkan menu ke filter lain, tampilkan kembali
+  // baris yang aktif tanpa menggeser halaman atau panel detail di desktop.
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1050px)').matches || isAdding) return
+    const list = masterList.current
+    const active = list?.querySelector('[aria-pressed="true"]')
+    if (!active) return
+    const area = list.getBoundingClientRect()
+    const row = active.getBoundingClientRect()
+    if (row.top < area.top) list.scrollTop += row.top - area.top - 4
+    else if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom + 4
+  }, [menu, selectedId, filter, isAdding])
+
   function bolehPindah() {
     if (saving.current) return false
     return !dirty || window.confirm('Perubahan belum disimpan. Buang perubahan?')
@@ -136,11 +146,23 @@ export default function Menu() {
     setStatus(null)
   }
 
+  function resetListScroll() {
+    const list = masterList.current
+    if (!list) return
+    list.scrollTop = 0
+    if (window.matchMedia('(max-width: 1049px)').matches) {
+      const panel = list.closest('.menu-master')
+      const top = window.matchMedia('(max-width: 899px)').matches ? 76 : 16
+      if (panel && panel.getBoundingClientRect().top < top) {
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+    }
+  }
+
   function ubahFilter(value) {
     if (value === filter) return
     setFilter(value)
-    halaman.reset()
-    if (masterList.current) masterList.current.scrollTop = 0
+    resetListScroll()
     // Saat mengedit, biarkan panel detail tetap terbuka agar draft tidak hilang.
     if (mode === 'detail') {
       const hasil = filterMenu(menu, cari, value)
@@ -151,14 +173,12 @@ export default function Menu() {
 
   function ubahPencarian(value) {
     setCari(value)
-    halaman.reset()
-    if (masterList.current) masterList.current.scrollTop = 0
-  }
-
-  function halamanMenu(data, id, q, statusResep) {
-    const index = filterMenu(data || menu, q, statusResep).findIndex((m) => m.id === id)
-    halaman.goTo(index < 0 ? 1 : Math.floor(index / halaman.pageSize) + 1)
-    if (masterList.current) masterList.current.scrollTop = 0
+    resetListScroll()
+    if (mode === 'detail') {
+      const hasil = filterMenu(menu, value, filter)
+      setSelectedId((id) => hasil.some((m) => m.id === id) ? id : hasil[0]?.id ?? null)
+      setStatus(null)
+    }
   }
 
   function pilihMenu(id) {
@@ -241,9 +261,8 @@ export default function Menu() {
     simpan(
       () => api.post('/menu', { nama: form.nama, harga: form.harga ? Number(form.harga) : null }),
       'Menu berhasil disimpan.',
-      (result, data) => {
+      (result) => {
         setSelectedId(result.data.data.id)
-        halamanMenu(data, result.data.data.id, '', 'belum')
         setCari('')
         setFilter('belum')
         setForm(kosongMenu)
@@ -271,10 +290,9 @@ export default function Menu() {
     }
     simpan(() => api.put(`/menu/${selected.id}/resep`, {
       resep: rows.map((r) => ({ bahan_id: r.bahan_id, jumlah: Number(r.jumlah) })),
-    }), 'Resep tersimpan.', (_, data) => {
+    }), 'Resep tersimpan.', () => {
       const tujuan = rows.length ? 'ada' : 'belum'
       setFilter(tujuan)
-      halamanMenu(data, selected.id, cari, tujuan)
     })
   }
 
@@ -296,7 +314,7 @@ export default function Menu() {
     <div className={'menu-workspace' + (mobileDetail ? ' mobile-detail-open' : '')}>
       <section className="card menu-master" aria-label="Daftar menu">
         <div className="menu-master-header">
-          <div className="menu-master-heading"><h2>Daftar menu</h2><span className="menu-count">{counts.total} menu</span></div>
+          <div className="menu-master-heading"><h2>Daftar menu</h2><span className="menu-count" role="status">{cari.trim() ? `${visible.length} dari ${counts[filter]}` : counts[filter]} menu</span></div>
           <div className="menu-search">
             <UiIcon name="search" size={19}/>
             <input ref={searchInput} type="search" aria-label="Cari menu" placeholder="Cari nama menu…" value={cari} onChange={(e) => ubahPencarian(e.target.value)}/>
@@ -309,7 +327,6 @@ export default function Menu() {
               </button>
             )}
           </div>
-          <p className="menu-result-count" role="status">{visible.length} dari {counts[filter]} menu</p>
         </div>
 
         <div className="menu-list-scroll" ref={masterList}>
@@ -318,7 +335,7 @@ export default function Menu() {
             <p>{!counts.total ? 'Belum ada menu.' : !counts[filter] ? (filter === 'ada' ? 'Belum ada menu yang memiliki resep.' : 'Semua menu sudah memiliki resep.') : 'Tidak ada menu yang cocok.'}</p>
             {cari.trim() && counts[filter] > 0 && <button type="button" className="button secondary small-button" onClick={() => ubahPencarian('')}>Reset pencarian</button>}
           </div> : <ul className="menu-results">
-            {halaman.items.map((m) => {
+            {visible.map((m) => {
               const active = !isAdding && m.id === selectedId
               return <li key={m.id}>
                 <button type="button" className={'menu-result' + (active ? ' active' : '')}
@@ -330,7 +347,6 @@ export default function Menu() {
             })}
           </ul>}
         </div>
-        <Pagination pagination={halaman} label="Daftar menu dan resep" unit="menu" compact scrollRef={masterList} disabled={busy}/>
       </section>
 
       <section className="card menu-detail" aria-label="Detail menu">
@@ -366,8 +382,6 @@ export default function Menu() {
           </div>
 
           {!selectedInResults && <p className="menu-outside-filter">Menu terpilih tidak termasuk hasil filter saat ini.</p>}
-          {selectedInResults && !halaman.items.some((m) => m.id === selectedId) &&
-            <p className="menu-outside-filter">Menu terpilih berada di halaman {Math.floor(visible.findIndex((m) => m.id === selectedId) / halaman.pageSize) + 1}.</p>}
 
           {mode === 'harga' ? <div className="menu-detail-section">
             <h3>Edit harga</h3>
@@ -406,7 +420,7 @@ export default function Menu() {
               <span className="menu-empty-icon"><UiIcon name="menu" size={26}/></span>
               <p>Belum ada resep untuk menu ini.</p>
               <button type="button" className="button secondary" onClick={editResep}><UiIcon name="plus" size={17}/> Tambah resep</button>
-            </div> : <div className="menu-composition-table">
+            </div> : <div className="menu-composition-table" key={selected.id}>
               <table>
                 <thead><tr><th scope="col">Bahan</th><th scope="col">Jumlah</th><th scope="col">Satuan</th></tr></thead>
                 <tbody>{selected.resep.map((r, i) => <tr key={r.bahan_id ?? i}>

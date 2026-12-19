@@ -46,7 +46,6 @@ export default function Kasir() {
 
   const tampil = useMemo(() => (menu || []).filter((m) => m.nama.toLocaleLowerCase('id-ID').includes(pencarian.trim().toLocaleLowerCase('id-ID'))), [menu, pencarian])
   const katalogRef = useRef(null)
-  const halamanMenu = usePagination(tampil)
   const items = Object.entries(keranjang).map(([id, qty]) => ({ menu: menu?.find((m) => m.id === id), id, qty }))
   const total = items.reduce((n, i) => n + Number(i.menu?.harga ?? 0) * i.qty, 0)
   const porsi = items.reduce((n, i) => n + i.qty, 0)
@@ -56,6 +55,11 @@ export default function Kasir() {
   const tunaiValid = bayar !== null && Number.isSafeInteger(bayar) && bayar >= total && bayar <= 999999999999999
   const valid = items.length > 0 && items.length <= 100 && total <= 999999999999999 && !tidakTersedia
     && (!tanpaResep.length || konfirmasi) && (metode === 'tunai' ? tunaiValid : nonTunai)
+
+  function ubahPencarian(value) {
+    setPencarian(value)
+    if (katalogRef.current) katalogRef.current.scrollTop = 0
+  }
 
   function ubahQty(id, delta) {
     setKeranjang((prev) => {
@@ -142,10 +146,10 @@ export default function Kasir() {
         <StatusAksi status={status} />
       </div> : error ? <Galat pesan={error} onUlang={muat} /> : !menu ? <Memuat /> : <div className="kasir-layout">
         <div className="card kasir-katalog">
-          <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted">{menu.length} menu aktif</span></div><Link className="text-link" to="/menu">Kelola menu</Link></div>
-          <label>Cari menu<input type="search" value={pencarian} onChange={(e) => { setPencarian(e.target.value); halamanMenu.reset() }} placeholder="Cari nama makanan atau minuman..." /></label>
-          {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div ref={katalogRef} className="kasir-grid pagination-scroll-target">
-            {halamanMenu.items.map((m) => {
+          <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted" role="status">{pencarian.trim() ? `${tampil.length} dari ${menu.length} menu` : `${menu.length} menu aktif`}</span></div><Link className="text-link" to="/menu">Kelola menu</Link></div>
+          <label>Cari menu<input type="search" value={pencarian} onChange={(e) => ubahPencarian(e.target.value)} placeholder="Cari nama makanan atau minuman..." /></label>
+          {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div ref={katalogRef} className="kasir-grid">
+            {tampil.map((m) => {
               const tersedia = m.harga !== null && Number(m.harga) >= 0
               return <button className="kasir-menu" type="button" key={m.id} disabled={busy || !tersedia || keranjang[m.id] >= 999 || (!(m.id in keranjang) && items.length >= 100)} onClick={() => ubahQty(m.id, 1)}>
                 <span className="kasir-menu-name">{m.nama}</span>
@@ -154,7 +158,6 @@ export default function Kasir() {
               </button>
             })}
           </div>}
-          <Pagination pagination={halamanMenu} label="Katalog kasir" unit="menu" compact showSize scrollRef={katalogRef} disabled={busy}/>
         </div>
         <form className="card kasir-cart" onSubmit={simpan}>
           <div className="kasir-cart-heading"><div><h2>Pesanan</h2><span className="muted">{porsi} porsi · {items.length} menu</span></div><button className="kasir-text-button" type="button" disabled={!items.length || busy} onClick={() => { reset(); setStatus(null) }}>Kosongkan</button></div>
