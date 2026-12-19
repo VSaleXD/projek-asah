@@ -27,5 +27,5 @@ export function PageTitle({ children, aksi, subjudul }) {
 
 export function StatusAksi({ status }) {
   if (!status) return null
-  return <p className={`action-status ${status.type}`} role={status.type === 'gagal' ? 'alert' : 'status'}>{status.text}</p>
+  return <p className={`action-status ${status.type}`} role={status.type === 'gagal' || status.type === 'peringatan' ? 'alert' : 'status'}>{status.text}</p>
 }

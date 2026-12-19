@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
 import UiIcon from '../components/UiIcon.jsx'
@@ -14,6 +14,8 @@ export default function Bahan() {
   const [form, setForm] = useState(awal)
   const [editId, setEditId] = useState(null)
   const [formTerbuka, setFormTerbuka] = useState(false)
+  const [pencarian, setPencarian] = useState('')
+  const [filterStatus, setFilterStatus] = useState('semua')
   const [error, setError] = useState('')
   const [status, setStatus] = useState(null)
   const [cari, setCari] = useState('')
@@ -23,6 +25,14 @@ export default function Bahan() {
     api.get('/bahan').then((r) => setBahan(r.data.data)).catch((e) => setError(ambilPesan(e)))
   }, [])
   useEffect(() => { muat() }, [muat])
+  const bahanTampil = useMemo(() => {
+    const kataKunci = pencarian.trim().toLocaleLowerCase('id-ID')
+    return (bahan || []).filter((item) => {
+      const cocokNama = item.nama.toLocaleLowerCase('id-ID').includes(kataKunci)
+      const cocokStatus = filterStatus === 'semua' || item.status === filterStatus
+      return cocokNama && cocokStatus
+    })
+  }, [bahan, filterStatus, pencarian])
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
   const simpan = async (e) => {
     e.preventDefault(); setStatus({ type: 'memuat', text: 'Menyimpan bahan...' })
@@ -74,35 +84,13 @@ export default function Bahan() {
       </div>)}
     </div>
     {formTerbuka && <form className="card form-card master-form" onSubmit={simpan}>
-      <h2>{editId ? 'Edit bahan' : 'Tambah bahan'}</h2>
-      {['nama', 'satuan', 'kategori'].map((name) => <label key={name}>{name[0].toUpperCase() + name.slice(1)}
-        <input name={name} value={form[name]} onChange={ubah} required={name !== 'kategori'}/></label>)}
-      <div className="form-grid">{[...(editId ? [['stok', 'Stok saat ini']] : []), ['stok_minimum', 'Minimum'], ['stok_target', 'Target'], ['ukuran_kemasan', 'Ukuran kemasan']].map(([name, label]) => <label key={name}>{label}
-        <input name={name} type="number" inputMode="decimal" min="0" step="any" value={form[name]} onChange={ubah} required/></label>)}</div>
-      <div className="toolbar"><button className="button" type="submit">{editId ? 'Simpan perubahan' : 'Simpan bahan'}</button><button className="button secondary" type="button" onClick={batalEdit}>Batal</button></div>
-      <StatusAksi status={status}/>
-    </form>}
-    {!formTerbuka && <StatusAksi status={status}/>}
-    <div className="card master-list">
-      <div className="panel-heading"><div><h2>Daftar bahan</h2><p className="muted">Kelola stok, satuan, dan kebutuhan pembelian.</p></div></div>
-      <div className="inventory-toolbar">
-        <label>Status stok
-          <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
-            <option value="semua">Semua status</option><option value="aman">Aman</option><option value="menipis">Menipis</option><option value="habis">Habis</option>
-          </select>
-        </label>
-        <p className="muted">{tampil.length} dari {bahan.length} bahan</p>
-      </div>
-      {!!tampil.length && <p className="table-scroll-hint">Gulir tabel untuk melihat baris dan kolom lainnya.</p>}
-      {!tampil.length ? <Kosong>{bahan.length ? 'Tidak ada bahan yang cocok dengan pencarian.' : 'Belum ada bahan.'}</Kosong> :
-      <div className="table-wrap refined-table inventory-table" role="region" aria-label="Tabel daftar bahan" tabIndex={0}><table>
-        <thead><tr><th scope="col">Bahan</th><th scope="col">Stok saat ini</th><th scope="col">Minimum</th><th scope="col">Target</th><th scope="col">Kemasan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
-        <tbody>{tampil.map((b) => <tr key={b.id}>
-          <td><strong>{b.nama}</strong><small>{b.kategori || 'Tanpa kategori'}{!b.aktif ? ' · Nonaktif' : ''}</small></td>
-          <td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td>{angka(b.stok_target)} {b.satuan}</td><td>{angka(b.ukuran_kemasan)} {b.satuan}</td>
-          <td><StockBadge bahan={b}/></td><td><button className="button secondary small-button" type="button" onClick={() => mulaiEdit(b)}><UiIcon name="edit" size={15}/> Edit</button></td>
-        </tr>)}</tbody>
-      </table></div>}
-    </div>
+        <h2>{editId ? 'Edit bahan' : 'Tambah bahan'}</h2>
+        {['nama', 'satuan', 'kategori'].map((name) => <label key={name}>{name[0].toUpperCase() + name.slice(1)}
+          <input name={name} value={form[name]} onChange={ubah} required={name !== 'kategori'} /></label>)}
+        <div className="form-grid">{[...(editId ? [['stok', 'Stok saat ini']] : []), ['stok_minimum', 'Minimum'], ['stok_target', 'Target'], ['ukuran_kemasan', 'Ukuran kemasan']].map(([name, label]) => <label key={name}>{label}
+          <input name={name} type="number" inputMode="decimal" min="0" step="any" value={form[name]} onChange={ubah} required /></label>)}</div>
+        <div className="toolbar"><button className="button" type="submit">{editId ? 'Simpan perubahan' : 'Simpan bahan'}</button>{editId && <button className="button secondary" type="button" onClick={batalEdit}>Batal</button>}</div><StatusAksi status={status} />
+      </form>}
+    <div className="card table-wrap master-list"><h2>Daftar bahan</h2>{!bahan.length ? <Kosong>Belum ada bahan.</Kosong> : <><div className="bahan-filters"><label>Cari bahan<input type="search" value={pencarian} onChange={(e) => setPencarian(e.target.value)} placeholder="Ketik nama bahan" /></label><label>Filter status<select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}><option value="semua">Semua status</option><option value="menipis">Menipis</option><option value="aman">Aman</option></select></label><span className="muted">{bahanTampil.length} dari {bahan.length} bahan</span></div>{!bahanTampil.length ? <Kosong>Tidak ada bahan yang cocok dengan pencarian.</Kosong> : <table><thead><tr><th>Bahan</th><th>Stok saat ini</th><th>Minimum</th><th>Target</th><th>Kemasan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{bahanTampil.map((b) => <tr key={b.id}><td>{b.nama}<small className="muted">{b.kategori || 'Tanpa kategori'}</small></td><td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td>{angka(b.stok_target)} {b.satuan}</td><td>{angka(b.ukuran_kemasan)} {b.satuan}</td><td><span className={`chip ${b.status}`}>{b.status === 'menipis' ? '▲ Menipis' : '✓ Aman'}</span></td><td><button className="button secondary small-button" type="button" onClick={() => mulaiEdit(b)}>Edit</button></td></tr>)}</tbody></table>}</>}</div>
   </section>
 }

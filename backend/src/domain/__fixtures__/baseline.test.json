@@ -1,0 +1,12 @@
+{
+  "model_versi": "ds-burnrate-v1",
+  "profil_bahan": [
+    {
+      "nama": "BERAS",
+      "burn_rate_mean": 100,
+      "burn_rate_30d": 90,
+      "burn_rate_weekday": 80,
+      "burn_rate_weekend": 140
+    }
+  ]
+}
