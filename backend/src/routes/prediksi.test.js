@@ -1,5 +1,4 @@
 import express from "express";
-import { fileURLToPath } from "node:url";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { errorHandler } from "../http.js";
@@ -126,10 +125,6 @@ function buatTestApp() {
 describe("Endpoint API /api/v1/prediksi", () => {
   beforeEach(() => {
     mockRows.prediksi = [];
-    vi.stubEnv(
-      "DS_BASELINE_PATH",
-      fileURLToPath(new URL("../domain/__fixtures__/baseline.test.json", import.meta.url)),
-    );
   });
   afterEach(() => {
     vi.unstubAllGlobals();

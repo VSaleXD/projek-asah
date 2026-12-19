@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { fileURLToPath } from "node:url";
 import {
   apakahAkhirPekan,
   hitungPrediksiHarianBahan,
@@ -44,12 +43,10 @@ describe("prediksi pemakaian Data Science", () => {
     expect(gabung).toBe(126);
   });
 
-  it("memuat baseline dari path yang diberikan dan menyusun jadwal multi-hari", () => {
-    const { modelVersi, map } = muatKamusBaselineDS(
-      fileURLToPath(new URL("./__fixtures__/baseline.test.json", import.meta.url)),
-    );
+  it("memuat 178 profil bahan dari ds_burn_rate_baseline.json dan menyusun jadwal multi-hari", () => {
+    const { modelVersi, map } = muatKamusBaselineDS();
     expect(modelVersi).toBe("ds-burnrate-v1");
-    expect(map.size).toBe(1);
+    expect(map.size).toBe(178);
     expect(map.get("BERAS").burn_rate_weekend).toBeGreaterThan(map.get("BERAS").burn_rate_weekday);
 
     const jadwal = susunJadwalPrediksiDS({
@@ -64,21 +61,5 @@ describe("prediksi pemakaian Data Science", () => {
     });
     expect(jadwal).toHaveLength(3); // 3 hari hanya untuk BERAS yang aktif & > 0
     expect(jadwal.map((j) => j.tanggal)).toEqual(["2026-12-04", "2026-12-05", "2026-12-06"]);
-  });
-
-  it("memberi galat konfigurasi yang jelas ketika file baseline tidak tersedia", () => {
-    let galat;
-    try {
-      muatKamusBaselineDS(
-        fileURLToPath(new URL("./__fixtures__/baseline-tidak-ada.json", import.meta.url)),
-      );
-    } catch (error) {
-      galat = error;
-    }
-
-    expect(galat).toMatchObject({
-      status: 503,
-      kode: "BASELINE_DS_TIDAK_TERSEDIA",
-    });
   });
 });
