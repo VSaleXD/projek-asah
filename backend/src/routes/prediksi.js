@@ -11,11 +11,12 @@ import { AppError, asyncHandler, validate } from "../http.js";
 import { daftarBahanStok } from "../repo.js";
 import {
   ML_INGREDIENTS,
-  ML_PREDICTION_VERSION,
   requestForecast,
 } from "../services/forecast.js";
+import { registerInventoryInsight } from "./inventoryInsight.js";
 
 const r = Router();
+registerInventoryInsight(r, { Joi, query });
 const polaTanggal = Joi.string()
   .pattern(/^\d{4}-\d{2}-\d{2}$/)
   .message("Tanggal harus berformat YYYY-MM-DD");
@@ -66,9 +67,6 @@ const skemaGenerateML = Joi.object({
     .required(),
   is_store_closed: Joi.number().integer().valid(0, 1).required(),
   is_ramadan_period: Joi.number().integer().valid(0, 1).required(),
-  konfirmasi_histori_lengkap: Joi.boolean().valid(true).required(),
-  konfirmasi_resep_dan_satuan: Joi.boolean().valid(true).required(),
-  konfirmasi_tanpa_buffer: Joi.boolean().valid(true).required(),
 });
 
 async function muatPemetaanBahan(db) {
@@ -287,22 +285,6 @@ r.post("/generate-ml", validate(skemaGenerateML), asyncHandler(async (req, res) 
     is_ramadan_period,
   } = req.body;
   const mapping = await muatPemetaanBahan({ query });
-  const bahanIds = mapping.map((item) => item.bahan_id);
-
-  const { rows: tersimpan } = await query(
-    `select bahan_id, model_versi
-       from prediksi_pemakaian
-      where tanggal = $1::date and bahan_id = any($2::uuid[])`,
-    [prediction_date, bahanIds],
-  );
-  if (
-    tersimpan.length === ML_INGREDIENTS.length &&
-    tersimpan.every((item) => item.model_versi === ML_PREDICTION_VERSION)
-  ) {
-    return res.json({
-      data: { tanggal: prediction_date, model_versi: ML_PREDICTION_VERSION, diterima: tersimpan.length, digunakan_kembali: true },
-    });
-  }
 
   const history = await muatHistoriML({ query }, prediction_date, mapping);
   const forecast = await requestForecast(
@@ -317,7 +299,9 @@ r.post("/generate-ml", validate(skemaGenerateML), asyncHandler(async (req, res) 
 
   const disimpan = await tx(async (c) => {
     let jumlah = 0;
-    for (const item of forecast.data) {
+    // Gunakan urutan penguncian baris yang sama untuk permintaan bersamaan.
+    const prediksi = forecast.data.toSorted((a, b) => a.bahan_id.localeCompare(b.bahan_id));
+    for (const item of prediksi) {
       const result = await c.query(
         `insert into prediksi_pemakaian (tanggal, bahan_id, jumlah_prediksi, model_versi)
          values ($1, $2, $3, $4)

@@ -56,12 +56,6 @@ vi.mock("../db.js", () => {
         })),
       };
     }
-    if (teks.includes("select bahan_id, model_versi") && teks.includes("from prediksi_pemakaian")) {
-      const [tanggal, bahanIds] = params;
-      return {
-        rows: mockRows.prediksi.filter((item) => item.tanggal === tanggal && bahanIds.includes(item.bahan_id)),
-      };
-    }
     if (teks.includes("select id, nama") && teks.includes("from bahan")) {
       return { rows: mockRows.bahan };
     }
@@ -202,7 +196,7 @@ describe("Endpoint API /api/v1/prediksi", () => {
     expect(ringkasan.body.data.rekomendasi_belanja[0].alasan).toBe("prediksi_pemakaian");
   });
 
-  it("menghasilkan 17 prediksi Modal, menyimpannya, lalu memakai ulang hasil yang sama", async () => {
+  it("menghitung ulang dan memperbarui 17 prediksi Modal untuk tanggal yang sama tanpa duplikat", async () => {
     vi.stubEnv("ML_API_URL", "https://ml.example.test");
     vi.stubEnv("ML_MODAL_KEY", "test-key");
     vi.stubEnv("ML_MODAL_SECRET", "test-secret");
@@ -210,9 +204,6 @@ describe("Endpoint API /api/v1/prediksi", () => {
       prediction_date: "2026-12-10",
       is_store_closed: 0,
       is_ramadan_period: 0,
-      konfirmasi_histori_lengkap: true,
-      konfirmasi_resep_dan_satuan: true,
-      konfirmasi_tanpa_buffer: true,
     };
     const responseBody = {
       model_version: ML_MODEL_VERSION,
@@ -247,14 +238,30 @@ describe("Endpoint API /api/v1/prediksi", () => {
     expect(historyDates[0]).toBe("2026-11-12");
     expect(historyDates[historyDates.length - 1]).toBe("2026-12-09");
     expect(mockRows.prediksi).toHaveLength(17);
+    expect(mockRows.prediksi.map((item) => item.jumlah_prediksi)).toEqual(
+      ML_INGREDIENTS.map((_, index) => index + 10),
+    );
 
-    const cached = await request(app).post("/api/v1/prediksi/generate-ml").send(prediction);
-    expect(cached.status).toBe(200);
-    expect(cached.body.data.digunakan_kembali).toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const updatedBody = {
+      ...responseBody,
+      predictions: responseBody.predictions.map((item) => ({ ...item, predicted_usage: item.predicted_usage + 25 })),
+    };
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => updatedBody });
+    const ulang = await request(app)
+      .post("/api/v1/prediksi/generate-ml")
+      .send({ ...prediction, is_ramadan_period: 1 });
+
+    expect(ulang.status).toBe(201);
+    expect(ulang.body.data).toEqual(res.body.data);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).is_ramadan_period).toBe(1);
+    expect(mockRows.prediksi).toHaveLength(17);
+    expect(mockRows.prediksi.map((item) => item.jumlah_prediksi)).toEqual(
+      ML_INGREDIENTS.map((_, index) => index + 35),
+    );
   });
 
-  it("mensyaratkan konfirmasi kelengkapan histori sebelum meminta prediksi", async () => {
+  it("menolak tanggal target yang tidak valid sebelum meminta prediksi", async () => {
     vi.stubEnv("ML_API_URL", "https://ml.example.test");
     vi.stubEnv("ML_MODAL_KEY", "test-key");
     vi.stubEnv("ML_MODAL_SECRET", "test-secret");
@@ -264,12 +271,9 @@ describe("Endpoint API /api/v1/prediksi", () => {
     const res = await request(buatTestApp())
       .post("/api/v1/prediksi/generate-ml")
       .send({
-        prediction_date: "2026-12-10",
+        prediction_date: "2026-02-30",
         is_store_closed: 0,
         is_ramadan_period: 0,
-        konfirmasi_histori_lengkap: false,
-        konfirmasi_resep_dan_satuan: true,
-        konfirmasi_tanpa_buffer: true,
       });
 
     expect(res.status).toBe(400);
