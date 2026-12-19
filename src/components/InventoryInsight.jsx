@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import Pagination from './Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
 import { api } from '../api/client.js'
 import { ambilPesan, Kosong } from './PageState.jsx'
 
@@ -71,10 +73,10 @@ function PrioritasBahan({ item }) {
 }
 
 function HasilInsight({ hasil }) {
-  const [semua, setSemua] = useState(false)
   const { ringkasan, prioritas } = hasil
   const sumber = hasil.source === 'GENERATIVE_AI' ? 'Gemini' : 'Aturan persediaan'
-  const batas = 5
+  const listRef = useRef(null)
+  const halaman = usePagination(prioritas, { defaultSize: 5 })
 
   if (ringkasan.total_bahan === 0) {
     return <Kosong>Prediksi ML untuk besok belum tersedia. Buat prediksi ML untuk tanggal besok, lalu perbarui insight.</Kosong>
@@ -107,22 +109,13 @@ function HasilInsight({ hasil }) {
       {prioritas.length === 0 ? (
         <Kosong>Tidak ada bahan yang perlu diprioritaskan.</Kosong>
       ) : (
-        <ol className="shopping-list" aria-label="Prioritas bahan">
-          {(semua ? prioritas : prioritas.slice(0, batas)).map((item) => (
+        <ol ref={listRef} className="shopping-list pagination-scroll-target" aria-label="Prioritas bahan">
+          {halaman.items.map((item) => (
             <PrioritasBahan key={item.nama} item={item} />
           ))}
         </ol>
       )}
-      {prioritas.length > batas && (
-        <button
-          className="button secondary small-button"
-          type="button"
-          aria-expanded={semua}
-          onClick={() => setSemua(!semua)}
-        >
-          {semua ? 'Tampilkan lebih sedikit' : `Lihat semua ${prioritas.length} prioritas`}
-        </button>
-      )}
+      <Pagination pagination={halaman} label="Prioritas bahan" unit="bahan" compact scrollRef={listRef}/>
     </>
   )
 }

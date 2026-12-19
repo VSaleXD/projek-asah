@@ -1,3 +1,5 @@
+import Pagination from '../components/Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client.js'
@@ -43,6 +45,8 @@ export default function Kasir() {
   useEffect(() => { muat() }, [muat])
 
   const tampil = useMemo(() => (menu || []).filter((m) => m.nama.toLocaleLowerCase('id-ID').includes(pencarian.trim().toLocaleLowerCase('id-ID'))), [menu, pencarian])
+  const katalogRef = useRef(null)
+  const halamanMenu = usePagination(tampil)
   const items = Object.entries(keranjang).map(([id, qty]) => ({ menu: menu?.find((m) => m.id === id), id, qty }))
   const total = items.reduce((n, i) => n + Number(i.menu?.harga ?? 0) * i.qty, 0)
   const porsi = items.reduce((n, i) => n + i.qty, 0)
@@ -139,9 +143,9 @@ export default function Kasir() {
       </div> : error ? <Galat pesan={error} onUlang={muat} /> : !menu ? <Memuat /> : <div className="kasir-layout">
         <div className="card kasir-katalog">
           <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted">{menu.length} menu aktif</span></div><Link className="text-link" to="/menu">Kelola menu</Link></div>
-          <label>Cari menu<input type="search" value={pencarian} onChange={(e) => setPencarian(e.target.value)} placeholder="Cari nama makanan atau minuman..." /></label>
-          {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div className="kasir-grid">
-            {tampil.map((m) => {
+          <label>Cari menu<input type="search" value={pencarian} onChange={(e) => { setPencarian(e.target.value); halamanMenu.reset() }} placeholder="Cari nama makanan atau minuman..." /></label>
+          {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div ref={katalogRef} className="kasir-grid pagination-scroll-target">
+            {halamanMenu.items.map((m) => {
               const tersedia = m.harga !== null && Number(m.harga) >= 0
               return <button className="kasir-menu" type="button" key={m.id} disabled={busy || !tersedia || keranjang[m.id] >= 999 || (!(m.id in keranjang) && items.length >= 100)} onClick={() => ubahQty(m.id, 1)}>
                 <span className="kasir-menu-name">{m.nama}</span>
@@ -150,6 +154,7 @@ export default function Kasir() {
               </button>
             })}
           </div>}
+          <Pagination pagination={halamanMenu} label="Katalog kasir" unit="menu" compact showSize scrollRef={katalogRef} disabled={busy}/>
         </div>
         <form className="card kasir-cart" onSubmit={simpan}>
           <div className="kasir-cart-heading"><div><h2>Pesanan</h2><span className="muted">{porsi} porsi · {items.length} menu</span></div><button className="kasir-text-button" type="button" disabled={!items.length || busy} onClick={() => { reset(); setStatus(null) }}>Kosongkan</button></div>
@@ -183,6 +188,8 @@ function RiwayatKasir({ onStruk }) {
   const [memuatStruk, setMemuatStruk] = useState(null)
   const [status, setStatus] = useState(null)
   const [revisi, setRevisi] = useState(0)
+  const listRef = useRef(null)
+  const halaman = usePagination(data || [], { resetKey: tanggal })
   useEffect(() => {
     let aktif = true
     api.get('/kasir/transaksi', { params: { tanggal } }).then((r) => {
@@ -202,7 +209,8 @@ function RiwayatKasir({ onStruk }) {
   return <div className="card kasir-history">
     <div className="kasir-katalog-heading"><div><h2>Riwayat transaksi kasir</h2><span className="muted">Maksimal 50 transaksi terakhir pada tanggal yang dipilih.</span></div><button className="button secondary small-button" type="button" onClick={() => { setData(null); setError(''); setRevisi((n) => n + 1) }}>Muat ulang</button></div>
     <label className="kasir-date">Tanggal<input type="date" value={tanggal} onChange={(e) => { if (e.target.value) { setTanggal(e.target.value); setData(null); setError('') } }} /></label>
-    {error ? <Galat pesan={error} onUlang={() => { setError(''); setRevisi((n) => n + 1) }} /> : !data ? <Memuat /> : !data.length ? <Kosong>Belum ada transaksi kasir pada tanggal ini.</Kosong> : <div className="table-wrap"><table><thead><tr><th>Waktu (WIB)</th><th>Metode</th><th>Porsi</th><th>Total</th><th>Struk</th></tr></thead><tbody>{data.map((p) => <tr key={p.id}><td>{waktuStruk(p.dibuat_pada)}</td><td>{metodeLabel[p.metode_bayar]}</td><td>{p.total_porsi}</td><td>{rupiah(p.total_harga)}</td><td><button type="button" className="button secondary small-button" disabled={Boolean(memuatStruk)} onClick={() => buka(p.id)}>{memuatStruk === p.id ? 'Memuat...' : 'Lihat'}</button></td></tr>)}</tbody></table></div>}
+    {error ? <Galat pesan={error} onUlang={() => { setError(''); setRevisi((n) => n + 1) }} /> : !data ? <Memuat /> : !data.length ? <Kosong>Belum ada transaksi kasir pada tanggal ini.</Kosong> : <div ref={listRef} className="table-wrap pagination-scroll-target"><table><thead><tr><th>Waktu (WIB)</th><th>Metode</th><th>Porsi</th><th>Total</th><th>Struk</th></tr></thead><tbody>{halaman.items.map((p) => <tr key={p.id}><td>{waktuStruk(p.dibuat_pada)}</td><td>{metodeLabel[p.metode_bayar]}</td><td>{p.total_porsi}</td><td>{rupiah(p.total_harga)}</td><td><button type="button" className="button secondary small-button" disabled={Boolean(memuatStruk)} onClick={() => buka(p.id)}>{memuatStruk === p.id ? 'Memuat...' : 'Lihat'}</button></td></tr>)}</tbody></table></div>}
+    {!error && data && <Pagination pagination={halaman} label="Riwayat transaksi kasir" unit="transaksi" scrollRef={listRef}/>}
     <StatusAksi status={status} />
   </div>
 }
