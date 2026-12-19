@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import Pagination from '../components/Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
 import UiIcon from '../components/UiIcon.jsx'
@@ -44,14 +46,16 @@ export default function Bahan() {
   }
   const batalEdit = () => { setEditId(null); setForm(awal); setFormTerbuka(false); setStatus(null) }
   const bukaTambah = () => { setEditId(null); setForm(awal); setStatus(null); setFormTerbuka(true) }
-  if (error) return <Galat pesan={error} onUlang={muat} />
-  if (!bahan) return <Memuat />
-  const stats = ringkasStok(bahan)
   const keyword = cari.trim().toLocaleLowerCase('id-ID')
-  const tampil = bahan.filter((b) =>
+  const tampil = (bahan || []).filter((b) =>
     (filterStatus === 'semua' || (b.aktif && statusStok(b) === filterStatus)) &&
     (b.nama + ' ' + (b.kategori || '')).toLocaleLowerCase('id-ID').includes(keyword)
   )
+  const listRef = useRef(null)
+  const halaman = usePagination(tampil)
+  if (error) return <Galat pesan={error} onUlang={muat} />
+  if (!bahan) return <Memuat />
+  const stats = ringkasStok(bahan)
   const cards = [
     { label: 'Total bahan', value: stats.total, note: 'Seluruh bahan yang dipantau', icon: 'box', tone: 'stat-primary' },
     { label: 'Stok aman', value: stats.aman, note: 'Stok mencukupi batas minimum', icon: 'tick', tone: 'stat-green' },
@@ -62,7 +66,7 @@ export default function Bahan() {
   return <section className="inventory-page">
     <PageTitle aksi={
       <div className="inventory-actions">
-        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan" placeholder="Cari nama atau kategori…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
+        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan" placeholder="Cari nama atau kategori…" value={cari} onChange={(e) => { setCari(e.target.value); halaman.reset() }}/></label>
         <button className="button cashier-action" type="button" onClick={bukaTambah}><UiIcon name="plus" size={19}/> Tambah bahan</button>
       </div>
     }>Bahan</PageTitle>
@@ -87,7 +91,7 @@ export default function Bahan() {
       <div className="panel-heading"><div><h2>Daftar bahan</h2><p className="muted">Kelola stok, satuan, dan kebutuhan pembelian.</p></div></div>
       <div className="inventory-toolbar">
         <label>Status stok
-          <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+          <select value={filterStatus} onChange={(e) => { setFilterStatus(e.target.value); halaman.reset() }}>
             <option value="semua">Semua status</option><option value="aman">Aman</option><option value="menipis">Menipis</option><option value="habis">Habis</option>
           </select>
         </label>
@@ -95,14 +99,15 @@ export default function Bahan() {
       </div>
       {!!tampil.length && <p className="table-scroll-hint">Gulir tabel untuk melihat baris dan kolom lainnya.</p>}
       {!tampil.length ? <Kosong>{bahan.length ? 'Tidak ada bahan yang cocok dengan pencarian.' : 'Belum ada bahan.'}</Kosong> :
-      <div className="table-wrap refined-table inventory-table" role="region" aria-label="Tabel daftar bahan" tabIndex={0}><table>
+      <div ref={listRef} className="table-wrap refined-table inventory-table pagination-scroll-target" role="region" aria-label="Tabel daftar bahan" tabIndex={0}><table>
         <thead><tr><th scope="col">Bahan</th><th scope="col">Stok saat ini</th><th scope="col">Minimum</th><th scope="col">Target</th><th scope="col">Kemasan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
-        <tbody>{tampil.map((b) => <tr key={b.id}>
+        <tbody>{halaman.items.map((b) => <tr key={b.id}>
           <td><strong>{b.nama}</strong><small>{b.kategori || 'Tanpa kategori'}{!b.aktif ? ' · Nonaktif' : ''}</small></td>
           <td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td>{angka(b.stok_target)} {b.satuan}</td><td>{angka(b.ukuran_kemasan)} {b.satuan}</td>
           <td><StockBadge bahan={b}/></td><td><button className="button secondary small-button" type="button" onClick={() => mulaiEdit(b)}><UiIcon name="edit" size={15}/> Edit</button></td>
         </tr>)}</tbody>
       </table></div>}
+      <Pagination pagination={halaman} label="Daftar bahan" unit="bahan" scrollRef={listRef}/>
     </div>
   </section>
 }

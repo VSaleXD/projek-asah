@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import Pagination from '../components/Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, pesanError } from '../api/client.js'
 import { Galat, Kosong, Memuat } from '../components/PageState.jsx'
@@ -68,16 +70,20 @@ export default function Dashboard() {
     return () => controller.abort()
   }, [data, dates, chartKey])
 
-  if (error) return <Galat pesan={error} onUlang={() => { setError(''); setData(null); setRevisi((n) => n + 1) }}/>
-  if (!data) return <Memuat/>
-  const stats = ringkasStok(data.bahan)
+  const stats = ringkasStok(data?.bahan || [])
   const perlu = stats.aktif.filter((b) => statusStok(b) !== 'aman')
     .sort((a, b) => Number(statusStok(a) !== 'habis') - Number(statusStok(b) !== 'habis'))
-  const belum = data.belanja.filter((b) => !b.sudah_dibeli)
+  const belum = (data?.belanja || []).filter((b) => !b.sudah_dibeli)
   const kata = cari.trim().toLocaleLowerCase('id-ID')
   const cocok = (b) => b.nama.toLocaleLowerCase('id-ID').includes(kata)
   const bahanTampil = perlu.filter(cocok)
   const belanjaTampil = belum.filter(cocok)
+  const bahanRef = useRef(null)
+  const belanjaRef = useRef(null)
+  const halamanBahan = usePagination(bahanTampil, { defaultSize: 8 })
+  const halamanBelanja = usePagination(belanjaTampil, { defaultSize: 5 })
+  if (error) return <Galat pesan={error} onUlang={() => { setError(''); setData(null); setRevisi((n) => n + 1) }}/>
+  if (!data) return <Memuat/>
   const selisih = data.yesterday ? data.today.porsi - data.yesterday.porsi : null
   const delta = selisih === null ? null : selisih === 0 ? 'Sama dengan kemarin' : (selisih > 0 ? '+' : '−') + angka(Math.abs(selisih)) + ' porsi dari kemarin'
   const cekTercatat = data.belanja.some((b) => String(b.tanggal_cek).slice(0, 10) === hari)
@@ -88,7 +94,7 @@ export default function Dashboard() {
     <header className="overview-header">
       <div className="page-heading"><h1>Dashboard</h1></div>
       <div className="overview-actions">
-        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan di dashboard" placeholder="Cari bahan…" value={cari} onChange={(e) => setCari(e.target.value)}/></label>
+        <label className="search-field"><UiIcon name="search" size={18}/><input type="search" aria-label="Cari bahan di dashboard" placeholder="Cari bahan…" value={cari} onChange={(e) => { setCari(e.target.value); halamanBahan.reset(); halamanBelanja.reset() }}/></label>
         <label className="period-field"><UiIcon name="calendar" size={17}/><select aria-label="Periode grafik penjualan" value={periode} onChange={(e) => { setPeriode(e.target.value); setChartRetry((n) => n + 1) }}><option value="hari">Hari ini</option><option value="minggu">Minggu ini</option><option value="bulan">Bulan ini</option></select></label>
         <Link className="button cashier-action" to="/kasir"><UiIcon name="cashier" size={18}/> Buka kasir</Link>
       </div>
@@ -106,11 +112,13 @@ export default function Dashboard() {
     <div className="operations-grid">
       <section className="card attention-card">
         <div className="panel-heading"><div><h2>Bahan yang perlu diperhatikan</h2><p className="muted">{perlu.length} bahan di bawah batas atau habis</p></div><Link className="text-link" to="/bahan">Lihat semua <UiIcon name="arrow" size={17}/></Link></div>
-        {!bahanTampil.length ? <Kosong>{kata ? 'Tidak ada bahan yang cocok.' : 'Tidak ada bahan yang perlu diperhatikan.'}</Kosong> : <div className="table-wrap refined-table"><table><thead><tr><th>Bahan</th><th>Stok</th><th>Minimum</th><th>Status</th></tr></thead><tbody>{bahanTampil.slice(0, 8).map((b) => <tr key={b.id}><td><strong>{b.nama}</strong><small>{b.kategori || 'Tanpa kategori'}</small></td><td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td><StockBadge bahan={b}/></td></tr>)}</tbody></table></div>}
+        {!bahanTampil.length ? <Kosong>{kata ? 'Tidak ada bahan yang cocok.' : 'Tidak ada bahan yang perlu diperhatikan.'}</Kosong> : <div ref={bahanRef} className="table-wrap refined-table pagination-scroll-target"><table><thead><tr><th>Bahan</th><th>Stok</th><th>Minimum</th><th>Status</th></tr></thead><tbody>{halamanBahan.items.map((b) => <tr key={b.id}><td><strong>{b.nama}</strong><small>{b.kategori || 'Tanpa kategori'}</small></td><td>{angka(b.stok)} {b.satuan}</td><td>{angka(b.stok_minimum)} {b.satuan}</td><td><StockBadge bahan={b}/></td></tr>)}</tbody></table></div>}
+        <Pagination pagination={halamanBahan} label="Bahan yang perlu diperhatikan" unit="bahan" compact scrollRef={bahanRef}/>
       </section>
       <section className="card shopping-preview">
         <div className="panel-heading"><div><h2>Daftar belanja</h2><p className="muted">{belum.length} item belum selesai</p></div><span className="panel-icon"><UiIcon name="bag" size={21}/></span></div>
-        {!belanjaTampil.length ? <div className="shopping-empty"><span><UiIcon name="bag" size={28}/></span><p>{kata ? 'Tidak ada belanja yang cocok.' : 'Belum ada belanja yang tertunda.'}</p></div> : <ul className="dashboard-list">{belanjaTampil.slice(0, 5).map((b) => <li key={b.id}><span>{b.nama}</span><strong>{angka(b.jumlah_beli)} {b.satuan}</strong></li>)}</ul>}
+        {!belanjaTampil.length ? <div className="shopping-empty"><span><UiIcon name="bag" size={28}/></span><p>{kata ? 'Tidak ada belanja yang cocok.' : 'Belum ada belanja yang tertunda.'}</p></div> : <ul ref={belanjaRef} className="dashboard-list pagination-scroll-target">{halamanBelanja.items.map((b) => <li key={b.id}><span>{b.nama}</span><strong>{angka(b.jumlah_beli)} {b.satuan}</strong></li>)}</ul>}
+        <Pagination pagination={halamanBelanja} label="Ringkasan belanja" unit="item" compact scrollRef={belanjaRef}/>
         <Link className="text-link" to="/belanja">Lihat semua belanja <UiIcon name="arrow" size={17}/></Link>
       </section>
     </div>

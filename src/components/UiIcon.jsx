@@ -16,6 +16,8 @@ const paths = {
   plus: <path d="M12 5v14M5 12h14"/>,
   edit: <><path d="m15 5 4 4M4 20l4-1L20 7l-4-4L4 15l0 5Z"/></>,
   tick: <path d="m5 12 4 4L19 6"/>,
+  eye: <><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></>,
+  eyeOff: <><path d="M3 3l18 18M10.6 5.1c.5-.1.9-.1 1.4-.1 6.5 0 10 7 10 7a19 19 0 0 1-3.1 4.1M6.2 6.2A20 20 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.8-1.2M10 10a2.8 2.8 0 0 0 4 4"/></>,
 }
 export default function UiIcon({ name, className = '', size = 20 }) {
   return <svg className={'ui-icon ' + className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>

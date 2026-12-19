@@ -1,0 +1,49 @@
+.access-code-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.access-code-input {
+  position: relative;
+}
+
+.access-code-input input:not([type='checkbox']):not([type='radio']) {
+  min-height: 48px;
+  padding-right: 56px;
+}
+
+/* Hindari dua ikon mata pada browser yang memiliki tombol reveal bawaan. */
+.access-code-input input::-ms-reveal {
+  display: none;
+}
+
+.access-code-toggle {
+  position: absolute;
+  inset: 50% 2px auto auto;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  transition: background var(--ease), color var(--ease);
+}
+
+.access-code-toggle:hover {
+  background: var(--surface-muted);
+  color: var(--enji);
+}
+
+.access-code-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-code-toggle { transition: none; }
+}

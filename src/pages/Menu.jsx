@@ -122,6 +122,19 @@ export default function Menu() {
     }
   }, [mobileDetail, selectedId, isAdding])
 
+  // Saat hasil penyimpanan memindahkan menu ke filter lain, tampilkan kembali
+  // baris yang aktif tanpa menggeser halaman atau panel detail di desktop.
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1050px)').matches || isAdding) return
+    const list = masterList.current
+    const active = list?.querySelector('[aria-pressed="true"]')
+    if (!active) return
+    const area = list.getBoundingClientRect()
+    const row = active.getBoundingClientRect()
+    if (row.top < area.top) list.scrollTop += row.top - area.top - 4
+    else if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom + 4
+  }, [menu, selectedId, filter, isAdding])
+
   function bolehPindah() {
     if (saving.current) return false
     return !dirty || window.confirm('Perubahan belum disimpan. Buang perubahan?')
@@ -133,13 +146,36 @@ export default function Menu() {
     setStatus(null)
   }
 
+  function resetListScroll() {
+    const list = masterList.current
+    if (!list) return
+    list.scrollTop = 0
+    if (window.matchMedia('(max-width: 1049px)').matches) {
+      const panel = list.closest('.menu-master')
+      const top = window.matchMedia('(max-width: 899px)').matches ? 76 : 16
+      if (panel && panel.getBoundingClientRect().top < top) {
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+    }
+  }
+
   function ubahFilter(value) {
     if (value === filter) return
     setFilter(value)
-    if (masterList.current) masterList.current.scrollTop = 0
+    resetListScroll()
     // Saat mengedit, biarkan panel detail tetap terbuka agar draft tidak hilang.
     if (mode === 'detail') {
       const hasil = filterMenu(menu, cari, value)
+      setSelectedId((id) => hasil.some((m) => m.id === id) ? id : hasil[0]?.id ?? null)
+      setStatus(null)
+    }
+  }
+
+  function ubahPencarian(value) {
+    setCari(value)
+    resetListScroll()
+    if (mode === 'detail') {
+      const hasil = filterMenu(menu, value, filter)
       setSelectedId((id) => hasil.some((m) => m.id === id) ? id : hasil[0]?.id ?? null)
       setStatus(null)
     }
@@ -254,7 +290,10 @@ export default function Menu() {
     }
     simpan(() => api.put(`/menu/${selected.id}/resep`, {
       resep: rows.map((r) => ({ bahan_id: r.bahan_id, jumlah: Number(r.jumlah) })),
-    }), 'Resep tersimpan.', () => setFilter(rows.length ? 'ada' : 'belum'))
+    }), 'Resep tersimpan.', () => {
+      const tujuan = rows.length ? 'ada' : 'belum'
+      setFilter(tujuan)
+    })
   }
 
   function ubahRow(i, patch) {
@@ -266,7 +305,7 @@ export default function Menu() {
   if (!menu) return <Memuat/>
 
   return <section className={'menu-page' + (mobileDetail ? ' menu-page-detail-open' : '')}>
-    <PageTitle subjudul="Cari menu, kelola harga, dan perbarui komposisi resep dalam satu tampilan."
+    <PageTitle
       aksi={<button className="button menu-add-button" type="button" disabled={busy} onClick={bukaTambah}><UiIcon name="plus" size={19}/> Tambah menu</button>}>
       Menu &amp; Resep
     </PageTitle>
@@ -275,10 +314,10 @@ export default function Menu() {
     <div className={'menu-workspace' + (mobileDetail ? ' mobile-detail-open' : '')}>
       <section className="card menu-master" aria-label="Daftar menu">
         <div className="menu-master-header">
-          <div className="menu-master-heading"><h2>Daftar menu</h2><span className="menu-count">{counts.total} menu</span></div>
+          <div className="menu-master-heading"><h2>Daftar menu</h2><span className="menu-count" role="status">{cari.trim() ? `${visible.length} dari ${counts[filter]}` : counts[filter]} menu</span></div>
           <div className="menu-search">
             <UiIcon name="search" size={19}/>
-            <input ref={searchInput} type="search" aria-label="Cari menu" placeholder="Cari nama menu…" value={cari} onChange={(e) => setCari(e.target.value)}/>
+            <input ref={searchInput} type="search" aria-label="Cari menu" placeholder="Cari nama menu…" value={cari} onChange={(e) => ubahPencarian(e.target.value)}/>
           </div>
           <div className="menu-filter" role="group" aria-label="Filter status resep">
             {[['ada', 'Ada resep', counts.ada], ['belum', 'Belum ada resep', counts.belum]].map(([value, label, count]) =>
@@ -288,14 +327,13 @@ export default function Menu() {
               </button>
             )}
           </div>
-          <p className="menu-result-count" role="status">{visible.length} dari {counts[filter]} menu</p>
         </div>
 
         <div className="menu-list-scroll" ref={masterList}>
           {!visible.length ? <div className="menu-no-results">
             <UiIcon name="search" size={28}/>
             <p>{!counts.total ? 'Belum ada menu.' : !counts[filter] ? (filter === 'ada' ? 'Belum ada menu yang memiliki resep.' : 'Semua menu sudah memiliki resep.') : 'Tidak ada menu yang cocok.'}</p>
-            {cari.trim() && counts[filter] > 0 && <button type="button" className="button secondary small-button" onClick={() => setCari('')}>Reset pencarian</button>}
+            {cari.trim() && counts[filter] > 0 && <button type="button" className="button secondary small-button" onClick={() => ubahPencarian('')}>Reset pencarian</button>}
           </div> : <ul className="menu-results">
             {visible.map((m) => {
               const active = !isAdding && m.id === selectedId
@@ -382,7 +420,7 @@ export default function Menu() {
               <span className="menu-empty-icon"><UiIcon name="menu" size={26}/></span>
               <p>Belum ada resep untuk menu ini.</p>
               <button type="button" className="button secondary" onClick={editResep}><UiIcon name="plus" size={17}/> Tambah resep</button>
-            </div> : <div className="menu-composition-table">
+            </div> : <div className="menu-composition-table" key={selected.id}>
               <table>
                 <thead><tr><th scope="col">Bahan</th><th scope="col">Jumlah</th><th scope="col">Satuan</th></tr></thead>
                 <tbody>{selected.resep.map((r, i) => <tr key={r.bahan_id ?? i}>

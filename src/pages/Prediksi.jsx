@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import Pagination from '../components/Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client.js'
 import InventoryInsight from '../components/InventoryInsight.jsx'
 import { Galat, Kosong, Memuat, PageTitle, ambilPesan, StatusAksi } from '../components/PageState.jsx'
@@ -32,7 +34,10 @@ export default function Prediksi() {
 
   useEffect(() => { muat() }, [muat])
 
+  const listRef = useRef(null)
   const barisML = useMemo(() => (rows || []).filter((row) => row.model_versi === versiML), [rows])
+
+  const halaman = usePagination(barisML)
 
   const generate = async (event) => {
     event.preventDefault()
@@ -68,6 +73,7 @@ export default function Prediksi() {
           <label>
             Tanggal target
             <input type="date" required value={tanggal} onChange={(event) => {
+              halaman.reset()
               setRows(null)
               setError('')
               setStatus(null)
@@ -98,10 +104,10 @@ export default function Prediksi() {
         ) : (
           <>
             <p className="muted">Sumber model: {versiML} · {barisML.length} dari 17 bahan · satuan gram</p>
-            <div className="table-wrap">
+            <div ref={listRef} className="table-wrap pagination-scroll-target">
               <table>
                 <thead><tr><th>Bahan</th><th>Estimasi pemakaian</th><th>Tanggal</th></tr></thead>
-                <tbody>{barisML.map((row) => (
+                <tbody>{halaman.items.map((row) => (
                   <tr key={row.bahan_id}>
                     <td>{row.nama}</td>
                     <td>{angka(row.jumlah_prediksi)} {row.satuan}</td>
@@ -110,6 +116,7 @@ export default function Prediksi() {
                 ))}</tbody>
               </table>
             </div>
+            <Pagination pagination={halaman} label="Hasil prediksi" unit="bahan" scrollRef={listRef}/>
           </>
         )}
       </div>

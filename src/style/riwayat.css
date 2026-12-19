@@ -62,3 +62,13 @@
   .riwayat-table td { white-space: normal; overflow-wrap: anywhere; }
   .riwayat-scroll-hint { display: none; }
 }
+
+
+.riwayat-limit-note {
+  color: var(--muted);
+  border-top: 1px solid var(--garis);
+  margin: 14px 0 0;
+  padding-top: 12px;
+  font-size: .77rem;
+}
+@media print { .riwayat-limit-note { display: none; } }

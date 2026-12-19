@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import Pagination from '../components/Pagination.jsx'
+import usePagination from '../hooks/usePagination.js'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client.js'
 import { Galat, Kosong, Memuat, PageTitle, StatusAksi, ambilPesan } from '../components/PageState.jsx'
 
@@ -23,10 +25,21 @@ export default function Penjualan() {
     const kataKunci = pencarian.trim().toLocaleLowerCase('id-ID')
     return (menu || []).filter((m) => m.nama.toLocaleLowerCase('id-ID').includes(kataKunci))
   }, [menu, pencarian])
+  const listRef = useRef(null)
+  const halaman = usePagination(menuTampil)
   const jumlahMenuTerisi = items.filter((i) => Number(i.qty) > 0).length
 
   const simpan = async (e) => {
     e.preventDefault()
+    // Input pada halaman lain tidak lagi tersedia untuk validasi native form.
+    const tidakValid = items.find((i) => i.qty !== '' && (!Number.isSafeInteger(Number(i.qty)) || Number(i.qty) < 0))
+    if (tidakValid) {
+      const index = menu.findIndex((m) => m.id === tidakValid.menu_id)
+      setPencarian('')
+      halaman.goTo(Math.floor(index / halaman.pageSize) + 1)
+      setStatus({ type: 'gagal', text: 'Jumlah porsi harus berupa bilangan bulat, nol atau lebih.' })
+      return
+    }
     const pilih = items.filter((i) => Number(i.qty) > 0).map((i) => ({ ...i, qty: Number(i.qty) }))
     if (!pilih.length) {
       setStatus({ type: 'gagal', text: 'Isi jumlah porsi minimal satu menu.' })
@@ -68,13 +81,13 @@ export default function Penjualan() {
               <input
                 type="search"
                 value={pencarian}
-                onChange={(e) => setPencarian(e.target.value)}
+                onChange={(e) => { setPencarian(e.target.value); halaman.reset() }}
                 placeholder="Ketik nama menu"
               />
             </label>
             <p className="muted">Isi jumlah hanya untuk menu yang terjual. {jumlahMenuTerisi} menu dipilih.</p>
-            <div className="sales-list">
-              {menuTampil.map((itemMenu) => {
+            <div ref={listRef} className="sales-list pagination-scroll-target">
+              {halaman.items.map((itemMenu) => {
                 const index = items.findIndex((item) => item.menu_id === itemMenu.id)
                 const item = items[index]
                 return (
@@ -100,6 +113,8 @@ export default function Penjualan() {
                 )
               })}
             </div>
+            {!menuTampil.length && <Kosong>Tidak ada menu yang cocok.</Kosong>}
+            <Pagination pagination={halaman} label="Daftar menu penjualan" unit="menu" scrollRef={listRef}/>
           </>
         )}
         <button className="button" disabled={!jumlahMenuTerisi}>
