@@ -3,7 +3,7 @@ import { Router } from "express";
 import Joi from "joi";
 import { query, tx } from "../db.js";
 import { AppError, asyncHandler, validate } from "../http.js";
-import { pemakaianDariPenjualan } from "../domain/stok.js";
+import { daftarStokTidakCukup, pemakaianDariPenjualan } from "../domain/stok.js";
 
 const r = Router();
 const MAX_HARGA = 999999999999;
@@ -121,6 +121,37 @@ r.post("/transaksi", validate(checkout), asyncHandler(async (req, res) => {
     const { pemakaian, menuTanpaResep } = pemakaianDariPenjualan(items, resep);
     if (menuTanpaResep.length && !konfirmasi_tanpa_resep) {
       throw new AppError(422, "RESEP_BELUM_LENGKAP", "Ada menu belum memiliki resep. Konfirmasi sebelum melanjutkan.", menuTanpaResep);
+    }
+    if (pemakaian.length) {
+      const bahanIds = pemakaian.map((item) => item.bahan_id).sort();
+      const { rows: bahanTerkunci } = await c.query(
+        "select id from bahan where id = any($1::uuid[]) order by id for update",
+        [bahanIds],
+      );
+      if (bahanTerkunci.length !== bahanIds.length) {
+        throw new AppError(422, "ATURAN_DATA", "Resep merujuk bahan yang tidak tersedia.");
+      }
+      const { rows: stokBahan } = await c.query(
+        `select b.id, b.nama, b.satuan, coalesce(sum(s.jumlah), 0)::float8 as stok
+           from bahan b
+           left join stok_movement s on s.bahan_id = b.id
+          where b.id = any($1::uuid[])
+          group by b.id
+          order by b.id`,
+        [bahanIds],
+      );
+      const kekurangan = daftarStokTidakCukup(pemakaian, stokBahan);
+      if (kekurangan.length) {
+        const rincian = kekurangan
+          .map((item) => `${item.nama}: tersedia ${item.stok_tersedia} ${item.satuan}, dibutuhkan ${item.jumlah_dibutuhkan} ${item.satuan}`)
+          .join("; ");
+        throw new AppError(
+          409,
+          "STOK_TIDAK_CUKUP",
+          `Stok bahan tidak cukup untuk menyelesaikan pesanan. ${rincian}.`,
+          kekurangan,
+        );
+      }
     }
     const { rows: [p] } = await c.query(
       `insert into penjualan (tanggal, sumber, kasir_request_id, kasir_request_hash, metode_bayar, total_harga, jumlah_bayar)

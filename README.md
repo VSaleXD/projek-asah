@@ -105,6 +105,9 @@ Teknologi yang digunakan:
 
 Semua request frontend harus melalui `src/api/client.js`. Saat development,
 proxy Vite meneruskan `/api` ke `http://localhost:3000`.
+Di production, client memakai `https://api.alesplacecipoho.web.id/api/v1`
+secara bawaan; `VITE_API_URL` dapat digunakan untuk mengganti Base URL tanpa
+menaruh kredensial database di frontend.
 
 ## Struktur Penting
 

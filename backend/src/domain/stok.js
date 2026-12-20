@@ -36,6 +36,24 @@ export function pemakaianDariPenjualan(items, resep, bufferPct = 0) {
   };
 }
 
+export function daftarStokTidakCukup(pemakaian, bahan) {
+  const bahanById = new Map(bahan.map((item) => [item.id, item]));
+  return pemakaian.flatMap(({ bahan_id, jumlah }) => {
+    const item = bahanById.get(bahan_id);
+    if (!item) return [];
+    const stok = Number(item.stok);
+    if (stok + EPS >= jumlah) return [];
+    return [{
+      bahan_id,
+      nama: item.nama,
+      satuan: item.satuan,
+      stok_tersedia: stok,
+      jumlah_dibutuhkan: jumlah,
+      kekurangan: bulatkan(jumlah - stok),
+    }];
+  });
+}
+
 export function rekomendasiBelanja(daftar) {
   const hasil = [];
   for (const { bahan, stok, prediksi = 0 } of daftar) {

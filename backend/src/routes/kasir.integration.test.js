@@ -65,6 +65,38 @@ describe.skipIf(!url)("Kasir dengan database PostgreSQL", () => {
     expect(perubahan.body.error.kode).toBe("REQUEST_BERBEDA");
   });
 
+  it("menolak checkout saat stok resep tidak cukup tanpa menyimpan penjualan", async () => {
+    await pool.query(
+      "insert into stok_movement (bahan_id,tipe,jumlah,tanggal) values ($1,'koreksi',-9.8,current_date)",
+      [beras],
+    );
+    const response = await post(payload());
+    expect(response.status).toBe(409);
+    expect(response.body.error.kode).toBe("STOK_TIDAK_CUKUP");
+    expect(response.body.error.detail).toMatchObject([
+      { nama: "Beras", stok_tersedia: 0.2, jumlah_dibutuhkan: 0.4 },
+    ]);
+    expect(await jumlahTransaksi()).toBe(0);
+    expect(await stok()).toBe(0.2);
+  });
+
+  it("mencegah dua checkout berbeda menghabiskan stok bahan yang sama secara bersamaan", async () => {
+    await pool.query(
+      "insert into stok_movement (bahan_id,tipe,jumlah,tanggal) values ($1,'koreksi',-9.8,current_date)",
+      [beras],
+    );
+    const buatPesanan = () => ({
+      ...payload(),
+      request_id: randomUUID(),
+      items: [{ menu_id: ramen, harga_satuan: 30000, qty: 1 }],
+    });
+    const hasil = await Promise.all([post(buatPesanan()), post(buatPesanan())]);
+    expect(hasil.map((response) => response.status).sort()).toEqual([201, 409]);
+    expect(hasil.find((response) => response.status === 409).body.error.kode).toBe("STOK_TIDAK_CUKUP");
+    expect(await jumlahTransaksi()).toBe(1);
+    expect(await stok()).toBe(0);
+  });
+
   it("menolak pembayaran kurang, harga palsu, menu tanpa harga, dan item duplikat", async () => {
     const data = payload();
     expect((await post({ ...data, jumlah_bayar: 50000 })).status).toBe(422);

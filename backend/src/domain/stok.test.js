@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitungKemasan, pemakaianDariPenjualan, rekomendasiBelanja, statusStok } from "./stok.js";
+import { daftarStokTidakCukup, hitungKemasan, pemakaianDariPenjualan, rekomendasiBelanja, statusStok } from "./stok.js";
 
 const bahan = (o = {}) => ({
   id: "a", nama: "Beras", satuan: "kg",
@@ -43,6 +43,35 @@ describe("pemakaianDariPenjualan", () => {
     );
     expect(pemakaian.find((p) => p.bahan_id === "beras").jumlah).toBe(2.1);
     expect(pemakaian.find((p) => p.bahan_id === "ayam").jumlah).toBe(1.575);
+  });
+});
+
+describe("daftarStokTidakCukup", () => {
+  it("hanya menandai bahan yang stoknya lebih kecil dari pemakaian pesanan", () => {
+    expect(daftarStokTidakCukup(
+      [
+        { bahan_id: "beras", jumlah: 0.5 },
+        { bahan_id: "ayam", jumlah: 1 },
+      ],
+      [
+        { id: "beras", nama: "Beras", satuan: "kg", stok: 0.3 },
+        { id: "ayam", nama: "Ayam", satuan: "kg", stok: 1 },
+      ],
+    )).toEqual([{
+      bahan_id: "beras",
+      nama: "Beras",
+      satuan: "kg",
+      stok_tersedia: 0.3,
+      jumlah_dibutuhkan: 0.5,
+      kekurangan: 0.2,
+    }]);
+  });
+
+  it("menerima stok yang cukup tepat dan selisih floating point kecil", () => {
+    expect(daftarStokTidakCukup(
+      [{ bahan_id: "beras", jumlah: 0.3 }],
+      [{ id: "beras", nama: "Beras", satuan: "kg", stok: 0.3 - 1e-10 }],
+    )).toEqual([]);
   });
 });
 

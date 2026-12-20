@@ -18,6 +18,16 @@ const idBaru = () => {
   const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
   return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-')
 }
+async function ambilDataKasir() {
+  const [menuResponse, stokResponse] = await Promise.all([
+    api.get('/menu'),
+    api.get('/bahan'),
+  ])
+  return {
+    menu: menuResponse.data.data.filter((m) => m.aktif),
+    bahan: stokResponse.data.data,
+  }
+}
 function pendingTersimpan() {
   try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null') } catch { return null }
 }
@@ -25,6 +35,7 @@ function pendingTersimpan() {
 export default function Kasir() {
   const [tab, setTab] = useState('kasir')
   const [menu, setMenu] = useState(null)
+  const [stokBahan, setStokBahan] = useState(null)
   const [pencarian, setPencarian] = useState('')
   const [keranjang, setKeranjang] = useState({})
   const [metode, setMetode] = useState('tunai')
@@ -36,15 +47,48 @@ export default function Kasir() {
   const [struk, setStruk] = useState(null)
   const [status, setStatus] = useState(null)
   const [error, setError] = useState('')
+  const [stockError, setStockError] = useState('')
   const sedangKirim = useRef(false)
 
-  const muat = useCallback(() => api.get('/menu').then((r) => {
-    setMenu(r.data.data.filter((m) => m.aktif))
-    setError('')
-  }).catch((e) => setError(ambilPesan(e))), [])
-  useEffect(() => { muat() }, [muat])
+  const muat = useCallback(async ({ tenang = false } = {}) => {
+    try {
+      const data = await ambilDataKasir()
+      setMenu(data.menu)
+      setStokBahan(data.bahan)
+      setError('')
+      setStockError('')
+      return true
+    } catch (e) {
+      if (tenang) setStockError(ambilPesan(e))
+      else setError(ambilPesan(e))
+      return false
+    }
+  }, [])
+  useEffect(() => {
+    let aktif = true
+    ambilDataKasir().then((data) => {
+      if (aktif) {
+        setMenu(data.menu)
+        setStokBahan(data.bahan)
+      }
+    }).catch((e) => {
+      if (aktif) setError(ambilPesan(e))
+    })
+    return () => { aktif = false }
+  }, [])
 
   const tampil = useMemo(() => (menu || []).filter((m) => m.nama.toLocaleLowerCase('id-ID').includes(pencarian.trim().toLocaleLowerCase('id-ID'))), [menu, pencarian])
+  const stokPerBahan = useMemo(() => new Map((stokBahan || []).map((bahan) => [bahan.id, Number(bahan.stok)])), [stokBahan])
+  const porsiMaksPerMenu = useMemo(() => new Map((menu || []).map((item) => {
+    if (!item.resep.length) return [item.id, null]
+    const kapasitas = item.resep.map((bahan) => {
+      const stok = stokPerBahan.get(bahan.bahan_id)
+      const jumlah = Number(bahan.jumlah)
+      if (!Number.isFinite(stok) || !Number.isFinite(jumlah) || jumlah <= 0) return 0
+      return Math.floor((stok + 1e-9) / jumlah)
+    })
+    return [item.id, Math.max(0, Math.min(...kapasitas))]
+  })), [menu, stokPerBahan])
   const katalogRef = useRef(null)
   const items = Object.entries(keranjang).map(([id, qty]) => ({ menu: menu?.find((m) => m.id === id), id, qty }))
   const total = items.reduce((n, i) => n + Number(i.menu?.harga ?? 0) * i.qty, 0)
@@ -95,8 +139,12 @@ export default function Kasir() {
       sessionStorage.removeItem(PENDING_KEY)
       setPending(null)
       reset()
-      setStatus(null)
       setStruk(r.data.data)
+      const stokTerbarui = await muat({ tenang: true })
+      setStatus(stokTerbarui ? null : {
+        type: 'berhasil',
+        text: 'Transaksi berhasil, tetapi stok terbaru belum dapat dimuat. Coba muat ulang stok.',
+      })
     } catch (e) {
       const kode = e.response?.data?.error?.kode
       if ([400, 409, 422].includes(e.response?.status) && kode !== 'REQUEST_BERBEDA') {
@@ -108,7 +156,8 @@ export default function Kasir() {
         setUang(payload.jumlah_bayar === undefined ? '' : String(payload.jumlah_bayar))
         setKonfirmasi(false)
         setNonTunai(false)
-        if (['HARGA_BERUBAH', 'MENU_TIDAK_TERSEDIA', 'RESEP_BELUM_LENGKAP'].includes(kode)) muat()
+        if (['HARGA_BERUBAH', 'MENU_TIDAK_TERSEDIA', 'RESEP_BELUM_LENGKAP'].includes(kode)) muat({ tenang: true })
+        if (kode === 'STOK_TIDAK_CUKUP') await muat({ tenang: true })
         setStatus({ type: 'gagal', text: ambilPesan(e) })
       } else {
         setStatus({ type: 'gagal', text: `${ambilPesan(e)} Jika transaksi belum terkonfirmasi, coba kirim ulang pesanan yang sama.` })
@@ -146,14 +195,19 @@ export default function Kasir() {
         <StatusAksi status={status} />
       </div> : error ? <Galat pesan={error} onUlang={muat} /> : !menu ? <Memuat /> : <div className="kasir-layout">
         <div className="card kasir-katalog">
-          <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted" role="status">{pencarian.trim() ? `${tampil.length} dari ${menu.length} menu` : `${menu.length} menu aktif`}</span></div><Link className="text-link" to="/menu">Kelola menu</Link></div>
+          <div className="kasir-katalog-heading"><div><h2>Daftar menu</h2><span className="muted" role="status">{pencarian.trim() ? `${tampil.length} dari ${menu.length} menu` : `${menu.length} menu aktif`}</span></div><div className="kasir-katalog-actions"><button className="kasir-text-button" type="button" disabled={busy} onClick={() => muat({ tenang: true })}>Muat ulang stok</button><Link className="text-link" to="/menu">Kelola menu</Link></div></div>
+          {stockError && <p className="kasir-stock-error" role="alert">Stok terbaru belum dapat dimuat: {stockError}</p>}
           <label>Cari menu<input type="search" value={pencarian} onChange={(e) => ubahPencarian(e.target.value)} placeholder="Cari nama makanan atau minuman..." /></label>
           {!tampil.length ? <Kosong>{menu.length ? 'Menu tidak ditemukan.' : 'Belum ada menu aktif.'}</Kosong> : <div ref={katalogRef} className="kasir-grid">
             {tampil.map((m) => {
               const tersedia = m.harga !== null && Number(m.harga) >= 0
-              return <button className="kasir-menu" type="button" key={m.id} disabled={busy || !tersedia || keranjang[m.id] >= 999 || (!(m.id in keranjang) && items.length >= 100)} onClick={() => ubahQty(m.id, 1)}>
+              const porsiMaks = porsiMaksPerMenu.get(m.id)
+              const stokHabis = porsiMaks !== null && porsiMaks <= (keranjang[m.id] || 0)
+              return <button className="kasir-menu" type="button" key={m.id} disabled={busy || !tersedia || stokHabis || keranjang[m.id] >= 999 || (!(m.id in keranjang) && items.length >= 100)} onClick={() => ubahQty(m.id, 1)}>
                 <span className="kasir-menu-name">{m.nama}</span>
-                {!m.resep.length && <span className="kasir-warning">Belum ada resep</span>}
+                {porsiMaks === null
+                  ? <span className="kasir-warning">Tanpa resep · stok perlu diperbarui manual</span>
+                  : <span className={'kasir-stock-status' + (porsiMaks <= (keranjang[m.id] || 0) ? ' exhausted' : '')}>{porsiMaks > 0 ? `Maks. ${formatJumlah(porsiMaks)} porsi berdasarkan stok` : 'Stok bahan habis'}</span>}
                 <span className="kasir-menu-bottom"><strong>{tersedia ? rupiah(m.harga) : 'Harga belum diisi'}</strong><span className="kasir-plus" aria-hidden="true">{keranjang[m.id] || '+'}</span></span>
               </button>
             })}
@@ -162,7 +216,10 @@ export default function Kasir() {
         <form className="card kasir-cart" onSubmit={simpan}>
           <div className="kasir-cart-heading"><div><h2>Pesanan</h2><span className="muted">{porsi} porsi · {items.length} menu</span></div><button className="kasir-text-button" type="button" disabled={!items.length || busy} onClick={() => { reset(); setStatus(null) }}>Kosongkan</button></div>
           {!items.length ? <div className="kasir-empty"><strong>Keranjang masih kosong</strong><span>Pilih menu di daftar untuk membuat pesanan.</span></div> : <ul className="kasir-cart-list">
-            {items.map((i) => <li key={i.id}><div><strong>{i.menu?.nama || 'Menu tidak tersedia'}</strong><small>{i.menu?.harga == null ? 'Harga belum diisi' : rupiah(i.menu.harga)}</small></div><div className="kasir-line-end"><div className="kasir-qty"><button type="button" aria-label={`Kurangi ${i.menu?.nama || 'menu'}`} disabled={busy} onClick={() => ubahQty(i.id, -1)}>−</button><span>{i.qty}</span><button type="button" aria-label={`Tambah ${i.menu?.nama || 'menu'}`} disabled={busy || i.qty >= 999 || !i.menu} onClick={() => ubahQty(i.id, 1)}>+</button></div><strong>{rupiah((i.menu?.harga || 0) * i.qty)}</strong></div></li>)}
+            {items.map((i) => {
+              const porsiMaks = porsiMaksPerMenu.get(i.id)
+              return <li key={i.id}><div><strong>{i.menu?.nama || 'Menu tidak tersedia'}</strong><small>{i.menu?.harga == null ? 'Harga belum diisi' : rupiah(i.menu.harga)}</small></div><div className="kasir-line-end"><div className="kasir-qty"><button type="button" aria-label={`Kurangi ${i.menu?.nama || 'menu'}`} disabled={busy} onClick={() => ubahQty(i.id, -1)}>−</button><span>{i.qty}</span><button type="button" aria-label={`Tambah ${i.menu?.nama || 'menu'}`} disabled={busy || i.qty >= 999 || !i.menu || (porsiMaks !== null && i.qty >= porsiMaks)} onClick={() => ubahQty(i.id, 1)}>+</button></div><strong>{rupiah((i.menu?.harga || 0) * i.qty)}</strong></div></li>
+            })}
           </ul>}
           {tidakTersedia && <p className="kasir-warning">Hapus menu yang tidak tersedia atau belum memiliki harga.</p>}
           <div className="kasir-total"><span>Total pembayaran</span><strong>{rupiah(total)}</strong></div>
@@ -173,7 +230,7 @@ export default function Kasir() {
               <div className="kasir-cash-tools"><button className="button secondary small-button" type="button" onClick={() => setUang(String(total))}>Uang pas</button>{[50000, 100000].filter((n) => n > total).map((n) => <button key={n} className="button secondary small-button" type="button" onClick={() => setUang(String(n))}>{rupiah(n)}</button>)}</div>
               <div className="kasir-change"><span>{bayar !== null && bayar < total ? 'Uang kurang' : 'Kembalian'}</span><strong>{rupiah(bayar === null ? 0 : Math.abs(bayar - total))}</strong></div>
             </> : <label className="kasir-check"><input type="checkbox" checked={nonTunai} onChange={(e) => setNonTunai(e.target.checked)} />Pembayaran {metodeLabel[metode]} sudah diterima (pencatatan manual).</label>}
-            {!!tanpaResep.length && <div className="kasir-recipe-warning"><p>Stok tidak terpotong untuk: {tanpaResep.map((i) => i.menu.nama).join(', ')}.</p><label className="kasir-check"><input type="checkbox" checked={konfirmasi} onChange={(e) => setKonfirmasi(e.target.checked)} />Tetap simpan transaksi</label></div>}
+            {!!tanpaResep.length && <div className="kasir-recipe-warning"><p>Stok tidak terpotong untuk: {tanpaResep.map((i) => i.menu.nama).join(', ')}. Catat pemakaian bahan dan perbarui stok secara manual setelah pesanan.</p><label className="kasir-check"><input type="checkbox" checked={konfirmasi} onChange={(e) => setKonfirmasi(e.target.checked)} />Saya akan memperbarui stok bahan secara manual setelah transaksi</label></div>}
           </fieldset>
           <button className="button kasir-checkout" disabled={!valid || busy} type="submit">{busy ? 'Menyimpan...' : `Simpan pembayaran · ${rupiah(total)}`}</button>
           <StatusAksi status={status} />
@@ -183,6 +240,8 @@ export default function Kasir() {
     {struk && <Struk struk={struk} onTutup={() => setStruk(null)} />}
   </section>
 }
+
+const formatJumlah = (nilai) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(nilai)
 
 function RiwayatKasir({ onStruk }) {
   const [tanggal, setTanggal] = useState(hariIni)
@@ -232,7 +291,7 @@ function Struk({ struk, onTutup }) {
       <dl><div className="kasir-receipt-total"><dt>Total</dt><dd>{rupiah(struk.total_harga)}</dd></div><div><dt>Metode</dt><dd>{metodeLabel[struk.metode_bayar]}</dd></div><div><dt>Dibayar</dt><dd>{rupiah(struk.jumlah_bayar)}</dd></div><div><dt>Kembalian</dt><dd>{rupiah(struk.kembalian)}</dd></div></dl>
       <p className="kasir-thanks">Terima kasih!</p>
     </div>
-    {!!struk.menu_tanpa_resep.length && <p className="kasir-warning no-print">Stok tidak terpotong untuk: {struk.menu_tanpa_resep.join(', ')}.</p>}
+    {!!struk.menu_tanpa_resep.length && <div className="kasir-recipe-warning no-print" role="alert"><p>Stok tidak terpotong untuk: {struk.menu_tanpa_resep.join(', ')}. Catat pemakaian bahan dan perbarui stok secara manual setelah pesanan.</p><Link to="/bahan">Perbarui stok bahan</Link></div>}
     <div className="toolbar no-print"><button className="button secondary" type="button" onClick={onTutup}>Tutup</button><button className="button" type="button" onClick={() => window.print()}>Cetak struk</button></div>
   </dialog>
 }

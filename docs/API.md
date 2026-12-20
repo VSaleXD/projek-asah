@@ -9,7 +9,7 @@ Header `x-kode-akses` wajib bila server memakai `KODE_AKSES`.
 | FORMAT_SALAH | 400 | ID atau angka berformat salah |
 | TIDAK_BERHAK | 401 | Kode akses salah |
 | TIDAK_DITEMUKAN | 404 | Data atau alamat tidak ada |
-| DUPLIKAT | 409 | Nama atau tanggal sudah dipakai |
+| DUPLIKAT, STOK_TIDAK_CUKUP | 409 | Nama atau tanggal sudah dipakai; stok bahan tidak cukup untuk checkout POS |
 | RELASI_TIDAK_VALID, ATURAN_DATA | 422 | Merujuk data yang tidak ada, atau melanggar aturan |
 | SERVER | 500 | Kesalahan server |
 
@@ -65,10 +65,12 @@ Contoh checkout tunai (ID UUID contoh, ganti dengan ID menu terdaftar dan UUID u
 ```
 
 - `request_id`: UUID unik per pesanan. Retry payload persis sama mengembalikan struk lama (200), tanpa potong stok ulang. Checkout baru mengembalikan 201. ID sama dengan payload berbeda ditolak (409).
+- Checkout menghitung kebutuhan dari resep, mengunci bahan terkait dalam urutan konsisten, lalu memeriksa saldo ledger di transaksi yang sama. Bila stok bahan kurang, transaksi ditolak dengan HTTP 409 dan kode `STOK_TIDAK_CUKUP`; transaksi bersamaan untuk bahan yang sama tidak dapat menghabiskan stok yang sama dua kali.
 - Backend memverifikasi harga yang ditampilkan terhadap harga master dan menghitung ulang total dari harga database. Harga berubah menghasilkan 409 `HARGA_BERUBAH`.
 - Untuk `qris` atau `debit`, jangan kirim `jumlah_bayar`. Pembayaran dicatat sebagai sudah diterima sesuai konfirmasi staf (bukan integrasi penyedia pembayaran).
 - Menu nonaktif, tidak ditemukan, atau harga null ditolak. Menu tanpa resep memerlukan `konfirmasi_tanpa_resep: true`, dan masuk peringatan dalam struk.
+- Menu tanpa resep tetap dapat dijual setelah konfirmasi, tetapi pemakaian bahannya tidak dapat dihitung dan stok tidak terpotong. Staf harus mencatat pemakaian serta memperbarui stok bahan secara manual setelah pesanan.
 - Respons `data` berisi `id`, `tanggal`, `dibuat_pada`, `metode_bayar`, `total_harga`, `jumlah_bayar`, `kembalian`, `items` (snapshot nama, harga, qty, subtotal, resep_tercatat), serta `menu_tanpa_resep` (nama).
 - Tanggal checkout dihitung backend di zona Asia/Jakarta; `sumber` penjualan = `kasir`, dan semua stok movement memakai referensi ID penjualan yang sama dengan penjualan item.
-- Stok estimasi dapat negatif sesuai mekanisme opname aplikasi yang sudah ada. Stok hanya dipotong saat pembayaran dicatat.
+- Proteksi stok cukup berlaku pada checkout POS. Pencatatan penjualan manual dan proses stok lain tetap mengikuti alur masing-masing.
 - Jangan input kembali transaksi POS sebagai rekap penjualan manual; keduanya masuk riwayat stok dan ringkasan penjualan yang sama.
