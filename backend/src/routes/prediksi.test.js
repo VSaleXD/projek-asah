@@ -125,6 +125,46 @@ describe("Endpoint API /api/v1/prediksi", () => {
     vi.unstubAllEnvs();
   });
 
+  it("melaporkan status konfigurasi Gemini tanpa membocorkan API key atau memanggil provider", async () => {
+    vi.stubEnv("GENAI_ENABLED", "true");
+    vi.stubEnv("GEMINI_API_KEY", "secret-test-key");
+    vi.stubEnv("GEMINI_MODEL", "gemini-test");
+
+    const res = await request(buatTestApp()).get("/api/v1/prediksi/inventory-insight/status");
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({
+      enabled: true,
+      api_key_configured: true,
+      model: "gemini-test",
+      status: "configured_not_verified",
+      provider_checked: false,
+    });
+    expect(JSON.stringify(res.body)).not.toContain("secret-test-key");
+  });
+
+  it("membedakan Gemini yang nonaktif dan API key yang belum diisi", async () => {
+    vi.stubEnv("GENAI_ENABLED", "false");
+    vi.stubEnv("GEMINI_API_KEY", "secret-test-key");
+    const nonaktif = await request(buatTestApp()).get("/api/v1/prediksi/inventory-insight/status");
+
+    expect(nonaktif.body.data).toMatchObject({
+      enabled: false,
+      api_key_configured: true,
+      status: "disabled",
+    });
+
+    vi.stubEnv("GENAI_ENABLED", "true");
+    vi.stubEnv("GEMINI_API_KEY", "");
+    const tanpaKey = await request(buatTestApp()).get("/api/v1/prediksi/inventory-insight/status");
+
+    expect(tanpaKey.body.data).toMatchObject({
+      enabled: true,
+      api_key_configured: false,
+      status: "missing_api_key",
+    });
+  });
+
   it("menerima pengiriman prediksi menggunakan nama_bahan (tanpa perlu UUID)", async () => {
     const app = buatTestApp();
     const res = await request(app)

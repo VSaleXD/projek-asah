@@ -1,9 +1,13 @@
 import { AppError, asyncHandler, validate } from "../http.js";
 import { loadInventoryInsightSnapshot } from "../services/inventoryInsightAdapter.js";
-import { generateSafeInventoryInsight } from "../services/inventoryInsight.js";
+import { generateSafeInventoryInsight, getInventoryInsightStatus } from "../services/inventoryInsight.js";
 
 // Register on the existing prediksi router; authentication remains in app.js.
 export function registerInventoryInsight(router, { Joi, query, generate = generateSafeInventoryInsight }) {
+  router.get("/inventory-insight/status", (_req, res) => {
+    res.json({ data: getInventoryInsightStatus() });
+  });
+
   const schema = Joi.object({
     tanggal: Joi.string()
       .pattern(/^\d{4}-\d{2}-\d{2}$/)

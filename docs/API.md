@@ -32,6 +32,8 @@ Header `x-kode-akses` wajib bila server memakai `KODE_AKSES`.
 | GET | `/stok/pergerakan?bahan_id&dari&sampai&limit` | Riwayat pergerakan stok |
 | POST | `/prediksi` | Untuk tim DS: `{model_versi, data:[{tanggal, bahan_id, jumlah_prediksi}]}` (upsert per tanggal+bahan) |
 | GET | `/prediksi?tanggal=` | Lihat prediksi yang tersimpan |
+| GET | `/prediksi/inventory-insight/status` | Cek konfigurasi Gemini yang dibaca backend (`enabled`, `api_key_configured`, `model`, `status`). Tidak memanggil Gemini; `configured_not_verified` hanya berarti variabel konfigurasi tersedia, bukan validitas key atau koneksi provider |
+| POST | `/prediksi/inventory-insight` | Buat insight stok besok menggunakan Gemini jika aktif; jika tidak, gunakan aturan persediaan |
 
 ## Kesepakatan dengan tim Data Science (usulan, perlu disetujui)
 - Satuan `jumlah_prediksi` = satuan bahan (kg, liter, lembar, dst.), yaitu total pemakaian bahan pada `tanggal` itu.

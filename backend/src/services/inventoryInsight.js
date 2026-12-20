@@ -384,6 +384,21 @@ async function callGemini(payload, { model, timeoutMs }) {
   }
 }
 
+export function getInventoryInsightStatus() {
+  const enabled = process.env.GENAI_ENABLED === "true";
+  const apiKeyConfigured =
+    typeof process.env.GEMINI_API_KEY === "string" && process.env.GEMINI_API_KEY.trim().length > 0;
+  const status = !enabled ? "disabled" : !apiKeyConfigured ? "missing_api_key" : "configured_not_verified";
+
+  return {
+    enabled,
+    api_key_configured: apiKeyConfigured,
+    model: process.env.GEMINI_MODEL || MODEL_NAME,
+    status,
+    provider_checked: false,
+  };
+}
+
 export async function generateSafeInventoryInsight(
   input,
   {
