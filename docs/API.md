@@ -26,7 +26,7 @@ Header `x-kode-akses` wajib bila server memakai `KODE_AKSES`.
 | GET | `/penjualan` | 50 penjualan terakhir |
 | GET | `/penjualan/ringkasan?tanggal=` | Jumlah transaksi dan porsi pada tanggal yang dipilih (default: hari ini, Asia/Jakarta) |
 | POST | `/penjualan` | `{tanggal, items:[{menu_id, qty}]}` → stok bahan terpotong; respons memuat `menu_tanpa_resep` |
-| POST | `/opname` | `{tanggal, catatan?, items:[{bahan_id, jumlah_aktual}]}` → koreksi stok + daftar belanja untuk hari berikutnya |
+| POST | `/opname` | `{tanggal, catatan?, items:[{bahan_id, jumlah_aktual}]}` (satu atau lebih bahan; saat menyimpan ulang tanggal yang sama, bahan yang tidak dikirim tetap seperti sebelumnya) → koreksi stok + daftar belanja untuk hari berikutnya |
 | GET | `/belanja?tanggal=` | Daftar belanja dari cek stok pada tanggal itu (default: terakhir) |
 | PATCH | `/belanja/:id` | `{sudah_dibeli: true/false}` → stok bertambah/dikembalikan |
 | GET | `/stok/pergerakan?bahan_id&dari&sampai&limit` | Riwayat pergerakan stok |

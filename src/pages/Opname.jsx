@@ -34,15 +34,19 @@ export default function Opname() {
   const simpan = async (e) => {
     e.preventDefault()
     if (busy) return
-    const tidakValid = items.findIndex((i) => !valid(i))
+    const tidakValid = items.findIndex((i) => i.jumlah_aktual !== '' && !valid(i))
     if (tidakValid !== -1) {
       halaman.goTo(Math.floor(tidakValid / halaman.pageSize) + 1)
-      setStatus({ type: 'gagal', text: 'Isi jumlah fisik semua bahan sebelum menyimpan. Masih ada ' + (items.length - terisi) + ' bahan yang belum valid.' })
+      setStatus({ type: 'gagal', text: 'Periksa jumlah fisik yang diisi. Jumlah harus berupa angka nol atau lebih.' })
+      return
+    }
+    if (!terisi) {
+      setStatus({ type: 'gagal', text: 'Isi minimal satu jumlah fisik sebelum menyimpan.' })
       return
     }
     setStatus({ type: 'memuat', text: 'Menyimpan cek stok...' })
     try {
-      await api.post('/opname', { tanggal, catatan, items: items.map((i) => ({ ...i, jumlah_aktual: Number(i.jumlah_aktual) })) })
+      await api.post('/opname', { tanggal, catatan, items: items.filter(valid).map((i) => ({ ...i, jumlah_aktual: Number(i.jumlah_aktual) })) })
       setStatus({ type: 'berhasil', text: 'Cek stok tersimpan. Mengarahkan ke Belanja...' })
       setTimeout(() => navigate(`/belanja?tanggal=${tanggal}`), 500)
     } catch (err) {
@@ -59,7 +63,7 @@ export default function Opname() {
     <form className="card form-card" onSubmit={simpan}>
       <label>Tanggal cek<input type="date" value={tanggal} disabled={busy} onChange={(e) => setTanggal(e.target.value)} required/></label>
       <div className="opname-progress">
-        <p className="muted" role="status"><strong>{terisi} dari {items.length} bahan</strong> sudah diisi.</p>
+        <p className="muted" role="status"><strong>{terisi} dari {items.length} bahan</strong> dicatat. Isi hanya stok yang ingin diperbarui.</p>
         <progress aria-label="Progres pengisian stok" max={items.length} value={terisi}/>
       </div>
       <div className="opname-list pagination-scroll-target" ref={listRef}>

@@ -42,17 +42,23 @@ describe.skipIf(!url)("API (integrasi)", () => {
 
   const stok = async (bahanId) => (await api().get("/api/v1/bahan")).body.data.find((b) => b.id === bahanId);
 
-  it("cek stok pertama menetapkan stok awal lewat koreksi", async () => {
+  it("cek stok pertama menetapkan stok awal dan menyimpan pembaruan parsial", async () => {
     const r = await api().post("/api/v1/opname").send({ tanggal: "2026-11-03", items: [{ bahan_id: id.beras, jumlah_aktual: 50 }, { bahan_id: id.ayam, jumlah_aktual: 10 }] });
     expect(r.status).toBe(201);
     expect(r.body.data.belanja).toEqual([]);
     expect((await stok(id.beras)).stok).toBe(50);
+    expect((await stok(id.ayam)).stok).toBe(10);
+
+    const parsial = await api().post("/api/v1/opname").send({ tanggal: "2026-11-03", items: [{ bahan_id: id.beras, jumlah_aktual: 49 }] });
+    expect(parsial.status).toBe(201);
+    expect((await stok(id.beras)).stok).toBe(49);
+    expect((await stok(id.ayam)).stok).toBe(10);
   });
 
   it("penjualan memotong stok sesuai resep", async () => {
     const r = await api().post("/api/v1/penjualan").send({ tanggal: "2026-11-04", items: [{ menu_id: id.menu, qty: 40 }] });
     expect(r.status).toBe(201);
-    expect((await stok(id.beras)).stok).toBe(42);
+    expect((await stok(id.beras)).stok).toBe(41);
     expect((await stok(id.ayam)).stok).toBe(4);
   });
 

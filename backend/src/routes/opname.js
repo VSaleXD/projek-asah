@@ -26,17 +26,21 @@ r.post("/", validate(skema), asyncHandler(async (req, res) => {
     if (lama.rowCount) {
       opnameId = lama.rows[0].id;
       await c.query(
-        "delete from stok_movement where referensi_id = $1 or referensi_id in (select id from belanja_item where opname_id = $1)",
+        "delete from stok_movement where referensi_id in (select id from belanja_item where opname_id = $1)",
         [opnameId],
       );
       await c.query("delete from belanja_item where opname_id = $1", [opnameId]);
-      await c.query("delete from opname_item where opname_id = $1", [opnameId]);
       await c.query("update opname set catatan = $2 where id = $1", [opnameId, catatan || null]);
     } else {
       opnameId = (await c.query("insert into opname (tanggal, catatan) values ($1,$2) returning id", [tanggal, catatan || null])).rows[0].id;
     }
 
     for (const it of items) {
+      await c.query(
+        "delete from stok_movement where referensi_id = $1 and bahan_id = $2 and tipe = 'koreksi'",
+        [opnameId, it.bahan_id],
+      );
+      await c.query("delete from opname_item where opname_id = $1 and bahan_id = $2", [opnameId, it.bahan_id]);
       const estimasi = (await c.query("select coalesce(sum(jumlah),0) as s from stok_movement where bahan_id = $1", [it.bahan_id])).rows[0].s;
       const selisih = Math.round((it.jumlah_aktual - estimasi) * 1000) / 1000;
       await c.query(
