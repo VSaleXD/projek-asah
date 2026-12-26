@@ -19,7 +19,7 @@ const groups = [
     title: 'Operasional',
     links: [
       ['/kasir', 'Kasir', 'cashier'],
-      ['/penjualan', 'Rekap penjualan', 'chart'],
+      // ['/penjualan', 'Rekap penjualan', 'chart'],
       ['/opname', 'Cek stok', 'check'],
       ['/belanja', 'Belanja', 'bag'],
       ['/prediksi', 'Prediksi pemakaian', 'forecast'],
